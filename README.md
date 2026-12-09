@@ -17,3 +17,9 @@ Question types: `mcq`, `output`, `fill_blank`, `find_error`, plus `concept` card
 Each question needs a stable `id` (progress is saved by `courseId/questionId`) and an `explain`.
 Code blocks carry a `lang` (`java` is highlighted; anything else shows as plain text).
 `tools/verify.mjs` is Java-specific. For other languages, add a runner there or skip it.
+
+## Published site
+
+Every push to `main` builds the app and publishes it with GitHub Pages (`.github/workflows/pages.yml`).
+It lives at https://fasm11.github.io/studylab/ and serves the packs next to the app, so its catalog is https://fasm11.github.io/studylab/packs/catalog.json.
+One-time setup: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.

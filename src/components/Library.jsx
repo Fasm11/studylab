@@ -7,7 +7,9 @@ const KEY = 'learnbit:catalog'
 // Enter a catalog address, see its courses, download, update or remove them.
 export default function Library({ initialUrl, onBack }) {
   const lib = useLibrary()
-  const [url, setUrl] = useState(initialUrl || localStorage.getItem(KEY) || '')
+  // The published site serves its own packs next to the app, so offer that address first.
+  const own = import.meta.env.PROD ? new URL('packs/catalog.json', location.href).href : ''
+  const [url, setUrl] = useState(initialUrl || localStorage.getItem(KEY) || own)
   const [catalog, setCatalog] = useState(null)
   const [busy, setBusy] = useState(null) // 'catalog' or a course id
   const [error, setError] = useState('')
