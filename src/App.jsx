@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { findQuestion, isQuestion, questionsOf } from './engine/courses'
 import { shuffle } from './engine/grade'
 import { useLibrary } from './engine/library'
+import { LabelsContext, defaults, label, useLabels } from './engine/labels'
 import { useStore } from './engine/store'
 import Library from './components/Library'
 import Runner from './components/Runner'
@@ -72,7 +73,7 @@ function Home({ courses, onPick, onLibrary }) {
                 <div style={{ width: `${(done / c.lessons.length) * 100}%` }} />
               </div>
               <small>
-                {done}/{c.lessons.length} lessons · {questionsOf(c).length} questions
+                {done}/{c.lessons.length} {label(c, 'lessons')} · {label(c, 'questions', { n: questionsOf(c).length })}
               </small>
             </button>
           )
@@ -87,6 +88,8 @@ function Home({ courses, onPick, onLibrary }) {
 
 function Path({ course, partNo, setPartNo, onStart, onBack, onSheet }) {
   const { state } = useStore()
+  const t = useLabels()
+  const hasConcepts = course.lessons.some((l) => l.steps.some((s) => s.type === 'concept'))
   const part = partNo == null ? null : course.parts[partNo]
   const shown = part || course // what the page is about right now
   const missed = Object.keys(state.mistakes).filter((k) => k.startsWith(course.id + '/')).map((k) => k.split('/')[1]).filter((id) => findQuestion(course, id))
@@ -103,7 +106,7 @@ function Path({ course, partNo, setPartNo, onStart, onBack, onSheet }) {
       ) : (
         !course.exam && (
           <button className="link" onClick={onBack}>
-            ← All courses
+            {t('allCourses')}
           </button>
         )
       )}
@@ -119,14 +122,14 @@ function Path({ course, partNo, setPartNo, onStart, onBack, onSheet }) {
               <button key={n} className="course" style={{ '--c': p.color }} onClick={() => setPartNo(n)}>
                 <div className="cicon">{p.icon}</div>
                 <h3>
-                  Part {n + 1} · {p.title}
+                  {t('part')} {n + 1} · {p.title}
                 </h3>
                 <p>{p.subtitle}</p>
                 <div className="progress small">
                   <div style={{ width: `${(s.done / p.lessons.length) * 100}%` }} />
                 </div>
                 <small>
-                  {s.done}/{p.lessons.length} lessons · {s.questions} questions
+                  {s.done}/{p.lessons.length} {t('lessons')} · {t('questions', { n: s.questions })}
                 </small>
               </button>
             )
@@ -158,7 +161,7 @@ function Path({ course, partNo, setPartNo, onStart, onBack, onSheet }) {
                 <span className="dot">{done ? '✓' : n + 1}</span>
                 <span>
                   <strong>{l.title}</strong>
-                  <small>{qs} questions</small>
+                  <small>{t('questions', { n: qs })}</small>
                 </span>
               </button>
             )
@@ -167,25 +170,27 @@ function Path({ course, partNo, setPartNo, onStart, onBack, onSheet }) {
           <button className="node special" disabled={!missed.length} onClick={() => onStart({ mode: 'review', ids: missed })}>
             <span className="dot">↻</span>
             <span>
-              <strong>Review mistakes</strong>
-              <small>{missed.length ? `${missed.length} waiting` : 'Nothing to review yet'}</small>
+              <strong>{t('review')}</strong>
+              <small>{missed.length ? t('reviewWaiting', { n: missed.length }) : t('reviewNone')}</small>
             </span>
           </button>
         )}
         {!course.exam && !part && (
           <>
-            <button className="node special" onClick={onSheet}>
-              <span className="dot">📄</span>
-              <span>
-                <strong>Cheat sheet</strong>
-                <small>Every rule of this lecture on one page</small>
-              </span>
-            </button>
+            {hasConcepts && (
+              <button className="node special" onClick={onSheet}>
+                <span className="dot">📄</span>
+                <span>
+                  <strong>{t('cheat')}</strong>
+                  <small>{t('cheatSub')}</small>
+                </span>
+              </button>
+            )}
             <button className="node special" onClick={() => onStart({ mode: 'exam' })}>
               <span className="dot">✍</span>
               <span>
-                <strong>Exam mode</strong>
-                <small>{Math.min(EXAM_SIZE, questionsOf(course).length)} random questions · type your answers · no hints</small>
+                <strong>{t('exam')}</strong>
+                <small>{t('examSub', { n: Math.min(EXAM_SIZE, questionsOf(course).length) })}</small>
               </span>
             </button>
           </>
@@ -208,7 +213,7 @@ export default function App() {
   const session = useMemo(() => {
     if (!run || !course) return null
     if (run.mode === 'lesson') return { title: run.lesson.title, steps: run.lesson.steps, lessonId: run.lesson.id }
-    if (run.mode === 'review') return { title: 'Review mistakes', steps: shuffle(run.ids.map((id) => findQuestion(course, id))) }
+    if (run.mode === 'review') return { title: label(course, 'review'), steps: shuffle(run.ids.map((id) => findQuestion(course, id))) }
     if (run.paper) return { title: run.paper.name, steps: run.paper.steps }
     return { title: course.title, steps: shuffle(questionsOf(course)).slice(0, EXAM_SIZE) }
   }, [run, course])
@@ -239,14 +244,21 @@ export default function App() {
       />
       {lib ? (
         <Library initialUrl={typeof lib === 'string' ? lib : ''} onBack={() => setLib(false)} />
-      ) : !ready ? null : session ? (
-        <Runner key={run.mode + (run.lesson?.id || '')} course={course} mode={run.mode} {...session} onExit={() => setRun(null)} />
-      ) : course && sheet ? (
-        <Sheet course={course} onBack={() => setSheet(false)} />
-      ) : course ? (
-        <Path course={course} partNo={partOf[course.id]} setPartNo={(n) => setPartOf((o) => ({ ...o, [course.id]: n }))} onStart={setRun} onBack={() => setCourse(null)} onSheet={() => setSheet(true)} />
       ) : (
-        <Home courses={courses} onPick={setCourse} onLibrary={() => setLib(true)} />
+        // A course can be right-to-left (Arabic) and carry its own interface words.
+        <LabelsContext.Provider value={{ ...defaults, ...course?.labels }}>
+          <div dir={course?.dir} className={course?.dir === 'rtl' ? 'rtl' : undefined}>
+            {!ready ? null : session ? (
+              <Runner key={run.mode + (run.lesson?.id || '')} course={course} mode={run.mode} {...session} onExit={() => setRun(null)} />
+            ) : course && sheet ? (
+              <Sheet course={course} onBack={() => setSheet(false)} />
+            ) : course ? (
+              <Path course={course} partNo={partOf[course.id]} setPartNo={(n) => setPartOf((o) => ({ ...o, [course.id]: n }))} onStart={setRun} onBack={() => setCourse(null)} onSheet={() => setSheet(true)} />
+            ) : (
+              <Home courses={courses} onPick={setCourse} onLibrary={() => setLib(true)} />
+            )}
+          </div>
+        </LabelsContext.Provider>
       )}
     </>
   )

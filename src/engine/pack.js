@@ -23,7 +23,7 @@ const demoOk = (d) =>
 // One check per step type: returns true when the step has everything the app will read.
 const STEP = {
   concept: (s) => isStr(s.title) && strs(s.body) && (!s.code || code(s.code)) && (!s.demo || demoOk(s.demo)) && (!s.img || picture(s.img)),
-  mcq: (s) => isStr(s.answer) && strs(s.wrong) && (!s.code || code(s.code)),
+  mcq: (s) => isStr(s.answer) && strs(s.wrong) && (!s.code || code(s.code)) && (!s.img || picture(s.img)) && (!s.options || (strs(s.options) && s.options.includes(s.answer))),
   output: (s) => code(s.code) && s.answer != null && Array.isArray(s.wrong),
   fill_blank: (s) => code(s.code) && Array.isArray(s.blanks) && s.blanks.every((b) => isStr(b.answer) && (!b.alt || strs(b.alt))) && (!s.chips || strs(s.chips)),
   find_error: (s) => code(s.code) && Array.isArray(s.errorLines) && s.errorLines.every(Number.isInteger) && isStr(s.reason) && strs(s.wrong),
@@ -46,6 +46,9 @@ export function courseProblem(c) {
   if (!ID.test(c.id)) return 'bad course id'
   if (!isStr(c.title) || !isStr(c.subtitle) || !isStr(c.icon) || !COLOR.test(c.color)) return 'bad title, subtitle, icon or color'
   if (!Number.isFinite(c.version)) return 'version must be a number'
+  if (c.dir !== undefined && c.dir !== 'rtl' && c.dir !== 'ltr') return 'dir must be rtl or ltr'
+  if (c.letters !== undefined && !strs(c.letters)) return 'letters must be a list of text'
+  if (c.labels !== undefined && (typeof c.labels !== 'object' || c.labels === null || !Object.values(c.labels).every((v) => isStr(v) && v.length < 200))) return 'labels must be text'
   const parts = c.parts || [{ lessons: c.lessons }]
   if (!Array.isArray(parts) || !parts.length) return 'no lessons'
   for (const p of parts) {

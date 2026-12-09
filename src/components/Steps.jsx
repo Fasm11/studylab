@@ -3,10 +3,12 @@ import CodeView from './CodeView'
 import Rich from './Rich'
 import Demo from './Demo'
 import { ansLabel, gradeFill, gradeOutput, sameAns, shuffle, toAns } from '../engine/grade'
+import { useLabels } from '../engine/labels'
 
 // Every step gets: q, typed (exam mode), result (null | {ok}), onSubmit(ok, detail)
 
 export function Concept({ q, onNext }) {
+  const t = useLabels()
   const [ready, setReady] = useState(!q.demo)
   return (
     <div className="card">
@@ -21,7 +23,7 @@ export function Concept({ q, onNext }) {
       {q.demo && <Demo demo={q.demo} onDone={() => setReady(true)} />}
       <div className="bar">
         <button className="btn primary" disabled={!ready} onClick={onNext}>
-          {ready ? 'Got it' : 'Try it above to continue'}
+          {ready ? t('gotIt') : t('tryAbove')}
         </button>
       </div>
     </div>
@@ -29,22 +31,24 @@ export function Concept({ q, onNext }) {
 }
 
 function Prompt({ q }) {
+  const t = useLabels()
   return (
     <>
-      <div className="kind">{KIND[q.type]}</div>
+      <div className="kind">{t(KIND[q.type])}</div>
       <h2>
         <Rich text={q.prompt} />
       </h2>
     </>
   )
 }
-const KIND = { mcq: 'Concept check', output: 'What does it print?', fill_blank: 'Fill the blank', find_error: 'Find the error' }
+const KIND = { mcq: 'kindMcq', output: 'kindOutput', fill_blank: 'kindFill', find_error: 'kindError' }
 
 function Check({ disabled, onClick }) {
+  const t = useLabels()
   return (
     <div className="bar">
       <button className="btn primary" disabled={disabled} onClick={onClick}>
-        Check
+        {t('check')}
       </button>
     </div>
   )
@@ -56,16 +60,19 @@ function optClass(result, isPicked, isRight) {
   return isPicked ? 'opt bad' : 'opt dim'
 }
 
-export function Mcq({ q, result, onSubmit }) {
-  const opts = useMemo(() => shuffle([q.answer, ...q.wrong]), [q.id])
+export function Mcq({ q, result, onSubmit, letters }) {
+  // A pack can keep the printed order of the choices (and label them) by giving `options`.
+  const opts = useMemo(() => q.options || shuffle([q.answer, ...q.wrong]), [q.id])
   const [pick, setPick] = useState(null)
   return (
     <div className="card">
       <Prompt q={q} />
       {q.code && <CodeView code={q.code.text} lang={q.code.lang} />}
+      {q.img && <img className="slide" src={q.img.src} alt={q.img.alt} />}
       <div className="opts">
-        {opts.map((o) => (
+        {opts.map((o, k) => (
           <button key={o} className={optClass(result, pick === o, o === q.answer)} disabled={!!result} onClick={() => setPick(o)}>
+            {q.options && letters && <b className="letter">{letters[k]}</b>}
             <Rich text={o} />
           </button>
         ))}

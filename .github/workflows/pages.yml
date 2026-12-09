@@ -30,6 +30,8 @@ jobs:
       - run: npm run build
       # The course packs are served next to the app, at <site>/packs/catalog.json.
       - run: cp -r packs dist/packs
+      # The KMC course has its own catalog, at <site>/kmc/catalog.json.
+      - run: cp -r kmc dist/kmc
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

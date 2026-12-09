@@ -152,6 +152,7 @@ async function checkShape(q) {
   const unique = (list) => new Set(list).size === list.length
   if (q.type === 'mcq') {
     if (!unique([q.answer, ...q.wrong])) errs.push('duplicate option')
+    if (q.options && (q.options.length !== q.wrong.length + 1 || !q.options.includes(q.answer) || q.wrong.some((w) => !q.options.includes(w)))) errs.push('options do not match answer and wrong')
   } else if (q.type === 'fill_blank') {
     const marks = [...q.code.text.matchAll(/\{\{(\d+)\}\}/g)].map((m) => Number(m[1]))
     if (marks.length !== q.blanks.length || marks.some((n, i) => n !== i + 1)) errs.push('markers do not match blanks')
@@ -164,11 +165,12 @@ async function checkShape(q) {
   return errs
 }
 
-const rootPath = new URL('../packs/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
-const ids = readdirSync(rootPath).filter((d) => existsSync(join(rootPath, d, 'course.json')) && (!onlyCourse || d === onlyCourse))
-
+// Every catalog folder is a separate publishing unit: packs/ (the main courses) and kmc/ (the KMC course).
 let total = 0
 let failed = 0
+for (const folder of ['../packs/', '../kmc/']) {
+const rootPath = new URL(folder, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
+const ids = readdirSync(rootPath).filter((d) => existsSync(join(rootPath, d, 'course.json')) && (!onlyCourse || d === onlyCourse))
 const catalog = JSON.parse(readFileSync(join(rootPath, 'catalog.json'), 'utf8'))
 const catalogBad = catalogProblem(catalog)
 if (catalogBad) {
@@ -189,11 +191,11 @@ for (const id of ids) {
   const jobs = []
   for (const l of course.lessons)
     for (const q of l.steps) {
+      if (q.img && !existsSync(join(rootPath, id, q.img.src))) {
+        console.log(`✗ ${course.id}/${l.id}: missing image ${q.img.src}`)
+        failed++
+      }
       if (q.type === 'concept') {
-        if (q.img && !existsSync(join(rootPath, id, q.img.src))) {
-          console.log(`✗ ${course.id}/${l.id}: missing image ${q.img.src}`)
-          failed++
-        }
         if (q.demo) jobs.push([l, { type: 'demo', id: `demo:${q.title}`, demo: q.demo }])
         if (q.code?.verify) jobs.push([l, { ...q, type: 'mcq', id: `concept:${q.title}`, wrong: [], answer: 'x', explain: 'x', code: q.code }])
         continue
@@ -226,6 +228,7 @@ for (const id of ids) {
     }),
   )
   console.log(`${course.id}: ${jobs.length} checked`)
+}
 }
 console.log(failed ? `\n${failed} problem(s) in ${total} checks` : `\nAll ${total} checks passed`)
 process.exit(failed ? 1 : 0)

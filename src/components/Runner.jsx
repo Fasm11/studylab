@@ -4,6 +4,7 @@ import Rich from './Rich'
 import CodeView from './CodeView'
 import { useStore } from '../engine/store'
 import { ansLabel, toAns } from '../engine/grade'
+import { useLabels } from '../engine/labels'
 
 const HEARTS = 5
 
@@ -17,6 +18,7 @@ const correctAnswer = (q) =>
 // Runs a list of steps. mode: 'lesson' (feedback each step) | 'exam' (typed, feedback at end) | 'review'
 export default function Runner({ course, title, steps, mode = 'lesson', lessonId, onExit }) {
   const { state, record, completeLesson } = useStore()
+  const t = useLabels()
   const exam = mode === 'exam'
   const [queue, setQueue] = useState(() => steps.map((s) => ({ s, retry: false })))
   const [i, setI] = useState(0)
@@ -63,23 +65,24 @@ export default function Runner({ course, title, steps, mode = 'lesson', lessonId
     const pct = asked ? Math.round((tally.right / (exam ? asked : questionCount || 1)) * 100) : 100
     const marks = steps.reduce((sum, s) => sum + (s.marks || 0), 0)
     const got = marks - tally.missed.reduce((sum, s) => sum + (s.marks || 0), 0)
-    const score = marks ? `Score: ${got} / ${marks} marks` : `Score: ${tally.right} / ${asked} (${pct}%)`
+    const score = marks ? t('scoreMarks', { got, marks }) : t('score', { right: tally.right, asked, pct })
     return (
       <div className="runner">
         <div className="card center">
           <div className="big">{outOfHearts ? '💔' : pct >= 80 ? '🎉' : '👍'}</div>
-          <h2>{outOfHearts ? 'Out of hearts' : exam ? 'Exam done' : 'Lesson complete'}</h2>
+          <h2>{outOfHearts ? t('outOfHearts') : exam ? t('examDone') : t('done')}</h2>
           <p>
-            {outOfHearts ? 'Try the lesson again. Wrong answers will be waiting in Review.' : exam ? score : `${tally.right} right, ${tally.wrong} missed on the way.`}
+            {outOfHearts ? t('tryAgain') : exam ? score : t('summary', { right: tally.right, wrong: tally.wrong })}
           </p>
           {exam && tally.missed.length > 0 && (
             <div className="missed">
-              <h3>Review these</h3>
+              <h3>{t('reviewThese')}</h3>
               {tally.missed.map((q) => (
                 <div key={q.id} className="miss">
                   <strong>
                     <Rich text={q.prompt} />
                   </strong>
+                  {q.img && <img className="slide" src={q.img.src} alt={q.img.alt} />}
                   {q.code && <CodeView code={q.code.text} lang={q.code.lang} right={q.errorLines || []} renderBlank={q.blanks && ((n) => <span className="blank good">{q.blanks[n].answer}</span>)} />}
                   <pre className="correct">{correctAnswer(q)}</pre>
                   <p>
@@ -91,7 +94,7 @@ export default function Runner({ course, title, steps, mode = 'lesson', lessonId
           )}
           <div className="bar">
             <button className="btn primary" onClick={onExit}>
-              Continue
+              {t('next')}
             </button>
           </div>
         </div>
@@ -114,24 +117,24 @@ export default function Runner({ course, title, steps, mode = 'lesson', lessonId
       </div>
       <div className="runnertitle">
         {title}
-        {exam ? ' · exam' : ''}
-        {cur.retry ? ' · second try' : ''}
+        {exam ? t('examTag') : ''}
+        {cur.retry ? t('secondTry') : ''}
       </div>
       {q.type === 'concept' ? (
         <Concept key={i} q={q} onNext={next} />
       ) : (
-        <Step key={i} q={q} typed={exam} result={result} onSubmit={submit} />
+        <Step key={i} q={q} typed={exam} result={result} onSubmit={submit} letters={course.letters} />
       )}
       {result && (
         <div className={'feedback ' + (result.ok ? 'good' : 'bad')}>
           <div>
-            <strong>{result.ok ? 'Correct!' : 'Not quite'}</strong>
+            <strong>{result.ok ? t('correct') : t('notQuite')}</strong>
             <p>
               <Rich text={q.explain} />
             </p>
           </div>
           <button className="btn primary" onClick={next}>
-            Continue
+            {t('next')}
           </button>
         </div>
       )}

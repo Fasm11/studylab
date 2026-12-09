@@ -139,3 +139,8 @@ small { color: var(--mute); }
 .miss { border-top: 1px solid var(--line); padding: 10px 0; }
 
 @media (max-width: 560px) { .head { flex-wrap: wrap; gap: 8px; } .stats { gap: 8px; font-size: 14px; } .feedback { flex-direction: column; align-items: stretch; } }
+
+/* Right-to-left courses (Arabic): the text flips, code and numbers in code stay left-to-right. */
+.rtl .code { direction: ltr; text-align: left; }
+.rtl .opt { text-align: right; }
+.letter { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-inline-end: 10px; border-radius: 50%; background: color-mix(in srgb, var(--brand) 14%, var(--card)); font-weight: 700; }

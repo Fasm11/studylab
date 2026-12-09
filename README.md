@@ -23,3 +23,5 @@ Code blocks carry a `lang` (`java` is highlighted; anything else shows as plain 
 Every push to `main` builds the app and publishes it with GitHub Pages (`.github/workflows/pages.yml`).
 It lives at https://fasm11.github.io/studylab/ and serves the packs next to the app, so its catalog is https://fasm11.github.io/studylab/packs/catalog.json.
 One-time setup: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+The KMC mathematics course (Arabic) has its own catalog in `kmc/`: https://fasm11.github.io/studylab/kmc/catalog.json (see `kmc/README.md`).
