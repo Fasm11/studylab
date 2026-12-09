@@ -1,0 +1,3426 @@
+{
+ "version": 3,
+ "id": "net-transport",
+ "order": 2,
+ "runnable": false,
+ "title": "Fundamentals of Communications",
+ "subtitle": "Transport layer · UDP, TCP, flow and congestion control",
+ "icon": "🌐",
+ "color": "#1971c2",
+ "parts": [
+  {
+   "title": "Transport services and UDP",
+   "subtitle": "Services, transport vs network, UDP",
+   "icon": "📮",
+   "color": "#1971c2",
+   "lessons": [
+    {
+     "id": "services",
+     "title": "Transport-layer services",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "What the transport layer does",
+       "body": [
+        "The transport layer provides **logical communication** between application **processes** running on different hosts.",
+        "To the applications it looks as if the two hosts were directly connected. In reality there may be many routers and many kinds of link between them.",
+        "Transport protocols run in the **end systems** (hosts), not inside the network.",
+        "This chapter covers: transport services, UDP, reliable data transfer, TCP, principles of congestion control, and TCP congestion control."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "application message\n        |\ntransport layer: add header  ->  segment\n        |\nnetwork layer (IP): carry it host to host\n        |\ntransport layer: check header, remove it\n        |\napplication message"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "The sending process hands a **message** to the transport layer."
+         },
+         {
+          "line": 3,
+          "note": "The sender breaks messages into **segments** and adds a transport header."
+         },
+         {
+          "line": 5,
+          "note": "The segment is passed down to the network layer, IP."
+         },
+         {
+          "line": 7,
+          "note": "The receiver gets the segment from IP, checks the header and reassembles the message."
+         },
+         {
+          "line": 9,
+          "note": "The message is passed up to the right application through its **socket**."
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Sender actions, receiver actions",
+       "body": [
+        "**Sender:** is passed an application-layer message, determines the segment header field values, creates the segment, passes the segment to IP.",
+        "**Receiver:** receives the segment from IP, checks the header values, extracts the application-layer message, and **demultiplexes** it up to the application via a socket."
+       ]
+      },
+      {
+       "type": "mcq",
+       "prompt": "The transport layer gives logical communication between what?",
+       "answer": "Application processes on different hosts",
+       "wrong": [
+        "Neighbouring routers",
+        "Network cards on the same cable",
+        "Whole networks"
+       ],
+       "explain": "Transport is process to process. The network layer is host to host.",
+       "id": "tl-services-2"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Where do transport protocols perform their actions?",
+       "answer": "In the end systems",
+       "wrong": [
+        "In every router on the path",
+        "Only in the access network",
+        "In the physical links"
+       ],
+       "explain": "Routers work at the network layer and below.",
+       "id": "tl-services-3"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Complete the sender steps.",
+       "code": {
+        "lang": "plain",
+        "text": "1. receive an application message\n2. choose the header field values\n3. create a {{1}}\n4. pass it to {{2}}"
+       },
+       "blanks": [
+        {
+         "answer": "segment",
+         "alt": [
+          "Segment"
+         ]
+        },
+        {
+         "answer": "IP",
+         "alt": [
+          "the network layer"
+         ]
+        }
+       ],
+       "chips": [
+        "frame",
+        "socket",
+        "TCP"
+       ],
+       "explain": "The transport layer builds a segment and gives it to IP.",
+       "id": "tl-services-4"
+      },
+      {
+       "type": "find_error",
+       "prompt": "One receiver step is wrong. Which one?",
+       "code": {
+        "lang": "plain",
+        "text": "Receiver receives the segment from IP\nReceiver checks the header values\nReceiver adds a new transport header\nReceiver passes the message up through a socket"
+       },
+       "errorLines": [
+        3
+       ],
+       "reason": "The receiver removes the header to extract the message",
+       "wrong": [
+        "The receiver never looks at headers",
+        "The segment comes straight from the application",
+        "Sockets are only used by the sender"
+       ],
+       "explain": "Adding the header is the sender job.",
+       "id": "tl-services-5"
+      }
+     ]
+    },
+    {
+     "id": "vs-network",
+     "title": "Transport vs network, TCP vs UDP",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "The household analogy",
+       "body": [
+        "12 kids in Ann’s house send letters to 12 kids in Bill’s house.",
+        "hosts = houses · processes = kids · application messages = letters in envelopes",
+        "transport protocol = Ann and Bill, who hand letters to the right brother or sister (demux)",
+        "network-layer protocol = the postal service",
+        "**Network layer:** logical communication between **hosts**. **Transport layer:** logical communication between **processes**. Transport relies on the network layer and enhances its services."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "a kid writes a letter in Ann's house\nAnn collects the letters\nthe postal service carries them to Bill's house\nBill hands each letter to the right kid"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "A **process** creates an application message.",
+          "vars": {
+           "in networking": "process"
+          }
+         },
+         {
+          "line": 2,
+          "note": "The **transport protocol** collects it on the sending side.",
+          "vars": {
+           "in networking": "transport"
+          }
+         },
+         {
+          "line": 3,
+          "note": "The **network layer** moves it between houses, that is, between hosts.",
+          "vars": {
+           "in networking": "network layer"
+          }
+         },
+         {
+          "line": 4,
+          "note": "The transport protocol **demultiplexes**: it delivers to the correct process.",
+          "vars": {
+           "in networking": "demux"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Two Internet transport protocols",
+       "body": [
+        "**TCP**, Transmission Control Protocol: reliable, in-order delivery, congestion control, flow control, connection setup.",
+        "**UDP**, User Datagram Protocol: unreliable, unordered delivery. A no-frills extension of IP’s “best-effort” service.",
+        "**Not available from either:** delay guarantees and bandwidth guarantees."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "TCP",
+          "code": {
+           "lang": "plain",
+           "text": "reliable, in-order delivery\ncongestion control\nflow control\nconnection setup"
+          },
+          "result": "Full service",
+          "note": "Use TCP when every byte must arrive, in order."
+         },
+         {
+          "label": "UDP",
+          "code": {
+           "lang": "plain",
+           "text": "unreliable\nunordered\nno connection setup\nno congestion control"
+          },
+          "result": "No frills",
+          "note": "UDP is best-effort IP plus a very small header.",
+          "bad": true
+         },
+         {
+          "label": "Neither one",
+          "code": {
+           "lang": "plain",
+           "text": "delay guarantee\nbandwidth guarantee"
+          },
+          "result": "Not provided",
+          "note": "The Internet transport layer cannot promise how fast or how soon data arrives.",
+          "bad": true
+         }
+        ]
+       }
+      },
+      {
+       "type": "mcq",
+       "prompt": "In the household analogy, what is the postal service?",
+       "answer": "The network-layer protocol",
+       "wrong": [
+        "The transport protocol",
+        "An application message",
+        "A host"
+       ],
+       "explain": "The postal service moves letters between houses (hosts).",
+       "id": "tl-vs-network-2"
+      },
+      {
+       "type": "mcq",
+       "prompt": "In the household analogy, who plays the transport protocol?",
+       "answer": "Ann and Bill",
+       "wrong": [
+        "The 12 kids",
+        "The two houses",
+        "The envelopes"
+       ],
+       "explain": "Ann and Bill deliver to their own brothers and sisters.",
+       "id": "tl-vs-network-3"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Match the layer to who it connects.",
+       "code": {
+        "lang": "plain",
+        "text": "network layer:   logical communication between {{1}}\ntransport layer: logical communication between {{2}}"
+       },
+       "blanks": [
+        {
+         "answer": "hosts",
+         "alt": [
+          "Hosts"
+         ]
+        },
+        {
+         "answer": "processes",
+         "alt": [
+          "Processes"
+         ]
+        }
+       ],
+       "chips": [
+        "routers",
+        "links",
+        "cables"
+       ],
+       "explain": "Hosts for the network layer, processes for the transport layer.",
+       "id": "tl-vs-network-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which of these does **TCP not** provide?",
+       "answer": "A bandwidth guarantee",
+       "wrong": [
+        "Flow control",
+        "Congestion control",
+        "In-order delivery"
+       ],
+       "explain": "Neither TCP nor UDP guarantees delay or bandwidth.",
+       "id": "tl-vs-network-5"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which describes UDP delivery?",
+       "answer": "Unreliable and unordered",
+       "wrong": [
+        "Reliable and in order",
+        "Reliable but unordered",
+        "Unreliable but always in order"
+       ],
+       "explain": "UDP adds very little to best-effort IP.",
+       "id": "tl-vs-network-6"
+      },
+      {
+       "type": "find_error",
+       "prompt": "One line in this list of TCP services is wrong.",
+       "code": {
+        "lang": "plain",
+        "text": "TCP gives reliable, in-order delivery\nTCP gives congestion control\nTCP gives flow control\nTCP gives a guaranteed maximum delay\nTCP sets up a connection"
+       },
+       "errorLines": [
+        4
+       ],
+       "reason": "The Internet transport protocols give no delay guarantee",
+       "wrong": [
+        "Flow control belongs to UDP",
+        "TCP needs no connection setup",
+        "TCP may deliver out of order"
+       ],
+       "explain": "Delay and bandwidth guarantees are not available.",
+       "id": "tl-vs-network-7"
+      }
+     ]
+    },
+    {
+     "id": "udp",
+     "title": "UDP: the no-frills protocol",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Best effort, connectionless",
+       "body": [
+        "UDP is the “no frills”, “bare bones” Internet transport protocol, defined in **RFC 768** (only a few pages long).",
+        "**Best effort:** UDP segments may be **lost** or delivered **out of order** to the application.",
+        "**Connectionless:** no handshaking between sender and receiver. Each UDP segment is handled independently of the others."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "What you send",
+          "code": {
+           "lang": "plain",
+           "text": "segment 1\nsegment 2\nsegment 3"
+          },
+          "result": "Sent once, no setup",
+          "note": "No handshake comes first."
+         },
+         {
+          "label": "Possible arrival",
+          "code": {
+           "lang": "plain",
+           "text": "segment 1\nsegment 3"
+          },
+          "result": "Segment 2 is lost",
+          "note": "UDP does not notice or resend. An application that cares must handle it.",
+          "bad": true
+         },
+         {
+          "label": "Another arrival",
+          "code": {
+           "lang": "plain",
+           "text": "segment 3\nsegment 1\nsegment 2"
+          },
+          "result": "Out of order",
+          "note": "UDP passes them up in the order they arrive.",
+          "bad": true
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Why is there a UDP at all?",
+       "body": [
+        "**No connection establishment**, which would add an RTT of delay.",
+        "**Simple:** no connection state at the sender or the receiver.",
+        "**Small header.**",
+        "**No congestion control:** UDP can blast away as fast as desired, and it can keep working in the face of congestion."
+       ]
+      },
+      {
+       "type": "concept",
+       "title": "Who uses UDP",
+       "body": [
+        "**Streaming multimedia** apps: loss tolerant but rate sensitive.",
+        "**DNS**",
+        "**SNMP**",
+        "**HTTP/3**"
+       ]
+      },
+      {
+       "type": "mcq",
+       "prompt": "Why can UDP start sending sooner than TCP?",
+       "answer": "It does no handshake, so it adds no RTT before the data",
+       "wrong": [
+        "It has a bigger window",
+        "It compresses the data",
+        "Routers give it priority"
+       ],
+       "explain": "Setting up a connection costs a round trip.",
+       "id": "tl-udp-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Why do streaming multimedia apps often use UDP?",
+       "answer": "They tolerate some loss but care about the sending rate",
+       "wrong": [
+        "They need every byte, in order",
+        "UDP guarantees bandwidth",
+        "UDP encrypts video"
+       ],
+       "explain": "Loss tolerant, rate sensitive.",
+       "id": "tl-udp-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which is **not** listed as a UDP user?",
+       "answer": "Email file transfer that needs every byte",
+       "wrong": [
+        "DNS",
+        "SNMP",
+        "HTTP/3"
+       ],
+       "explain": "The listed users are streaming media, DNS, SNMP and HTTP/3.",
+       "id": "tl-udp-5"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Fill in the words about UDP.",
+       "code": {
+        "lang": "plain",
+        "text": "UDP is {{1}}: there is no handshake.\nUDP gives a \"best {{2}}\" service.\nUDP has no {{3}} control."
+       },
+       "blanks": [
+        {
+         "answer": "connectionless",
+         "alt": [
+          "Connectionless"
+         ]
+        },
+        {
+         "answer": "effort",
+         "alt": []
+        },
+        {
+         "answer": "congestion",
+         "alt": []
+        }
+       ],
+       "chips": [
+        "connection-oriented",
+        "guarantee",
+        "error"
+       ],
+       "explain": "Connectionless, best effort, no congestion control.",
+       "id": "tl-udp-6"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which RFC defines UDP?",
+       "answer": "RFC 768",
+       "wrong": [
+        "RFC 5681",
+        "RFC 793",
+        "RFC 2616"
+       ],
+       "explain": "RFC 768 defines UDP. RFC 5681 is about TCP congestion control and ACK behaviour.",
+       "id": "tl-udp-7"
+      },
+      {
+       "type": "find_error",
+       "prompt": "One reason for using UDP is wrong.",
+       "code": {
+        "lang": "plain",
+        "text": "UDP needs no connection setup\nUDP keeps no connection state\nUDP has a small header\nUDP slows down when the network is congested"
+       },
+       "errorLines": [
+        4
+       ],
+       "reason": "UDP has no congestion control, so it does not slow itself down",
+       "wrong": [
+        "UDP has a larger header than TCP",
+        "UDP keeps state for each connection",
+        "UDP must handshake first"
+       ],
+       "explain": "UDP can blast away as fast as the application wants.",
+       "id": "tl-udp-8"
+      }
+     ]
+    },
+    {
+     "id": "udp-segment",
+     "title": "UDP actions and segment header",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "UDP at work: SNMP",
+       "body": [
+        "The example is an SNMP client and server talking over UDP.",
+        "**Sender:** is passed an application message, sets the UDP header values, creates the UDP segment, passes it to IP.",
+        "**Receiver:** receives the segment from IP, **checks the UDP checksum**, extracts the message and demultiplexes it up to the application."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "SNMP server: application hands SNMP msg to UDP\nSNMP server: UDP builds [UDPh | SNMP msg]\nSNMP server: UDP passes the segment to IP\nSNMP client: UDP receives the segment from IP\nSNMP client: UDP checks the checksum\nSNMP client: UDP removes UDPh, delivers SNMP msg"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "The application message starts on the sending side."
+         },
+         {
+          "line": 2,
+          "note": "A UDP header (UDPh) is put in front of the message."
+         },
+         {
+          "line": 3,
+          "note": "IP carries it across the network."
+         },
+         {
+          "line": 4,
+          "note": "The other host receives it."
+         },
+         {
+          "line": 5,
+          "note": "The **checksum** field is used to detect errors."
+         },
+         {
+          "line": 6,
+          "note": "The message is demultiplexed up to the application."
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "The UDP segment header",
+       "body": [
+        "The header is 32 bits wide and has four fields: **source port #**, **dest port #**, **length**, **checksum**. Then comes the application data (payload).",
+        "**length** is the size in bytes of the whole UDP segment, **including the header**.",
+        "Four fields of 16 bits each make an 8 byte header."
+       ],
+       "img": {
+        "src": "img/s16.png",
+        "alt": "UDP segment format: source port and destination port, then length and checksum, then application data"
+       },
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "| source port # | dest port # |\n| length        | checksum    |\n|     application data        |"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "The **port numbers** say which sending and receiving process.",
+          "vars": {
+           "bits": "16 + 16"
+          }
+         },
+         {
+          "line": 2,
+          "note": "**Length** counts header plus data in bytes. **Checksum** is for error detection.",
+          "vars": {
+           "bits": "16 + 16"
+          }
+         },
+         {
+          "line": 3,
+          "note": "The payload is the data to or from the application layer.",
+          "vars": {
+           "header": "8 bytes"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "mcq",
+       "prompt": "What does the UDP length field count?",
+       "answer": "The whole segment in bytes, header included",
+       "wrong": [
+        "Only the data bytes",
+        "The number of segments",
+        "The header length in bits"
+       ],
+       "explain": "Length covers the header and the payload.",
+       "id": "tl-udp-segment-2"
+      },
+      {
+       "type": "mcq",
+       "prompt": "A UDP segment carries 100 bytes of data. What is the value of length?",
+       "answer": "108",
+       "wrong": [
+        "100",
+        "120",
+        "92"
+       ],
+       "explain": "8 bytes of header plus 100 bytes of data.",
+       "id": "tl-udp-segment-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "A UDP length field says 512. How many bytes of application data are there?",
+       "answer": "504",
+       "wrong": [
+        "512",
+        "520",
+        "492"
+       ],
+       "explain": "512 minus the 8 byte header.",
+       "id": "tl-udp-segment-4"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Fill in the header fields.",
+       "code": {
+        "lang": "plain",
+        "text": "| source port # | {{1}} |\n| {{2}}        | {{3}} |\n|     application data     |"
+       },
+       "blanks": [
+        {
+         "answer": "dest port #",
+         "alt": [
+          "destination port #",
+          "dest port"
+         ]
+        },
+        {
+         "answer": "length",
+         "alt": []
+        },
+        {
+         "answer": "checksum",
+         "alt": []
+        }
+       ],
+       "chips": [
+        "sequence #",
+        "rwnd",
+        "ack #"
+       ],
+       "explain": "Source port, destination port, length, checksum.",
+       "id": "tl-udp-segment-5"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which field does the UDP receiver check for errors?",
+       "answer": "checksum",
+       "wrong": [
+        "length",
+        "source port #",
+        "sequence number"
+       ],
+       "explain": "UDP has no sequence number at all.",
+       "id": "tl-udp-segment-6"
+      },
+      {
+       "type": "find_error",
+       "prompt": "One line about the UDP header is wrong.",
+       "code": {
+        "lang": "plain",
+        "text": "The header has a source port number\nThe header has a destination port number\nThe header has an acknowledgement number\nThe header has a length\nThe header has a checksum"
+       },
+       "errorLines": [
+        3
+       ],
+       "reason": "UDP never acknowledges, so it has no acknowledgement number",
+       "wrong": [
+        "UDP has no port numbers",
+        "UDP has no checksum",
+        "The length is in the IP header only"
+       ],
+       "explain": "Acknowledgement numbers belong to TCP.",
+       "id": "tl-udp-segment-7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Reliable transfer and TCP",
+   "subtitle": "Principles, segments, sequence numbers, timers, retransmission",
+   "icon": "🔁",
+   "color": "#0c8599",
+   "lessons": [
+    {
+     "id": "rdt",
+     "title": "Principles of reliable data transfer",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Abstraction and implementation",
+       "body": [
+        "**Reliable service abstraction:** to the applications there is a reliable channel from the sending process to the receiving process. The data goes one way.",
+        "**Implementation:** underneath there is only an **unreliable channel** (the network). A sender-side and a receiver-side of a reliable data transfer protocol build reliability on top of it.",
+        "Data goes one way, but the two sides send messages **both ways** to make that happen."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "What the app sees",
+          "code": {
+           "lang": "plain",
+           "text": "sending process -> reliable channel -> receiving process"
+          },
+          "result": "Reliable, one way",
+          "note": "The application does not worry about loss."
+         },
+         {
+          "label": "What really happens",
+          "code": {
+           "lang": "plain",
+           "text": "sender protocol <-> unreliable channel <-> receiver protocol"
+          },
+          "result": "Two-way exchange",
+          "note": "The protocol sends data forward and feedback back."
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "How hard is it?",
+       "body": [
+        "The complexity of the protocol depends strongly on what the unreliable channel can do: **lose**, **corrupt** or **reorder** data.",
+        "A perfect channel would need no work at all."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "Perfect channel",
+          "code": {
+           "lang": "plain",
+           "text": "D1 D2 D3 -> D1 D2 D3"
+          },
+          "result": "Nothing to fix",
+          "note": "The protocol can simply pass data along."
+         },
+         {
+          "label": "Loses data",
+          "code": {
+           "lang": "plain",
+           "text": "D1 D2 D3 -> D1    D3"
+          },
+          "result": "Something is missing",
+          "note": "The protocol must find out and send it again.",
+          "bad": true
+         },
+         {
+          "label": "Corrupts data",
+          "code": {
+           "lang": "plain",
+           "text": "D1 D2 D3 -> D1 ?? D3"
+          },
+          "result": "Something is damaged",
+          "note": "The protocol must detect errors.",
+          "bad": true
+         },
+         {
+          "label": "Reorders data",
+          "code": {
+           "lang": "plain",
+           "text": "D1 D2 D3 -> D1 D3 D2"
+          },
+          "result": "Wrong order",
+          "note": "The protocol must put data back in order.",
+          "bad": true
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "The curtain between sender and receiver",
+       "body": [
+        "The sender and receiver do **not** know each other’s state, for example whether a message was received, **unless it is communicated in a message**.",
+        "It is as if there is a curtain between them. The sender cannot look through it: the receiver has to tell the sender that the segment arrived correctly.",
+        "The rules for how they do that are the **protocol**."
+       ]
+      },
+      {
+       "type": "mcq",
+       "prompt": "How does a sender learn that its message arrived?",
+       "answer": "Only if the receiver sends something back",
+       "wrong": [
+        "The network always reports it",
+        "It checks the receiver memory directly",
+        "After sending, delivery is certain"
+       ],
+       "explain": "Everything one side knows about the other comes from messages.",
+       "id": "tl-rdt-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "What mostly decides how complex a reliable data transfer protocol must be?",
+       "answer": "How the unreliable channel can lose, corrupt or reorder data",
+       "wrong": [
+        "The size of the application",
+        "The number of port numbers",
+        "The speed of the sender CPU"
+       ],
+       "explain": "More ways to fail means more work for the protocol.",
+       "id": "tl-rdt-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "In the reliable service abstraction, which way does application data flow?",
+       "answer": "One way, from sender to receiver",
+       "wrong": [
+        "Both ways at once",
+        "From receiver to sender",
+        "In a ring through all hosts"
+       ],
+       "explain": "The abstraction is one way. The implementation exchanges messages both ways.",
+       "id": "tl-rdt-5"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Fill in the blanks.",
+       "code": {
+        "lang": "plain",
+        "text": "Applications see a {{1}} channel.\nThe network below is an {{2}} channel.\nThe channel may lose, corrupt or {{3}} data."
+       },
+       "blanks": [
+        {
+         "answer": "reliable",
+         "alt": []
+        },
+        {
+         "answer": "unreliable",
+         "alt": []
+        },
+        {
+         "answer": "reorder",
+         "alt": []
+        }
+       ],
+       "chips": [
+        "secure",
+        "encrypt",
+        "duplex"
+       ],
+       "explain": "The protocol turns an unreliable channel into a reliable service.",
+       "id": "tl-rdt-6"
+      },
+      {
+       "type": "find_error",
+       "prompt": "One statement is wrong.",
+       "code": {
+        "lang": "plain",
+        "text": "Sender and receiver each run one side of the protocol\nThe sender can see the receiver state without any message\nThe receiver tells the sender what arrived\nThe network channel below may be unreliable"
+       },
+       "errorLines": [
+        2
+       ],
+       "reason": "One side learns about the other only through messages",
+       "wrong": [
+        "Only the receiver runs protocol code",
+        "The network is always reliable",
+        "The receiver never sends anything back"
+       ],
+       "explain": "Remember the curtain.",
+       "id": "tl-rdt-7"
+      }
+     ]
+    },
+    {
+     "id": "tcp-segment",
+     "title": "TCP overview and segment structure",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "What kind of protocol is TCP?",
+       "body": [
+        "**Point-to-point:** one sender, one receiver.",
+        "**Reliable, in-order byte stream:** there are no “message boundaries”.",
+        "**Full duplex:** data flows in both directions in the same connection.",
+        "**MSS:** maximum segment size. A typical MSS is **1460 bytes**.",
+        "**Cumulative ACKs.**",
+        "**Pipelining:** TCP congestion control and flow control set the window size.",
+        "**Connection-oriented:** a handshake (exchange of control messages) sets up sender and receiver state before data is exchanged.",
+        "**Flow controlled:** the sender will not overwhelm the receiver."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "Byte stream",
+          "code": {
+           "lang": "plain",
+           "text": "app writes:  \"HEL\"  \"LO\"\napp reads:   \"HELLO\""
+          },
+          "result": "No message boundaries",
+          "note": "TCP delivers bytes in order. It does not remember how the writer split them."
+         },
+         {
+          "label": "Full duplex",
+          "code": {
+           "lang": "plain",
+           "text": "A -> B data\nA <- B data\n(same connection)"
+          },
+          "result": "Both directions",
+          "note": "Each direction has its own sequence numbers."
+         },
+         {
+          "label": "Point-to-point",
+          "code": {
+           "lang": "plain",
+           "text": "one sender <-> one receiver"
+          },
+          "result": "Exactly two ends",
+          "note": "TCP does not send one segment to a group."
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "The TCP segment",
+       "body": [
+        "The segment is 32 bits wide: **source port #** and **dest port #**, then **sequence number**, then **acknowledgement number**.",
+        "Next row: **head len** (length of the TCP header), unused bits, the flag bits, and the **receive window** (number of bytes the receiver is willing to accept, used for flow control).",
+        "Then **checksum** (Internet checksum) and **urg data pointer**, then **options** (variable length), then **application data** (variable length).",
+        "Flags: **A** marks the acknowledgement number as valid. **RST, SYN, FIN** manage the connection. **C, E** carry congestion notification. U and P are the other two flag bits and are greyed out on the slide."
+       ],
+       "img": {
+        "src": "img/s25.png",
+        "alt": "TCP segment structure with ports, sequence number, acknowledgement number, flags, receive window, checksum, options and data"
+       },
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "| source port #     | dest port #       |\n|           sequence number             |\n|        acknowledgement number         |\n| len |unused|CEUAPRSF| receive window  |\n| checksum          | urg data pointer  |\n|        options (variable)             |\n|     application data (variable)       |"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "Ports pick the sending and receiving processes."
+         },
+         {
+          "line": 2,
+          "note": "The sequence number counts **bytes** of data in the stream, not segments."
+         },
+         {
+          "line": 3,
+          "note": "The acknowledgement number is the sequence number of the **next byte expected**."
+         },
+         {
+          "line": 4,
+          "note": "Flags and the **receive window** used for flow control."
+         },
+         {
+          "line": 5,
+          "note": "The checksum detects errors."
+         },
+         {
+          "line": 6,
+          "note": "Options make the header length variable."
+         },
+         {
+          "line": 7,
+          "note": "Whatever the application wrote into the TCP socket."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mcq",
+       "prompt": "What does “point-to-point” mean for TCP?",
+       "answer": "One sender and one receiver",
+       "wrong": [
+        "One sender, many receivers",
+        "Direct cable between hosts",
+        "No routers on the path"
+       ],
+       "explain": "A TCP connection has exactly two ends.",
+       "id": "tl-tcp-segment-2"
+      },
+      {
+       "type": "mcq",
+       "prompt": "What is a typical MSS?",
+       "answer": "1460 bytes",
+       "wrong": [
+        "64 KB",
+        "512 bits",
+        "4096 bytes"
+       ],
+       "explain": "1460 bytes is the typical value. 4096 is the typical receive buffer on the slides.",
+       "id": "tl-tcp-segment-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which flags are used for connection management?",
+       "answer": "RST, SYN, FIN",
+       "wrong": [
+        "C and E",
+        "U and P",
+        "Only A"
+       ],
+       "explain": "SYN opens, FIN closes, RST resets.",
+       "id": "tl-tcp-segment-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which TCP header field is used for flow control?",
+       "answer": "receive window",
+       "wrong": [
+        "checksum",
+        "head len",
+        "urg data pointer"
+       ],
+       "explain": "It carries the number of bytes the receiver is willing to accept.",
+       "id": "tl-tcp-segment-5"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Fill in the TCP header rows.",
+       "code": {
+        "lang": "plain",
+        "text": "| source port #  | dest port #       |\n|          {{1}} number            |\n|          {{2}} number            |\n| ... flags ...  | {{3}} window   |"
+       },
+       "blanks": [
+        {
+         "answer": "sequence",
+         "alt": []
+        },
+        {
+         "answer": "acknowledgement",
+         "alt": [
+          "acknowledgment"
+         ]
+        },
+        {
+         "answer": "receive",
+         "alt": []
+        }
+       ],
+       "chips": [
+        "length",
+        "checksum",
+        "send"
+       ],
+       "explain": "Sequence number, acknowledgement number, receive window.",
+       "id": "tl-tcp-segment-6"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which flag bits signal congestion?",
+       "answer": "C and E",
+       "wrong": [
+        "S and F",
+        "R and S",
+        "A and P"
+       ],
+       "explain": "They are used with explicit congestion notification.",
+       "id": "tl-tcp-segment-7"
+      },
+      {
+       "type": "find_error",
+       "prompt": "One statement about TCP is wrong.",
+       "code": {
+        "lang": "plain",
+        "text": "TCP is connection-oriented\nTCP keeps the boundaries between application messages\nTCP data can flow both ways on one connection\nTCP uses cumulative ACKs\nTCP sends several segments before waiting"
+       },
+       "errorLines": [
+        2
+       ],
+       "reason": "TCP is a byte stream with no message boundaries",
+       "wrong": [
+        "TCP is connectionless",
+        "TCP is one way only",
+        "TCP waits for an ACK after every byte"
+       ],
+       "explain": "The receiver sees a stream of bytes.",
+       "id": "tl-tcp-segment-8"
+      }
+     ]
+    },
+    {
+     "id": "seq-ack",
+     "title": "Sequence numbers and ACKs",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Counting bytes",
+       "body": [
+        "**Sequence number:** the byte-stream number of the **first byte** in the segment’s data.",
+        "**Acknowledgement number:** the sequence number of the **next byte expected** from the other side.",
+        "ACKs are **cumulative**: ACK = n means every byte before n has arrived.",
+        "How should a receiver handle out-of-order segments? The TCP specification does not say. It is up to the implementor."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "bytes 100..119 sent in one segment  (Seq=100)\nreceiver gets all 20 bytes\nreceiver replies ACK=120\nnext segment starts at Seq=120"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "The sequence number is the number of the first byte, 100.",
+          "vars": {
+           "Seq": 100,
+           "bytes": 20
+          }
+         },
+         {
+          "line": 2,
+          "note": "The last byte in the segment is 119.",
+          "vars": {
+           "last byte": 119
+          }
+         },
+         {
+          "line": 3,
+          "note": "The next byte wanted is 120, so that is the ACK number.",
+          "vars": {
+           "ACK": 120
+          }
+         },
+         {
+          "line": 4,
+          "note": "Seq + number of bytes gives the next sequence number.",
+          "vars": {
+           "Seq": 120
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "The sender window",
+       "body": [
+        "The sender’s sequence number space has four parts:",
+        "**sent and ACKed** · **sent, not yet ACKed** (“in flight”) · **usable, not yet sent** · **not usable**",
+        "The **window size N** covers the in-flight part and the usable part."
+       ],
+       "img": {
+        "src": "img/s26.png",
+        "alt": "Sender sequence number space divided into ACKed, in flight, usable and not usable bytes"
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Telnet example",
+       "body": [
+        "The user at Host A types ‘C’. Host B acknowledges it and echoes ‘C’ back. Host A then acknowledges the echo.",
+        "Each ACK number is one more than the sequence number it answers, because each segment carried one byte."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "A -> B:  Seq=42, ACK=79, data='C'\nB -> A:  Seq=79, ACK=43, data='C'\nA -> B:  Seq=43, ACK=80"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "A sends one byte, numbered 42. It expects byte 79 from B.",
+          "vars": {
+           "A sends byte": 42
+          }
+         },
+         {
+          "line": 2,
+          "note": "B uses Seq=79 (what A expected). ACK=43 means “I have byte 42”. This segment also echoes C.",
+          "vars": {
+           "B sends byte": 79
+          }
+         },
+         {
+          "line": 3,
+          "note": "A acknowledges the echo with ACK=80. This segment has no data.",
+          "vars": {
+           "A expects": 80
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "mcq",
+       "prompt": "A segment has Seq=500 and 100 bytes of data. What ACK does the receiver send if everything before it arrived?",
+       "answer": "600",
+       "wrong": [
+        "500",
+        "599",
+        "501"
+       ],
+       "explain": "ACK is the next byte expected: 500 + 100.",
+       "id": "tl-seq-ack-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Host A sends Seq=92 with 8 bytes. What is the matching ACK?",
+       "answer": "100",
+       "wrong": [
+        "92",
+        "99",
+        "101"
+       ],
+       "explain": "92 + 8 = 100.",
+       "id": "tl-seq-ack-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Then A sends Seq=100 with 20 bytes. What is the matching ACK?",
+       "answer": "120",
+       "wrong": [
+        "100",
+        "119",
+        "121"
+       ],
+       "explain": "100 + 20 = 120.",
+       "id": "tl-seq-ack-5"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Complete the telnet exchange.",
+       "code": {
+        "lang": "plain",
+        "text": "A -> B:  Seq=42, ACK=79, data='C'\nB -> A:  Seq={{1}}, ACK={{2}}, data='C'\nA -> B:  Seq={{3}}, ACK=80"
+       },
+       "blanks": [
+        {
+         "answer": "79",
+         "alt": []
+        },
+        {
+         "answer": "43",
+         "alt": []
+        },
+        {
+         "answer": "43",
+         "alt": []
+        }
+       ],
+       "chips": [
+        "42",
+        "80",
+        "78"
+       ],
+       "explain": "B starts at 79 and acknowledges 43. A then sends from 43.",
+       "id": "tl-seq-ack-6"
+      },
+      {
+       "type": "mcq",
+       "prompt": "What does the TCP sequence number count?",
+       "answer": "Bytes in the stream",
+       "wrong": [
+        "Segments sent",
+        "Connections opened",
+        "Round trips"
+       ],
+       "explain": "It is the number of the first data byte, not a segment counter.",
+       "id": "tl-seq-ack-7"
+      },
+      {
+       "type": "mcq",
+       "prompt": "What does the specification say about out-of-order segments at the receiver?",
+       "answer": "Nothing: it is up to the implementor",
+       "wrong": [
+        "They must be thrown away",
+        "They must be delivered at once",
+        "The connection must reset"
+       ],
+       "explain": "The TCP specification leaves this open.",
+       "id": "tl-seq-ack-8"
+      },
+      {
+       "type": "find_error",
+       "prompt": "Segments of 50 bytes each are sent. Find the wrong line.",
+       "code": {
+        "lang": "plain",
+        "text": "Segment 1: Seq=1000, receiver replies ACK=1050\nSegment 2: Seq=1050, receiver replies ACK=1100\nSegment 3: Seq=1100, receiver replies ACK=1101\nSegment 4: Seq=1150, receiver replies ACK=1200"
+       },
+       "errorLines": [
+        3
+       ],
+       "reason": "The ACK must be Seq plus 50 bytes, so 1150",
+       "wrong": [
+        "The sequence number should rise by 1",
+        "ACK must equal Seq",
+        "Segment 3 has the wrong Seq"
+       ],
+       "explain": "1100 + 50 = 1150.",
+       "id": "tl-seq-ack-9"
+      }
+     ]
+    },
+    {
+     "id": "timers",
+     "title": "Timeouts, sender events and ACK rules",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Setting the timeout",
+       "body": [
+        "The timeout must be **longer than the RTT**, but the RTT varies.",
+        "**Too short:** premature timeouts and unnecessary retransmissions.",
+        "**Too long:** slow reaction to segment loss.",
+        "**SampleRTT:** the measured time from sending a segment until its ACK arrives. Retransmissions are **ignored**.",
+        "SampleRTT jumps around, so TCP keeps a smoother **estimated RTT** by averaging several recent measurements."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "Too short",
+          "code": {
+           "lang": "plain",
+           "text": "RTT      |---------->|\ntimeout  |----->X"
+          },
+          "result": "Premature timeout",
+          "note": "The segment is sent again although nothing was lost.",
+          "bad": true
+         },
+         {
+          "label": "Too long",
+          "code": {
+           "lang": "plain",
+           "text": "loss     X\ntimeout  |---------------------------->|"
+          },
+          "result": "Slow recovery",
+          "note": "The sender waits far too long before resending.",
+          "bad": true
+         },
+         {
+          "label": "Just above RTT",
+          "code": {
+           "lang": "plain",
+           "text": "RTT      |---------->|\ntimeout  |-------------->|"
+          },
+          "result": "Good",
+          "note": "Long enough for the ACK, short enough to react."
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "The simplified TCP sender",
+       "body": [
+        "**Event: data received from the application.** Create a segment with a sequence number. Start the timer if it is not running. Think of the timer as belonging to the **oldest unACKed segment**. Its expiry interval is `TimeOutInterval`.",
+        "**Event: timeout.** Retransmit the segment that caused it, and restart the timer.",
+        "**Event: ACK received.** If it acknowledges previously unACKed segments, update what is known to be ACKed, and start the timer if unACKed segments remain."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "app gives data      -> send Seq=92, start timer\napp gives more data -> send Seq=100\ntimer expires       -> resend Seq=92, restart timer\nACK=100 arrives     -> 92..99 done, timer for Seq=100\nACK=120 arrives     -> all done, no timer"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "First unACKed segment: the timer starts.",
+          "vars": {
+           "SendBase": 92,
+           "timer": "on"
+          }
+         },
+         {
+          "line": 2,
+          "note": "The timer is already running, so it is not restarted.",
+          "vars": {
+           "SendBase": 92,
+           "timer": "on"
+          }
+         },
+         {
+          "line": 3,
+          "note": "Only the segment that timed out is retransmitted.",
+          "vars": {
+           "SendBase": 92,
+           "timer": "restarted"
+          }
+         },
+         {
+          "line": 4,
+          "note": "`SendBase` moves to 100. Data is still unACKed, so a timer runs.",
+          "vars": {
+           "SendBase": 100,
+           "timer": "on"
+          }
+         },
+         {
+          "line": 5,
+          "note": "Nothing is outstanding.",
+          "vars": {
+           "SendBase": 120,
+           "timer": "off"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "How the receiver generates ACKs (RFC 5681)",
+       "body": [
+        "**In-order segment with the expected seq #, everything earlier already ACKed:** delayed ACK. Wait up to **500 ms** for the next segment, then send the ACK if none arrives.",
+        "**In-order segment while one other segment has an ACK pending:** immediately send a single cumulative ACK for both.",
+        "**Out-of-order segment with a higher seq # than expected (gap detected):** immediately send a **duplicate ACK** giving the next expected byte.",
+        "**Segment that partly or completely fills the gap:** immediately send an ACK, provided it starts at the lower end of the gap.",
+        "The delay exists to cut down ACK traffic: one ACK can cover two segments."
+       ]
+      },
+      {
+       "type": "mcq",
+       "prompt": "What happens if the timeout is set too short?",
+       "answer": "Premature timeouts and unnecessary retransmissions",
+       "wrong": [
+        "Slow reaction to loss",
+        "The connection closes",
+        "The receive window grows"
+       ],
+       "explain": "The ACK is still on its way when the timer fires.",
+       "id": "tl-timers-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "How is SampleRTT measured?",
+       "answer": "From sending a segment until its ACK is received",
+       "wrong": [
+        "From the SYN until the FIN",
+        "From one timeout to the next",
+        "As the time to put the bits on the link"
+       ],
+       "explain": "Retransmitted segments are not used.",
+       "id": "tl-timers-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "The receiver gets an expected in-order segment and nothing is pending. What does it do?",
+       "answer": "Wait up to 500 ms for another segment, then ACK",
+       "wrong": [
+        "ACK immediately",
+        "Send a duplicate ACK",
+        "Send nothing, ever"
+       ],
+       "explain": "This is the delayed ACK.",
+       "id": "tl-timers-5"
+      },
+      {
+       "type": "mcq",
+       "prompt": "The receiver gets a second in-order segment while an ACK is pending. What does it do?",
+       "answer": "Immediately send one cumulative ACK for both",
+       "wrong": [
+        "Send two separate ACKs later",
+        "Wait another 500 ms",
+        "Send a duplicate ACK"
+       ],
+       "explain": "One ACK covers both.",
+       "id": "tl-timers-6"
+      },
+      {
+       "type": "mcq",
+       "prompt": "The receiver expects byte 100 but gets a segment starting at 120. What does it do?",
+       "answer": "Immediately send a duplicate ACK=100",
+       "wrong": [
+        "Send ACK=140",
+        "Wait 500 ms",
+        "Reset the connection"
+       ],
+       "explain": "A gap is detected.",
+       "id": "tl-timers-7"
+      },
+      {
+       "type": "mcq",
+       "prompt": "A segment arrives that fills the lower end of a gap. What does the receiver do?",
+       "answer": "Send an ACK immediately",
+       "wrong": [
+        "Delay the ACK by 500 ms",
+        "Ignore it",
+        "Send SYN"
+       ],
+       "explain": "The sender should learn quickly that the hole is filling.",
+       "id": "tl-timers-8"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Complete the sender events.",
+       "code": {
+        "lang": "plain",
+        "text": "data from app -> create segment, start {{1}} if not running\ntimeout       -> {{2}} the segment, restart timer\nnew ACK       -> update what is {{3}}"
+       },
+       "blanks": [
+        {
+         "answer": "timer",
+         "alt": []
+        },
+        {
+         "answer": "retransmit",
+         "alt": [
+          "resend"
+         ]
+        },
+        {
+         "answer": "ACKed",
+         "alt": [
+          "acked"
+         ]
+        }
+       ],
+       "chips": [
+        "socket",
+        "drop",
+        "lost"
+       ],
+       "explain": "Three events: data from above, timeout, ACK arrival.",
+       "id": "tl-timers-9"
+      },
+      {
+       "type": "find_error",
+       "prompt": "One rule about RTT and timers is wrong.",
+       "code": {
+        "lang": "plain",
+        "text": "The timeout should be longer than the RTT\nSampleRTT includes retransmitted segments\nThe estimated RTT averages recent samples\nThe timer is thought of as belonging to the oldest unACKed segment"
+       },
+       "errorLines": [
+        2
+       ],
+       "reason": "Retransmissions are ignored when measuring SampleRTT",
+       "wrong": [
+        "The timeout should be shorter than the RTT",
+        "TCP uses only the latest sample",
+        "There is no timer in TCP"
+       ],
+       "explain": "After a retransmission it is unclear which copy was ACKed.",
+       "id": "tl-timers-10"
+      }
+     ]
+    },
+    {
+     "id": "retransmit",
+     "title": "Retransmissions and fast retransmit",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Three scenarios",
+       "body": [
+        "**Lost ACK:** the data arrived but the ACK did not. The sender times out, resends, and the receiver ACKs again.",
+        "**Premature timeout:** the timer fires before the ACK arrives. The sender resends Seq=92. The receiver already has everything up to 119, so it answers with a cumulative ACK=120.",
+        "**Cumulative ACK covers a lost ACK:** ACK=100 is lost, but ACK=120 arrives before the timeout, so nothing is resent."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "Lost ACK",
+          "code": {
+           "lang": "plain",
+           "text": "A -> B:  Seq=92, 8 bytes\nA <- B:  ACK=100        X lost\n         (timeout)\nA -> B:  Seq=92, 8 bytes\nA <- B:  ACK=100"
+          },
+          "result": "One retransmission",
+          "note": "The receiver already had the bytes and simply ACKs them again.",
+          "bad": true
+         },
+         {
+          "label": "Premature timeout",
+          "code": {
+           "lang": "plain",
+           "text": "A -> B:  Seq=92, 8 bytes\nA -> B:  Seq=100, 20 bytes\n         (timeout before ACK=100 arrives)\nA -> B:  Seq=92, 8 bytes\nA <- B:  ACK=100\nA <- B:  ACK=120\nA <- B:  ACK=120   (for the resent copy)"
+          },
+          "result": "Needless retransmission",
+          "note": "`SendBase` goes 92, then 100, then 120, and stays 120.",
+          "bad": true
+         },
+         {
+          "label": "Cumulative ACK",
+          "code": {
+           "lang": "plain",
+           "text": "A -> B:  Seq=92, 8 bytes\nA -> B:  Seq=100, 20 bytes\nA <- B:  ACK=100        X lost\nA <- B:  ACK=120        arrives in time\nA -> B:  Seq=120, 15 bytes"
+          },
+          "result": "No retransmission",
+          "note": "ACK=120 proves that bytes up to 119 arrived, including 92 to 99."
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Pictures of the scenarios",
+       "body": [
+        "Host A is on the left of each diagram and Host B on the right. An X marks a lost message."
+       ],
+       "img": {
+        "src": "img/s32.png",
+        "alt": "Time sequence diagrams of a lost ACK and a premature timeout"
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Fast retransmit",
+       "body": [
+        "If the sender receives **3 additional ACKs** for the same data (“triple duplicate ACKs”), it resends the unACKed segment with the **smallest sequence number**.",
+        "It does not wait for the timeout. Three duplicates mean three later segments arrived after a missing one, so that segment is very likely lost."
+       ],
+       "img": {
+        "src": "img/s34.png",
+        "alt": "Fast retransmit: four ACK=100 arrive and Seq=100 is resent before the timeout"
+       },
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "A -> B:  Seq=92   (arrives)\nA -> B:  Seq=100  X lost\nA -> B:  three more segments (all arrive)\nA <- B:  ACK=100\nA <- B:  ACK=100  duplicate 1\nA <- B:  ACK=100  duplicate 2\nA <- B:  ACK=100  duplicate 3\nA -> B:  Seq=100  resent at once"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "The first segment arrives."
+         },
+         {
+          "line": 2,
+          "note": "The second segment is lost."
+         },
+         {
+          "line": 3,
+          "note": "Later segments arrive out of order."
+         },
+         {
+          "line": 4,
+          "note": "The first ACK=100 is the normal one for Seq=92.",
+          "vars": {
+           "duplicates": 0
+          }
+         },
+         {
+          "line": 5,
+          "note": "Each later segment causes another ACK=100.",
+          "vars": {
+           "duplicates": 1
+          }
+         },
+         {
+          "line": 6,
+          "note": "Still waiting for byte 100.",
+          "vars": {
+           "duplicates": 2
+          }
+         },
+         {
+          "line": 7,
+          "note": "Third duplicate: time to act.",
+          "vars": {
+           "duplicates": 3
+          }
+         },
+         {
+          "line": 8,
+          "note": "The missing segment is resent **before** the timer expires."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mcq",
+       "prompt": "How many ACKs with the same number must arrive in total to trigger fast retransmit?",
+       "answer": "4: the first one plus 3 duplicates",
+       "wrong": [
+        "3 in total",
+        "2 in total",
+        "1"
+       ],
+       "explain": "Triple duplicate means three additional ACKs.",
+       "id": "tl-retransmit-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "After triple duplicate ACKs, which segment is resent?",
+       "answer": "The unACKed segment with the smallest sequence number",
+       "wrong": [
+        "The most recently sent segment",
+        "Every segment ever sent",
+        "A segment with no data"
+       ],
+       "explain": "That is the one the receiver is waiting for.",
+       "id": "tl-retransmit-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "In this exchange, what does the sender retransmit?",
+       "answer": "Nothing",
+       "wrong": [
+        "Seq=92 only",
+        "Seq=100 only",
+        "Both segments"
+       ],
+       "explain": "The cumulative ACK=120 arrived in time and covers the lost ACK=100.",
+       "code": {
+        "lang": "plain",
+        "text": "A -> B:  Seq=92, 8 bytes\nA -> B:  Seq=100, 20 bytes\nA <- B:  ACK=100        X lost\nA <- B:  ACK=120        arrives in time\nA -> B:  Seq=120, 15 bytes"
+       },
+       "id": "tl-retransmit-5"
+      },
+      {
+       "type": "mcq",
+       "prompt": "What is SendBase at the end of the premature timeout scenario?",
+       "answer": "120",
+       "wrong": [
+        "92",
+        "100",
+        "128"
+       ],
+       "explain": "All bytes up to 119 are acknowledged.",
+       "id": "tl-retransmit-6"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Complete the lost ACK scenario.",
+       "code": {
+        "lang": "plain",
+        "text": "A -> B:  Seq=92, 8 bytes\nA <- B:  ACK={{1}}   X lost\n         (timeout)\nA -> B:  Seq={{2}}, 8 bytes\nA <- B:  ACK={{3}}"
+       },
+       "blanks": [
+        {
+         "answer": "100",
+         "alt": []
+        },
+        {
+         "answer": "92",
+         "alt": []
+        },
+        {
+         "answer": "100",
+         "alt": []
+        }
+       ],
+       "chips": [
+        "99",
+        "108",
+        "120"
+       ],
+       "explain": "The same segment is resent and the same ACK is returned.",
+       "id": "tl-retransmit-7"
+      },
+      {
+       "type": "find_error",
+       "prompt": "A segment with Seq=200 (100 bytes) is lost. Later segments arrive. Find the wrong line.",
+       "code": {
+        "lang": "plain",
+        "text": "The receiver sends ACK=200 for each later segment\nThe sender counts the duplicate ACKs\nAt the third duplicate the sender resends Seq=300\nResending happens before the timeout"
+       },
+       "errorLines": [
+        3
+       ],
+       "reason": "The lost segment, Seq=200, is the one to resend",
+       "wrong": [
+        "The receiver should send ACK=300",
+        "The sender must wait for the timeout",
+        "Duplicate ACKs are never counted"
+       ],
+       "explain": "ACK=200 names the first missing byte.",
+       "id": "tl-retransmit-8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Flow control and connections",
+   "subtitle": "rwnd, handshake, closing",
+   "icon": "🤝",
+   "color": "#5f3dc4",
+   "lessons": [
+    {
+     "id": "flow",
+     "title": "TCP flow control",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "The problem",
+       "body": [
+        "IP delivers data into the TCP socket **receive buffers**. The application removes it from those buffers by reading the socket.",
+        "What if the network delivers faster than the application reads? The buffer overflows. (Think of trying to drink from a firehose.)",
+        "**Flow control:** the **receiver controls the sender**, so the sender will not overflow the receiver’s buffer by sending too much, too fast."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "buffer [..........]  app is slow\nbuffer [#####.....]\nbuffer [##########]  full\nnext segment arrives -> no room"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "Data arrives from IP and waits for the application.",
+          "vars": {
+           "free": "100%"
+          }
+         },
+         {
+          "line": 2,
+          "note": "The application reads more slowly than data arrives.",
+          "vars": {
+           "free": "50%"
+          }
+         },
+         {
+          "line": 3,
+          "note": "No free space is left.",
+          "vars": {
+           "free": "0%"
+          }
+         },
+         {
+          "line": 4,
+          "note": "Without flow control the new data would be lost."
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "rwnd: the advertised window",
+       "body": [
+        "The receiver **advertises** its free buffer space in the **rwnd** field of the TCP header.",
+        "`RcvBuffer` is set with socket options (typical default **4096 bytes**). Many operating systems adjust it automatically.",
+        "The sender limits the amount of unACKed (“in flight”) data to the received `rwnd`. This **guarantees** the receive buffer will not overflow."
+       ],
+       "img": {
+        "src": "img/s39.png",
+        "alt": "Receive buffer split into buffered data and free space; rwnd is the free space"
+       },
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "RcvBuffer = 4096 bytes\nbuffered 0     -> advertise rwnd=4096\nbuffered 3000  -> advertise rwnd=1096\napp reads 2000 -> advertise rwnd=3096"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "The whole receive buffer.",
+          "vars": {
+           "RcvBuffer": 4096
+          }
+         },
+         {
+          "line": 2,
+          "note": "Empty buffer: all of it is free.",
+          "vars": {
+           "rwnd": 4096
+          }
+         },
+         {
+          "line": 3,
+          "note": "4096 − 3000 = 1096 bytes free.",
+          "vars": {
+           "buffered": 3000,
+           "rwnd": 1096
+          }
+         },
+         {
+          "line": 4,
+          "note": "Only 1000 bytes remain buffered, so the window opens again.",
+          "vars": {
+           "buffered": 1000,
+           "rwnd": 3096
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "mcq",
+       "prompt": "Who is protected by flow control?",
+       "answer": "The receiver’s buffer",
+       "wrong": [
+        "The routers’ queues",
+        "The sender’s CPU",
+        "The physical link"
+       ],
+       "explain": "Protecting routers is congestion control.",
+       "id": "tl-flow-2"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Where does the sender learn the free buffer space?",
+       "answer": "From the rwnd field in the TCP header",
+       "wrong": [
+        "From the checksum",
+        "From the IP address",
+        "From DNS"
+       ],
+       "explain": "The receiver advertises it.",
+       "id": "tl-flow-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "RcvBuffer is 4096 bytes and 1000 bytes are waiting to be read. What is rwnd?",
+       "answer": "3096",
+       "wrong": [
+        "4096",
+        "1000",
+        "5096"
+       ],
+       "explain": "rwnd is the free space.",
+       "id": "tl-flow-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "rwnd is 2000 and 1500 bytes are already in flight. How many more bytes may be sent?",
+       "answer": "500",
+       "wrong": [
+        "2000",
+        "1500",
+        "3500"
+       ],
+       "explain": "Unacknowledged data must not exceed rwnd.",
+       "id": "tl-flow-5"
+      },
+      {
+       "type": "mcq",
+       "prompt": "What is the typical default RcvBuffer size?",
+       "answer": "4096 bytes",
+       "wrong": [
+        "1460 bytes",
+        "64 KB",
+        "500 bytes"
+       ],
+       "explain": "It can be changed with socket options.",
+       "id": "tl-flow-6"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Complete the flow control rule.",
+       "code": {
+        "lang": "plain",
+        "text": "receiver advertises free space in the {{1}} field\nsender keeps {{2}} data <= rwnd\nso the receive {{3}} cannot overflow"
+       },
+       "blanks": [
+        {
+         "answer": "rwnd",
+         "alt": []
+        },
+        {
+         "answer": "in-flight",
+         "alt": [
+          "unACKed",
+          "unacked",
+          "in flight"
+         ]
+        },
+        {
+         "answer": "buffer",
+         "alt": []
+        }
+       ],
+       "chips": [
+        "cwnd",
+        "ACKed",
+        "router"
+       ],
+       "explain": "In-flight data is limited to rwnd.",
+       "id": "tl-flow-7"
+      },
+      {
+       "type": "find_error",
+       "prompt": "One statement about flow control is wrong.",
+       "code": {
+        "lang": "plain",
+        "text": "The receiver advertises rwnd\nThe sender limits its in-flight data to rwnd\nA larger amount of buffered data means a larger rwnd\nMany systems adjust RcvBuffer automatically"
+       },
+       "errorLines": [
+        3
+       ],
+       "reason": "More buffered data leaves less free space, so rwnd gets smaller",
+       "wrong": [
+        "rwnd is chosen by the routers",
+        "The sender ignores rwnd",
+        "RcvBuffer can never change"
+       ],
+       "explain": "rwnd is free space, not used space.",
+       "id": "tl-flow-8"
+      }
+     ]
+    },
+    {
+     "id": "connection",
+     "title": "Connection management",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Why a handshake",
+       "body": [
+        "Before exchanging data, sender and receiver “handshake”:",
+        "agree to **establish the connection** (each knows the other is willing), and agree on **connection parameters**, such as the starting sequence numbers.",
+        "Afterwards each side holds the connection state **ESTAB** and variables: sequence numbers in both directions (client-to-server and server-to-client) and the `rcvBuffer` size at both server and client."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "client wants to talk\nserver agrees to talk\nboth agree on starting sequence numbers\nboth hold state: ESTAB"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "One side starts."
+         },
+         {
+          "line": 2,
+          "note": "The other side must be willing."
+         },
+         {
+          "line": 3,
+          "note": "They share the connection parameters."
+         },
+         {
+          "line": 4,
+          "note": "Now data can flow."
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "The 3-way handshake",
+       "body": [
+        "Both create a socket: `socket(AF_INET, SOCK_STREAM)`. The server also does `bind`, `listen(1)` and waits in `accept()`. The client calls `connect()`.",
+        "**1. SYN:** the client picks an initial sequence number x and sends `SYNbit=1, Seq=x`. It is now in **SYNSENT**.",
+        "**2. SYNACK:** the server picks y and sends `SYNbit=1, Seq=y, ACKbit=1, ACKnum=x+1`. It is now in **SYN RCVD**.",
+        "**3. ACK:** the client is now **ESTAB** and sends `ACKbit=1, ACKnum=y+1`. This segment may already carry data. When it arrives the server is **ESTAB**."
+       ],
+       "img": {
+        "src": "img/s42.png",
+        "alt": "TCP three-way handshake with client and server states"
+       },
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "client: connect()  -> SYNbit=1, Seq=x\nserver:            <- SYNbit=1, Seq=y, ACKbit=1, ACKnum=x+1\nclient:            -> ACKbit=1, ACKnum=y+1\nserver: accept() returns"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "The client sends SYN with its starting number x.",
+          "vars": {
+           "client": "SYNSENT",
+           "server": "LISTEN"
+          }
+         },
+         {
+          "line": 2,
+          "note": "The server acknowledges x and sends its own number y.",
+          "vars": {
+           "client": "SYNSENT",
+           "server": "SYN RCVD"
+          }
+         },
+         {
+          "line": 3,
+          "note": "The SYNACK showed the client that the server is live. The client acknowledges y.",
+          "vars": {
+           "client": "ESTAB",
+           "server": "SYN RCVD"
+          }
+         },
+         {
+          "line": 4,
+          "note": "The ACK shows the server that the client is live. `accept()` returns.",
+          "vars": {
+           "client": "ESTAB",
+           "server": "ESTAB"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Closing a connection",
+       "body": [
+        "The client and the server **each close their own side**.",
+        "Send a TCP segment with **FIN bit = 1**. Respond to a received FIN with an **ACK**.",
+        "On receiving a FIN, the ACK can be combined with your own FIN. Simultaneous FIN exchanges can be handled.",
+        "The side that closes also waits a while before finishing, so it can answer a retransmitted FIN."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "Separate",
+          "code": {
+           "lang": "plain",
+           "text": "A -> FIN\nA <- ACK\nA <- FIN\nA -> ACK"
+          },
+          "result": "Four messages",
+          "note": "B acknowledges first and closes its side later."
+         },
+         {
+          "label": "Combined",
+          "code": {
+           "lang": "plain",
+           "text": "A -> FIN\nA <- FIN + ACK\nA -> ACK"
+          },
+          "result": "Three messages",
+          "note": "B closes at the same moment, so FIN and ACK share one segment."
+         },
+         {
+          "label": "Simultaneous",
+          "code": {
+           "lang": "plain",
+           "text": "A -> FIN    FIN <- B\nA -> ACK    ACK <- B"
+          },
+          "result": "Also handled",
+          "note": "Both sides decided to close at once."
+         }
+        ]
+       }
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Complete the handshake. The client chose 1000 and the server chose 5000.",
+       "code": {
+        "lang": "plain",
+        "text": "client -> SYNbit=1, Seq=1000\nserver <- SYNbit=1, Seq=5000, ACKbit=1, ACKnum={{1}}\nclient -> ACKbit=1, ACKnum={{2}}"
+       },
+       "blanks": [
+        {
+         "answer": "1001",
+         "alt": []
+        },
+        {
+         "answer": "5001",
+         "alt": []
+        }
+       ],
+       "chips": [
+        "1000",
+        "5000",
+        "6001"
+       ],
+       "explain": "Each side acknowledges the other’s number plus 1.",
+       "id": "tl-connection-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which state is the server in after receiving the SYN and sending the SYNACK?",
+       "answer": "SYN RCVD",
+       "wrong": [
+        "ESTAB",
+        "LISTEN",
+        "SYNSENT"
+       ],
+       "explain": "It reaches ESTAB only after the final ACK.",
+       "id": "tl-connection-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which state is the client in after sending the SYN?",
+       "answer": "SYNSENT",
+       "wrong": [
+        "SYN RCVD",
+        "ESTAB",
+        "CLOSED"
+       ],
+       "explain": "It waits for the SYNACK.",
+       "id": "tl-connection-5"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which handshake segment may already carry client-to-server data?",
+       "answer": "The third one, the ACK",
+       "wrong": [
+        "The SYN",
+        "The SYNACK",
+        "None of them"
+       ],
+       "explain": "The client is already established when it sends it.",
+       "id": "tl-connection-6"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which server call returns once the handshake is complete?",
+       "answer": "accept()",
+       "wrong": [
+        "bind()",
+        "listen()",
+        "socket()"
+       ],
+       "explain": "`accept()` hands back the connection socket.",
+       "id": "tl-connection-7"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which flag is set to close a connection?",
+       "answer": "FIN",
+       "wrong": [
+        "SYN",
+        "RST",
+        "PSH"
+       ],
+       "explain": "Each side sends its own FIN.",
+       "id": "tl-connection-8"
+      },
+      {
+       "type": "find_error",
+       "prompt": "One line of this handshake is wrong.",
+       "code": {
+        "lang": "plain",
+        "text": "client -> SYNbit=1, Seq=40\nserver <- SYNbit=1, Seq=90, ACKbit=1, ACKnum=40\nclient -> ACKbit=1, ACKnum=91"
+       },
+       "errorLines": [
+        2
+       ],
+       "reason": "ACKnum must be x+1, which is 41",
+       "wrong": [
+        "The server must reuse Seq=40",
+        "The SYN bit must be 0 here",
+        "The client should speak second"
+       ],
+       "explain": "The SYN itself uses up one sequence number.",
+       "id": "tl-connection-9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Congestion control",
+   "subtitle": "Principles, AIMD, slow start, state machine, ECN",
+   "icon": "🚦",
+   "color": "#e8590c",
+   "lessons": [
+    {
+     "id": "congestion",
+     "title": "Principles of congestion control",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "What congestion is",
+       "body": [
+        "Informally: “too many sources sending too much data too fast for the **network** to handle”.",
+        "Signs: **long delays** (queueing in router buffers) and **packet loss** (buffer overflow at routers).",
+        "It is **different from flow control**. Congestion control: too many senders, sending too fast. Flow control: one sender too fast for one receiver."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "Flow control",
+          "code": {
+           "lang": "plain",
+           "text": "1 fast sender -> 1 slow receiver"
+          },
+          "result": "Protects the receiver",
+          "note": "Solved with rwnd."
+         },
+         {
+          "label": "Congestion control",
+          "code": {
+           "lang": "plain",
+           "text": "sender 1 ->\nsender 2 -> [router queue] ->\nsender 3 ->"
+          },
+          "result": "Protects the network",
+          "note": "The queue at the router grows, then overflows.",
+          "bad": true
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Two approaches",
+       "body": [
+        "**End-to-end:** no explicit feedback from the network. Congestion is **inferred** from observed loss and delay. This is the approach taken by classic TCP.",
+        "**Network-assisted:** routers give **direct feedback** to the hosts whose flows pass through a congested router. They may indicate a congestion level or set a sending rate explicitly. Examples: **TCP ECN, ATM, DECbit**."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "End-to-end",
+          "code": {
+           "lang": "plain",
+           "text": "router drops or delays packets\nsender notices loss / delay\nsender slows down"
+          },
+          "result": "Inferred",
+          "note": "The network says nothing."
+         },
+         {
+          "label": "Network-assisted",
+          "code": {
+           "lang": "plain",
+           "text": "router is getting congested\nrouter marks or tells the hosts\nsender slows down"
+          },
+          "result": "Told directly",
+          "note": "Feedback can arrive before any loss happens."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which is a sign of congestion?",
+       "answer": "Long queueing delays in routers",
+       "wrong": [
+        "A full receive buffer in one host",
+        "A bad checksum",
+        "A closed port"
+       ],
+       "explain": "Delay and loss at routers are the signs.",
+       "id": "tl-congestion-2"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Why does packet loss happen during congestion?",
+       "answer": "Router buffers overflow",
+       "wrong": [
+        "The receiver reads too fast",
+        "TCP deletes old segments",
+        "DNS times out"
+       ],
+       "explain": "A queue has limited room.",
+       "id": "tl-congestion-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "One sender is too fast for one receiver. What is needed?",
+       "answer": "Flow control",
+       "wrong": [
+        "Congestion control",
+        "A new handshake",
+        "ECN"
+       ],
+       "explain": "The network is fine. The receiver is the limit.",
+       "id": "tl-congestion-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Many senders together overload a router. What is needed?",
+       "answer": "Congestion control",
+       "wrong": [
+        "Flow control",
+        "A bigger rwnd",
+        "Longer port numbers"
+       ],
+       "explain": "The network is the limit.",
+       "id": "tl-congestion-5"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which approach infers congestion from loss and delay?",
+       "answer": "End-to-end congestion control",
+       "wrong": [
+        "Network-assisted congestion control",
+        "Flow control",
+        "Connection management"
+       ],
+       "explain": "Classic TCP works this way.",
+       "id": "tl-congestion-6"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which of these is a network-assisted example?",
+       "answer": "DECbit",
+       "wrong": [
+        "UDP",
+        "DNS",
+        "SNMP"
+       ],
+       "explain": "ECN, ATM and DECbit are the examples.",
+       "id": "tl-congestion-7"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Fill in the blanks.",
+       "code": {
+        "lang": "plain",
+        "text": "end-to-end: congestion is {{1}} from loss and delay\nnetwork-assisted: {{2}} give direct feedback\nflow control: protects one {{3}}"
+       },
+       "blanks": [
+        {
+         "answer": "inferred",
+         "alt": []
+        },
+        {
+         "answer": "routers",
+         "alt": []
+        },
+        {
+         "answer": "receiver",
+         "alt": []
+        }
+       ],
+       "chips": [
+        "announced",
+        "applications",
+        "router"
+       ],
+       "explain": "Inferred by hosts, or reported by routers.",
+       "id": "tl-congestion-8"
+      }
+     ]
+    },
+    {
+     "id": "aimd",
+     "title": "AIMD and the congestion window",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "AIMD",
+       "body": [
+        "Senders increase their sending rate until packet loss (congestion) occurs, then decrease it on the loss event.",
+        "**Additive increase:** add 1 MSS every RTT until loss is detected.",
+        "**Multiplicative decrease:** cut the rate in half at each loss event.",
+        "The result is a **sawtooth** shape: TCP is probing for bandwidth."
+       ],
+       "img": {
+        "src": "img/s49.png",
+        "alt": "AIMD sawtooth graph of sending rate over time"
+       },
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "RTT 1: cwnd 10\nRTT 2: cwnd 11\nRTT 3: cwnd 12\nRTT 4: loss  -> cwnd 6\nRTT 5: cwnd 7"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "The sender probes for more bandwidth.",
+          "vars": {
+           "cwnd": 10
+          }
+         },
+         {
+          "line": 2,
+          "note": "Additive increase: +1 MSS per RTT.",
+          "vars": {
+           "cwnd": 11
+          }
+         },
+         {
+          "line": 3,
+          "note": "Still no loss, so still +1.",
+          "vars": {
+           "cwnd": 12
+          }
+         },
+         {
+          "line": 4,
+          "note": "Multiplicative decrease: half.",
+          "vars": {
+           "cwnd": 6
+          }
+         },
+         {
+          "line": 5,
+          "note": "And the climb starts again.",
+          "vars": {
+           "cwnd": 7
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "More on AIMD",
+       "body": [
+        "Cut **in half** when loss is detected by a **triple duplicate ACK** (TCP Reno).",
+        "Cut to **1 MSS** when loss is detected by **timeout**. TCP Tahoe cuts to 1 MSS for a triple duplicate ACK as well.",
+        "Why AIMD? It is a **distributed, asynchronous** algorithm that has been shown to optimise congested flow rates network wide and to have desirable stability properties."
+       ]
+      },
+      {
+       "type": "concept",
+       "title": "cwnd limits the sender",
+       "body": [
+        "The sender keeps `LastByteSent − LastByteAcked ≤ cwnd`.",
+        "**cwnd** changes with the observed congestion. This is how TCP does congestion control.",
+        "Roughly: send cwnd bytes, wait one RTT for the ACKs, send more. So **TCP rate ≈ cwnd / RTT** bytes per second."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "cwnd = 14600 bytes, RTT = 0.1 s\nsend 14600 bytes\nwait one RTT for ACKs\nrate = 14600 / 0.1 = 146000 bytes/s"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "14600 bytes is 10 segments of 1460 bytes.",
+          "vars": {
+           "cwnd": 14600,
+           "RTT": "100 ms"
+          }
+         },
+         {
+          "line": 2,
+          "note": "Everything the window allows goes out.",
+          "vars": {
+           "in flight": 14600
+          }
+         },
+         {
+          "line": 3,
+          "note": "The ACKs come back after one round trip."
+         },
+         {
+          "line": 4,
+          "note": "Divide the window by the round trip time.",
+          "vars": {
+           "rate": "146000 B/s"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "mcq",
+       "prompt": "What does additive increase add, and how often?",
+       "answer": "1 MSS every RTT",
+       "wrong": [
+        "1 MSS every second",
+        "Double every RTT",
+        "1 byte for every ACK"
+       ],
+       "explain": "A slow, steady probe.",
+       "id": "tl-aimd-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "cwnd is 20 MSS and loss is detected by triple duplicate ACK. What is half of the window, the new ssthresh?",
+       "answer": "10 MSS",
+       "wrong": [
+        "1 MSS",
+        "20 MSS",
+        "19 MSS"
+       ],
+       "explain": "Multiplicative decrease halves it.",
+       "id": "tl-aimd-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "cwnd is 20 MSS and a timeout occurs. What does cwnd become?",
+       "answer": "1 MSS",
+       "wrong": [
+        "10 MSS",
+        "19 MSS",
+        "13 MSS"
+       ],
+       "explain": "A timeout sends the window back to 1 MSS.",
+       "id": "tl-aimd-5"
+      },
+      {
+       "type": "mcq",
+       "prompt": "cwnd = 20000 bytes and RTT = 0.2 s. What is the approximate rate?",
+       "answer": "100000 bytes/s",
+       "wrong": [
+        "4000 bytes/s",
+        "20000 bytes/s",
+        "400000 bytes/s"
+       ],
+       "explain": "Rate ≈ cwnd / RTT = 20000 / 0.2.",
+       "id": "tl-aimd-6"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which inequality limits the sender?",
+       "answer": "LastByteSent − LastByteAcked ≤ cwnd",
+       "wrong": [
+        "LastByteSent + cwnd ≤ LastByteAcked",
+        "cwnd ≤ RTT",
+        "LastByteAcked − LastByteSent ≥ cwnd"
+       ],
+       "explain": "The left side is the data in flight.",
+       "id": "tl-aimd-7"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Complete AIMD.",
+       "code": {
+        "lang": "plain",
+        "text": "Additive {{1}}:       cwnd + {{2}} MSS every RTT\nMultiplicative {{3}}: cwnd / 2 at a loss event"
+       },
+       "blanks": [
+        {
+         "answer": "Increase",
+         "alt": [
+          "increase"
+         ]
+        },
+        {
+         "answer": "1",
+         "alt": []
+        },
+        {
+         "answer": "Decrease",
+         "alt": [
+          "decrease"
+         ]
+        }
+       ],
+       "chips": [
+        "2",
+        "Delay",
+        "Detection"
+       ],
+       "explain": "AIMD: Additive Increase, Multiplicative Decrease.",
+       "id": "tl-aimd-8"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Why is AIMD used?",
+       "answer": "It is distributed and has been shown to share congested capacity well and stably",
+       "wrong": [
+        "It never loses a packet",
+        "It needs a central controller",
+        "It makes headers smaller"
+       ],
+       "explain": "Each sender acts on its own, with no coordinator.",
+       "id": "tl-aimd-9"
+      }
+     ]
+    },
+    {
+     "id": "slow-start",
+     "title": "Slow start, ssthresh, Tahoe and Reno",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Detection, algorithms, versions",
+       "body": [
+        "Congestion is **detected** by two events: a **timeout (RTO)** with no ACK, or **three duplicate ACKs**.",
+        "The three **policy algorithms** are **slow start**, **congestion avoidance** and **fast recovery**.",
+        "**TCP Tahoe** uses slow start and congestion avoidance, and treats both events the same way. (The slide spells it “Taho”.)",
+        "**TCP Reno** adds fast recovery and treats the two events differently."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "Tahoe",
+          "code": {
+           "lang": "plain",
+           "text": "timeout      -> cwnd = 1 MSS\n3 dup ACKs   -> cwnd = 1 MSS"
+          },
+          "result": "Same reaction",
+          "note": "Slow start and congestion avoidance only."
+         },
+         {
+          "label": "Reno",
+          "code": {
+           "lang": "plain",
+           "text": "timeout      -> cwnd = 1 MSS\n3 dup ACKs   -> fast recovery"
+          },
+          "result": "Different reactions",
+          "note": "Duplicate ACKs show data is still getting through, so Reno does not go back to 1."
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Slow start",
+       "body": [
+        "When a connection begins, the rate grows **exponentially** until the first loss event.",
+        "Initially `cwnd = 1 MSS`. It **doubles every RTT**, which is done by adding 1 MSS for **every ACK** received.",
+        "The initial rate is slow, but it ramps up exponentially fast."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "RTT 1: send 1 segment,  1 ACK  comes back\nRTT 2: send 2 segments, 2 ACKs come back\nRTT 3: send 4 segments, 4 ACKs come back\nRTT 4: send 8 segments"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "Start with one segment.",
+          "vars": {
+           "cwnd": 1
+          }
+         },
+         {
+          "line": 2,
+          "note": "1 ACK added 1 MSS: now 2.",
+          "vars": {
+           "cwnd": 2
+          }
+         },
+         {
+          "line": 3,
+          "note": "2 ACKs added 2 MSS: now 4.",
+          "vars": {
+           "cwnd": 4
+          }
+         },
+         {
+          "line": 4,
+          "note": "Doubling every round trip.",
+          "vars": {
+           "cwnd": 8
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Switching to congestion avoidance",
+       "body": [
+        "When should exponential growth become linear? When cwnd reaches **half of its value before the last loss**.",
+        "This is kept in the variable **ssthresh**. On a loss event, `ssthresh` is set to half of cwnd just before the loss.",
+        "In the graph, ssthresh is 8: cwnd goes 1, 2, 4, 8, then 9, 10, 11, 12, and then a loss.",
+        "More practice from the book authors: http://gaia.cs.umass.edu/kurose_ross/interactive/"
+       ],
+       "img": {
+        "src": "img/s54.png",
+        "alt": "Congestion window per transmission round: exponential up to ssthresh 8, then linear to 12, then a loss"
+       },
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "round 1-4: slow start        1  2  4  8\nround 5-8: avoidance         9 10 11 12\nloss at cwnd = 12\nTahoe next:                  1  2  4  6  7\nReno (3 dup ACKs) next:      9, then 6  7  8"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "Exponential growth up to ssthresh.",
+          "vars": {
+           "ssthresh": 8,
+           "cwnd": 8
+          }
+         },
+         {
+          "line": 2,
+          "note": "Now +1 per round.",
+          "vars": {
+           "ssthresh": 8,
+           "cwnd": 12
+          }
+         },
+         {
+          "line": 3,
+          "note": "ssthresh becomes 12 / 2.",
+          "vars": {
+           "ssthresh": 6
+          }
+         },
+         {
+          "line": 4,
+          "note": "Back to 1. Slow start doubles only up to ssthresh 6, then grows by 1.",
+          "vars": {
+           "ssthresh": 6
+          }
+         },
+         {
+          "line": 5,
+          "note": "Fast recovery uses ssthresh + 3 = 9. A new ACK sets cwnd to ssthresh and avoidance continues.",
+          "vars": {
+           "ssthresh": 6
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "mcq",
+       "prompt": "How fast does cwnd grow in slow start?",
+       "answer": "It doubles every RTT",
+       "wrong": [
+        "By 1 MSS every RTT",
+        "It stays at 1 MSS",
+        "It triples every ACK"
+       ],
+       "explain": "One extra MSS per ACK doubles the window each round.",
+       "id": "tl-slow-start-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "In slow start with no loss, cwnd is 1 MSS in round 1. What is cwnd in round 5?",
+       "answer": "16 MSS",
+       "wrong": [
+        "5 MSS",
+        "8 MSS",
+        "32 MSS"
+       ],
+       "explain": "Rounds 1 to 5: 1, 2, 4, 8, 16.",
+       "id": "tl-slow-start-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "A loss happens when cwnd = 24 MSS. What is the new ssthresh?",
+       "answer": "12 MSS",
+       "wrong": [
+        "24 MSS",
+        "1 MSS",
+        "15 MSS"
+       ],
+       "explain": "ssthresh is half of cwnd just before the loss.",
+       "id": "tl-slow-start-5"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Tahoe, ssthresh = 8. cwnd starts at 1 after a loss. Which sequence per round is right?",
+       "answer": "1, 2, 4, 8, 9, 10",
+       "wrong": [
+        "1, 2, 3, 4, 5, 6",
+        "1, 2, 4, 8, 16, 32",
+        "8, 9, 10, 11, 12, 13"
+       ],
+       "explain": "Double up to ssthresh, then add 1.",
+       "id": "tl-slow-start-6"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which version has fast recovery?",
+       "answer": "TCP Reno",
+       "wrong": [
+        "TCP Tahoe",
+        "UDP",
+        "Neither"
+       ],
+       "explain": "Reno treats triple duplicate ACKs differently.",
+       "id": "tl-slow-start-7"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Complete the loss reaction.",
+       "code": {
+        "lang": "plain",
+        "text": "loss at cwnd = 16 MSS\nssthresh  = {{1}} MSS\ntimeout:  cwnd = {{2}} MSS and the state is {{3}} start"
+       },
+       "blanks": [
+        {
+         "answer": "8",
+         "alt": []
+        },
+        {
+         "answer": "1",
+         "alt": []
+        },
+        {
+         "answer": "slow",
+         "alt": [
+          "Slow"
+         ]
+        }
+       ],
+       "chips": [
+        "16",
+        "11",
+        "fast"
+       ],
+       "explain": "A timeout always returns to slow start.",
+       "id": "tl-slow-start-8"
+      },
+      {
+       "type": "find_error",
+       "prompt": "ssthresh is 8. One round is wrong.",
+       "code": {
+        "lang": "plain",
+        "text": "round 1: cwnd = 1\nround 2: cwnd = 2\nround 3: cwnd = 4\nround 4: cwnd = 8\nround 5: cwnd = 16"
+       },
+       "errorLines": [
+        5
+       ],
+       "reason": "At ssthresh the growth becomes linear, so round 5 is 9",
+       "wrong": [
+        "Round 2 should be 3",
+        "Slow start must begin at 8",
+        "Round 4 should be 6"
+       ],
+       "explain": "Congestion avoidance adds 1 MSS per round.",
+       "id": "tl-slow-start-9"
+      }
+     ]
+    },
+    {
+     "id": "fsm",
+     "title": "The congestion control state machine",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Start and slow start",
+       "body": [
+        "Start: `cwnd = 1 MSS`, `ssthresh = 64 KB`, `dupACKcount = 0`, state **slow start**.",
+        "**New ACK:** `cwnd = cwnd + MSS`, `dupACKcount = 0`, send new segments as allowed.",
+        "**Duplicate ACK:** `dupACKcount++`.",
+        "When `cwnd ≥ ssthresh`, move to **congestion avoidance**."
+       ],
+       "img": {
+        "src": "img/s55.png",
+        "alt": "State machine with slow start, congestion avoidance and fast recovery"
+       },
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "start            cwnd=1 MSS, ssthresh=64 KB\nnew ACK          cwnd = cwnd + MSS\ncwnd >= ssthresh -> congestion avoidance\nnew ACK          cwnd = cwnd + MSS*(MSS/cwnd)\ndupACKcount == 3 -> fast recovery\nnew ACK          cwnd = ssthresh -> avoidance"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "The first state.",
+          "vars": {
+           "state": "slow start",
+           "dupACKcount": 0
+          }
+         },
+         {
+          "line": 2,
+          "note": "Exponential growth.",
+          "vars": {
+           "state": "slow start"
+          }
+         },
+         {
+          "line": 3,
+          "note": "The threshold is reached.",
+          "vars": {
+           "state": "congestion avoidance"
+          }
+         },
+         {
+          "line": 4,
+          "note": "Linear growth: about 1 MSS per RTT in total.",
+          "vars": {
+           "state": "congestion avoidance"
+          }
+         },
+         {
+          "line": 5,
+          "note": "`ssthresh = cwnd/2`, `cwnd = ssthresh + 3`, resend the missing segment.",
+          "vars": {
+           "state": "fast recovery"
+          }
+         },
+         {
+          "line": 6,
+          "note": "The loss is repaired.",
+          "vars": {
+           "state": "congestion avoidance",
+           "dupACKcount": 0
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Congestion avoidance and fast recovery",
+       "body": [
+        "**Congestion avoidance, new ACK:** `cwnd = cwnd + MSS × (MSS/cwnd)`, `dupACKcount = 0`. A duplicate ACK does `dupACKcount++`.",
+        "**dupACKcount == 3** (from slow start or avoidance): `ssthresh = cwnd/2`, `cwnd = ssthresh + 3`, retransmit the missing segment, go to **fast recovery**.",
+        "**Fast recovery:** each further duplicate ACK does `cwnd = cwnd + MSS`. A **new ACK** sets `cwnd = ssthresh`, `dupACKcount = 0`, and goes to congestion avoidance."
+       ]
+      },
+      {
+       "type": "concept",
+       "title": "Timeout, from any state",
+       "body": [
+        "`ssthresh = cwnd/2`, `cwnd = 1 MSS`, `dupACKcount = 0`, retransmit the missing segment, and go to **slow start**."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "In slow start",
+          "code": {
+           "lang": "plain",
+           "text": "timeout -> slow start"
+          },
+          "result": "cwnd = 1 MSS",
+          "note": "Stays in slow start.",
+          "bad": true
+         },
+         {
+          "label": "In avoidance",
+          "code": {
+           "lang": "plain",
+           "text": "timeout -> slow start"
+          },
+          "result": "cwnd = 1 MSS",
+          "note": "Goes back to slow start.",
+          "bad": true
+         },
+         {
+          "label": "In fast recovery",
+          "code": {
+           "lang": "plain",
+           "text": "timeout -> slow start"
+          },
+          "result": "cwnd = 1 MSS",
+          "note": "Goes back to slow start.",
+          "bad": true
+         }
+        ]
+       }
+      },
+      {
+       "type": "mcq",
+       "prompt": "What is the initial ssthresh in the state machine?",
+       "answer": "64 KB",
+       "wrong": [
+        "1 MSS",
+        "4096 bytes",
+        "8 MSS"
+       ],
+       "explain": "cwnd starts at 1 MSS and ssthresh at 64 KB.",
+       "id": "tl-fsm-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "When does slow start move to congestion avoidance?",
+       "answer": "When cwnd ≥ ssthresh",
+       "wrong": [
+        "After the first ACK",
+        "At a timeout",
+        "When dupACKcount == 3"
+       ],
+       "explain": "Three duplicates lead to fast recovery instead.",
+       "id": "tl-fsm-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "In fast recovery a new ACK arrives. What happens?",
+       "answer": "cwnd = ssthresh and go to congestion avoidance",
+       "wrong": [
+        "cwnd = 1 MSS and go to slow start",
+        "cwnd doubles",
+        "Stay in fast recovery"
+       ],
+       "explain": "Fast recovery ends on a new ACK.",
+       "id": "tl-fsm-5"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Using the state machine: cwnd = 12 MSS and the third duplicate ACK arrives. What are ssthresh and cwnd?",
+       "answer": "ssthresh 6, cwnd 9",
+       "wrong": [
+        "ssthresh 6, cwnd 1",
+        "ssthresh 12, cwnd 15",
+        "ssthresh 9, cwnd 6"
+       ],
+       "explain": "ssthresh = 12/2, then cwnd = ssthresh + 3.",
+       "id": "tl-fsm-6"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Congestion avoidance with cwnd = 10 MSS: how much does one new ACK add?",
+       "answer": "One tenth of an MSS",
+       "wrong": [
+        "1 MSS",
+        "10 MSS",
+        "Nothing"
+       ],
+       "explain": "MSS × (MSS/cwnd) = MSS/10. Ten ACKs add about 1 MSS.",
+       "id": "tl-fsm-7"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Complete the triple duplicate ACK rule.",
+       "code": {
+        "lang": "plain",
+        "text": "dupACKcount == {{1}}\nssthresh = cwnd / {{2}}\ncwnd = ssthresh + {{3}}\nretransmit the missing segment"
+       },
+       "blanks": [
+        {
+         "answer": "3",
+         "alt": []
+        },
+        {
+         "answer": "2",
+         "alt": []
+        },
+        {
+         "answer": "3",
+         "alt": []
+        }
+       ],
+       "chips": [
+        "1",
+        "4",
+        "64"
+       ],
+       "explain": "Three duplicates, halve, add three.",
+       "id": "tl-fsm-8"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Complete the timeout rule.",
+       "code": {
+        "lang": "plain",
+        "text": "ssthresh = cwnd/2\ncwnd = {{1}} MSS\ndupACKcount = {{2}}\nstate: {{3}} start"
+       },
+       "blanks": [
+        {
+         "answer": "1",
+         "alt": []
+        },
+        {
+         "answer": "0",
+         "alt": []
+        },
+        {
+         "answer": "slow",
+         "alt": [
+          "Slow"
+         ]
+        }
+       ],
+       "chips": [
+        "3",
+        "2",
+        "fast"
+       ],
+       "explain": "A timeout restarts from slow start.",
+       "id": "tl-fsm-9"
+      }
+     ]
+    },
+    {
+     "id": "delay-ecn",
+     "title": "Bottleneck, delay-based control and ECN",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "The bottleneck link",
+       "body": [
+        "Classic TCP increases its sending rate until packet loss occurs at some router’s output: the **bottleneck link**. It is almost always busy, and its queue is almost never empty and sometimes overflows.",
+        "Insight 1: increasing the sending rate will **not** increase end-to-end throughput once the bottleneck is congested.",
+        "Insight 2: increasing the sending rate **will** increase the measured RTT.",
+        "Goal: “keep the end-to-end pipe just full, but not fuller”."
+       ],
+       "img": {
+        "src": "img/s57.png",
+        "alt": "A congested bottleneck link and its queue between source and destination"
+       },
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "Below capacity",
+          "code": {
+           "lang": "plain",
+           "text": "send rate < link rate\nqueue: empty"
+          },
+          "result": "Link is not full",
+          "note": "Sending more raises throughput."
+         },
+         {
+          "label": "Just full",
+          "code": {
+           "lang": "plain",
+           "text": "send rate = link rate\nqueue: tiny"
+          },
+          "result": "Ideal",
+          "note": "Maximum throughput with low delay."
+         },
+         {
+          "label": "Too full",
+          "code": {
+           "lang": "plain",
+           "text": "send rate > link rate\nqueue: growing"
+          },
+          "result": "More delay, no more throughput",
+          "note": "RTT rises, and finally packets are dropped.",
+          "bad": true
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Delay-based congestion control",
+       "body": [
+        "`RTTmin` is the minimum observed RTT, taken as the uncongested path. **Uncongested throughput** is `cwnd / RTTmin`.",
+        "**Measured throughput** = bytes sent in the last RTT interval / `RTTmeasured`.",
+        "If measured throughput is very close to uncongested throughput, **increase cwnd linearly**. If it is far below, **decrease cwnd linearly**.",
+        "This controls congestion **without forcing loss**, with high throughput and low delay. Several deployed TCPs do this: **BBR** runs on Google’s internal backbone network."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "cwnd = 100000 bytes, RTTmin = 0.1 s\nuncongested = 100000 / 0.1 = 1000000 B/s\ncase 1: RTTmeasured 0.102 s -> about 980000 B/s\ncase 2: RTTmeasured 0.2 s   ->        500000 B/s"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "The window and the best round trip ever seen."
+         },
+         {
+          "line": 2,
+          "note": "What we would get with an empty path.",
+          "vars": {
+           "uncongested": "1000000 B/s"
+          }
+         },
+         {
+          "line": 3,
+          "note": "Very close to the ideal: **increase** cwnd.",
+          "vars": {
+           "action": "increase"
+          }
+         },
+         {
+          "line": 4,
+          "note": "Far below: queues are building, so **decrease** cwnd.",
+          "vars": {
+           "action": "decrease"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Explicit congestion notification (ECN)",
+       "body": [
+        "ECN is **network-assisted** congestion control that TCP deployments often use.",
+        "A congested router marks **two bits in the IP header** (ToS field). The network operator chooses the policy for when to mark.",
+        "The mark travels to the destination, which sets the **ECE** bit on its ACK to tell the sender. The sender then reduces its window, much as it would for a loss.",
+        "So it involves both IP (ECN bits) and TCP (the C and E header bits). No packet has to be lost."
+       ],
+       "img": {
+        "src": "img/s60.png",
+        "alt": "Router changes ECN bits from 10 to 11, destination returns a TCP ACK with ECE=1"
+       },
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "plain",
+         "text": "source -> IP datagram, ECN=10\ncongested router marks   ECN=11\ndestination receives     ECN=11\ndestination -> TCP ACK with ECE=1\nsource reduces cwnd"
+        },
+        "frames": [
+         {
+          "line": 1,
+          "note": "The datagram leaves marked as ECN capable.",
+          "vars": {
+           "ECN": "10"
+          }
+         },
+         {
+          "line": 2,
+          "note": "The router signals congestion instead of dropping.",
+          "vars": {
+           "ECN": "11"
+          }
+         },
+         {
+          "line": 3,
+          "note": "The indication reaches the destination."
+         },
+         {
+          "line": 4,
+          "note": "The destination tells the sender with the ECE bit.",
+          "vars": {
+           "ECE": 1
+          }
+         },
+         {
+          "line": 5,
+          "note": "The sender backs off."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mcq",
+       "prompt": "Once the bottleneck link is congested, what does sending faster achieve?",
+       "answer": "A longer RTT, not more throughput",
+       "wrong": [
+        "More throughput",
+        "A shorter queue",
+        "Fewer losses"
+       ],
+       "explain": "The link cannot go faster, so the queue grows.",
+       "id": "tl-delay-ecn-3"
+      },
+      {
+       "type": "mcq",
+       "prompt": "What does RTTmin stand for?",
+       "answer": "The smallest RTT observed, taken as the uncongested path",
+       "wrong": [
+        "The timeout value",
+        "The average of all samples",
+        "The RTT of the last lost segment"
+       ],
+       "explain": "It gives the baseline.",
+       "id": "tl-delay-ecn-4"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Measured throughput is far below cwnd/RTTmin. What does delay-based TCP do?",
+       "answer": "Decrease cwnd linearly",
+       "wrong": [
+        "Increase cwnd linearly",
+        "Set cwnd to 64 KB",
+        "Close the connection"
+       ],
+       "explain": "The path is congested.",
+       "id": "tl-delay-ecn-5"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Which is the delay-based example?",
+       "answer": "BBR",
+       "wrong": [
+        "Tahoe",
+        "DECbit",
+        "SNMP"
+       ],
+       "explain": "BBR is used on Google’s backbone.",
+       "id": "tl-delay-ecn-6"
+      },
+      {
+       "type": "mcq",
+       "prompt": "Who marks the ECN bits to signal congestion?",
+       "answer": "A network router",
+       "wrong": [
+        "The sending application",
+        "The DNS server",
+        "The receiver socket"
+       ],
+       "explain": "The router that is congested marks the IP header.",
+       "id": "tl-delay-ecn-7"
+      },
+      {
+       "type": "mcq",
+       "prompt": "How does the destination tell the sender about congestion?",
+       "answer": "It sets the ECE bit on an ACK",
+       "wrong": [
+        "It drops the next segment",
+        "It sends a FIN",
+        "It sets rwnd to 0"
+       ],
+       "explain": "ECE is carried back in the TCP header.",
+       "id": "tl-delay-ecn-8"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Complete the ECN path.",
+       "code": {
+        "lang": "plain",
+        "text": "router marks bits in the {{1}} header\ndestination sets the {{2}} bit\nin a TCP {{3}} segment"
+       },
+       "blanks": [
+        {
+         "answer": "IP",
+         "alt": []
+        },
+        {
+         "answer": "ECE",
+         "alt": [
+          "ece"
+         ]
+        },
+        {
+         "answer": "ACK",
+         "alt": [
+          "ack"
+         ]
+        }
+       ],
+       "chips": [
+        "TCP",
+        "FIN",
+        "SYN"
+       ],
+       "explain": "IP carries the mark forward, TCP carries it back.",
+       "id": "tl-delay-ecn-9"
+      },
+      {
+       "type": "fill_blank",
+       "prompt": "Complete the delay-based formula.",
+       "code": {
+        "lang": "plain",
+        "text": "uncongested throughput = {{1}} / RTT{{2}}"
+       },
+       "blanks": [
+        {
+         "answer": "cwnd",
+         "alt": [
+          "CWND"
+         ]
+        },
+        {
+         "answer": "min",
+         "alt": [
+          "MIN"
+         ]
+        }
+       ],
+       "chips": [
+        "rwnd",
+        "max",
+        "MSS"
+       ],
+       "explain": "cwnd / RTTmin.",
+       "id": "tl-delay-ecn-10"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

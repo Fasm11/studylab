@@ -1,0 +1,32 @@
+{
+  "name": "studylab courses",
+  "courses": [
+    {
+      "id": "java-oop",
+      "version": 3,
+      "title": "Java OOP",
+      "subtitle": "Lectures 04–07 · objects, inheritance, polymorphism",
+      "icon": "☕",
+      "color": "#7048e8",
+      "url": "java-oop/course.json"
+    },
+    {
+      "id": "net-transport",
+      "version": 3,
+      "title": "Fundamentals of Communications",
+      "subtitle": "Transport layer · UDP, TCP, flow and congestion control",
+      "icon": "🌐",
+      "color": "#1971c2",
+      "url": "net-transport/course.json"
+    },
+    {
+      "id": "java-exam",
+      "version": 3,
+      "title": "Practice Exam",
+      "subtitle": "CSC231 · 8 questions, 8 marks",
+      "icon": "📝",
+      "color": "#2f9e44",
+      "url": "java-exam/course.json"
+    }
+  ]
+}

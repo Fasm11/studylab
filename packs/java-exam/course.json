@@ -1,0 +1,2241 @@
+{
+ "version": 3,
+ "id": "java-exam",
+ "order": 99,
+ "exam": true,
+ "title": "Practice Exam",
+ "subtitle": "CSC231 · 8 questions, 8 marks",
+ "icon": "📝",
+ "color": "#2f9e44",
+ "lessons": [
+  {
+   "id": "q1",
+   "title": "Q1 · Constructor chain output",
+   "steps": [
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class GrandParent {\n    GrandParent() { System.out.println(\"GrandParent constructor\"); }\n}\nclass Parent extends GrandParent {\n    Parent() { System.out.println(\"Parent constructor\"); }\n    void show() { System.out.println(\"Parent show\"); }\n}\nclass Child extends Parent {\n    Child() { super(); System.out.println(\"Child constructor\"); }\n    void show() { super.show(); System.out.println(\"Child show\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Child c = new Child();\n        c.show();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "GrandParent constructor\nParent constructor\nChild constructor\nParent show\nChild show"
+     },
+     "wrong": [
+      {
+       "stdout": "Child constructor\nParent constructor\nGrandParent constructor\nParent show\nChild show"
+      },
+      {
+       "stdout": "GrandParent constructor\nParent constructor\nChild constructor\nChild show\nParent show"
+      },
+      {
+       "stdout": "GrandParent constructor\nParent constructor\nChild constructor\nChild show"
+      }
+     ],
+     "explain": "Constructors run from the top of the chain down. `super.show()` runs the parent version first.",
+     "id": "ex1-1-1",
+     "prompt": "Q1. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class A {\n    A() { System.out.println(\"A()\"); }\n}\nclass B extends A {\n    B() {\n        this(5);\n        System.out.println(\"B()\");\n    }\n    B(int x) { System.out.println(\"B(int) x = \" + x); }\n}\nclass C extends B {\n    C() { System.out.println(\"C()\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new C();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "A()\nB(int) x = 5\nB()\nC()"
+     },
+     "wrong": [
+      {
+       "stdout": "C()\nB()\nB(int) x = 5\nA()"
+      },
+      {
+       "stdout": "A()\nB()\nB(int) x = 5\nC()"
+      },
+      {
+       "stdout": "B(int) x = 5\nB()\nC()"
+      }
+     ],
+     "explain": "`C()` calls `B()`, `B()` jumps to `B(int)` with `this(5)`, and `B(int)` calls `A()` first.",
+     "id": "ex1-2-1",
+     "prompt": "Q1. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Device {\n    Device() { System.out.println(\"Device\"); }\n}\nclass Phone extends Device {\n    Phone() {\n        this(\"Unknown\");\n        System.out.println(\"Phone ready\");\n    }\n    Phone(String brand) { System.out.println(\"Brand: \" + brand); }\n}\nclass SmartPhone extends Phone {\n    SmartPhone() {\n        super(\"Nova\");\n        System.out.println(\"SmartPhone ready\");\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new SmartPhone();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "Device\nBrand: Nova\nSmartPhone ready"
+     },
+     "wrong": [
+      {
+       "stdout": "Device\nBrand: Unknown\nPhone ready\nSmartPhone ready"
+      },
+      {
+       "stdout": "Device\nBrand: Nova\nPhone ready\nSmartPhone ready"
+      },
+      {
+       "stdout": "Brand: Nova\nSmartPhone ready"
+      }
+     ],
+     "explain": "`super(\"Nova\")` goes straight to `Phone(String)`, so `Phone()` never runs. `Device` still prints first.",
+     "id": "ex1-3-1",
+     "prompt": "Q1. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Person {\n    Person() { this(\"none\"); System.out.println(\"P1\"); }\n    Person(String s) { System.out.println(\"P2 \" + s); }\n}\nclass Student extends Person {\n    Student() { this(7); System.out.println(\"S1\"); }\n    Student(int n) { System.out.println(\"S2 \" + n); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Student();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "P2 none\nP1\nS2 7\nS1"
+     },
+     "wrong": [
+      {
+       "stdout": "P1\nP2 none\nS1\nS2 7"
+      },
+      {
+       "stdout": "S2 7\nS1"
+      },
+      {
+       "stdout": "P2 none\nS2 7\nP1\nS1"
+      }
+     ],
+     "explain": "`Student(int)` calls `Person()`, which first runs `Person(String)`. Then each caller finishes after the one it called.",
+     "id": "ex1-4-1",
+     "prompt": "Q1. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Base {\n    Base() { show(); }\n    void show() { System.out.println(\"Base show\"); }\n}\nclass Derived extends Base {\n    int value = 42;\n    @Override\n    void show() { System.out.println(\"value = \" + value); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Derived d = new Derived();\n        d.show();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "value = 0\nvalue = 42"
+     },
+     "wrong": [
+      {
+       "stdout": "value = 42\nvalue = 42"
+      },
+      {
+       "stdout": "Base show\nvalue = 42"
+      },
+      "compile"
+     ],
+     "explain": "`show()` is overridden, so even the parent constructor runs the child version. `value` is still 0 at that moment.",
+     "id": "ex1-5-1",
+     "prompt": "Q1. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class X {\n    X(int n) { System.out.println(\"X \" + n); }\n}\nclass Y extends X {\n    Y(int n) {\n        super(n * 2);\n        System.out.println(\"Y \" + n);\n    }\n}\nclass Z extends Y {\n    Z() {\n        super(3);\n        System.out.println(\"Z\");\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Z();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "X 6\nY 3\nZ"
+     },
+     "wrong": [
+      {
+       "stdout": "Z\nY 3\nX 6"
+      },
+      {
+       "stdout": "X 3\nY 3\nZ"
+      },
+      {
+       "stdout": "X 6\nY 6\nZ"
+      }
+     ],
+     "explain": "`Z` passes 3 to `Y`, and `Y` passes 3 * 2 to `X`. The prints happen from `X` down.",
+     "id": "ex1-6-1",
+     "prompt": "Q1. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Account {\n    static int count = 0;\n    Account() { count++; System.out.println(\"Account \" + count); }\n}\nclass Savings extends Account {\n    Savings() { System.out.println(\"Savings\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Savings();\n        new Account();\n        new Savings();\n        System.out.println(Account.count);\n    }\n}"
+     },
+     "answer": {
+      "stdout": "Account 1\nSavings\nAccount 2\nAccount 3\nSavings\n3"
+     },
+     "wrong": [
+      {
+       "stdout": "Savings\nAccount 1\nAccount 2\nSavings\nAccount 3\n3"
+      },
+      {
+       "stdout": "Account 1\nSavings\nAccount 1\nAccount 1\nSavings\n1"
+      },
+      {
+       "stdout": "Account 1\nSavings\nAccount 2\nSavings\n2"
+      }
+     ],
+     "explain": "Every `new Savings()` also runs `Account()`. The static `count` is shared by all objects.",
+     "id": "ex1-7-1",
+     "prompt": "Q1. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Food {\n    Food() { System.out.println(\"Food\"); }\n    String name() { return \"food\"; }\n}\nclass Fruit extends Food {\n    Fruit() { System.out.println(\"Fruit \" + name()); }\n    @Override\n    String name() { return \"fruit\"; }\n}\nclass Apple extends Fruit {\n    Apple() { System.out.println(\"Apple\"); }\n    @Override\n    String name() { return \"apple\"; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Food f = new Apple();\n        System.out.println(f.name());\n    }\n}"
+     },
+     "answer": {
+      "stdout": "Food\nFruit apple\nApple\napple"
+     },
+     "wrong": [
+      {
+       "stdout": "Food\nFruit fruit\nApple\napple"
+      },
+      {
+       "stdout": "Food\nFruit apple\nApple\nfood"
+      },
+      {
+       "stdout": "Apple\nFruit apple\nFood\napple"
+      }
+     ],
+     "explain": "The object is an `Apple`, so `name()` is the `Apple` version everywhere, even inside the `Fruit` constructor.",
+     "id": "ex1-8-1",
+     "prompt": "Q1. What is the output?",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Q2 · Fix the error, then the output",
+   "steps": [
+    {
+     "type": "find_error",
+     "code": {
+      "lang": "java",
+      "text": "class Shape {\n    void draw() { System.out.println(\"Drawing shape\"); }\n}\nclass Circle extends Shape {\n    @Override\n    void draw(int r) { System.out.println(\"Drawing circle\"); }\n}\nclass Square extends Shape {\n    @Override\n    void draw() { System.out.println(\"Drawing square\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Shape s1 = new Circle();\n        Shape s2 = new Square();\n        Shape s3 = new Shape();\n        s1.draw(); s2.draw(); s3.draw();\n    }\n}"
+     },
+     "fixed": "class Shape {\n    void draw() { System.out.println(\"Drawing shape\"); }\n}\nclass Circle extends Shape {\n    @Override\n    void draw() { System.out.println(\"Drawing circle\"); }\n}\nclass Square extends Shape {\n    @Override\n    void draw() { System.out.println(\"Drawing square\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Shape s1 = new Circle();\n        Shape s2 = new Square();\n        Shape s3 = new Shape();\n        s1.draw(); s2.draw(); s3.draw();\n    }\n}",
+     "errorLines": [
+      5,
+      6
+     ],
+     "reason": "The parameter list differs from `draw()`, so it does not override. Remove `int r`.",
+     "wrong": [
+      "`Shape` must be abstract",
+      "A `Shape` variable cannot hold a `Circle`",
+      "`Square` cannot also override `draw()`"
+     ],
+     "explain": "`draw(int r)` is overloading, not overriding, so `@Override` is an error.",
+     "id": "ex2-1-1",
+     "prompt": "Q2. The code has ONE compile error. Find it and correct it.",
+     "marks": 0.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Shape {\n    void draw() { System.out.println(\"Drawing shape\"); }\n}\nclass Circle extends Shape {\n    @Override\n    void draw() { System.out.println(\"Drawing circle\"); }\n}\nclass Square extends Shape {\n    @Override\n    void draw() { System.out.println(\"Drawing square\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Shape s1 = new Circle();\n        Shape s2 = new Square();\n        Shape s3 = new Shape();\n        s1.draw(); s2.draw(); s3.draw();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "Drawing circle\nDrawing square\nDrawing shape"
+     },
+     "wrong": [
+      {
+       "stdout": "Drawing shape\nDrawing shape\nDrawing shape"
+      },
+      {
+       "stdout": "Drawing shape\nDrawing square\nDrawing shape"
+      },
+      {
+       "stdout": "Drawing circle\nDrawing square\nDrawing circle"
+      }
+     ],
+     "explain": "Dynamic binding runs the version of the real object.",
+     "id": "ex2-1-2",
+     "prompt": "Q2. Output after the correction?",
+     "marks": 1
+    },
+    {
+     "type": "find_error",
+     "code": {
+      "lang": "java",
+      "text": "class Vehicle {\n    String type;\n    Vehicle(String type) { this.type = type; }\n    void move() { System.out.println(type + \" is moving\"); }\n}\nclass Car extends Vehicle {\n    Car() {\n        System.out.println(\"Car created\");\n    }\n    @Override\n    void move() { System.out.println(type + \" drives on road\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Vehicle v = new Car(); // the type must be \"Car\"\n        v.move();\n    }\n}"
+     },
+     "fixed": "class Vehicle {\n    String type;\n    Vehicle(String type) { this.type = type; }\n    void move() { System.out.println(type + \" is moving\"); }\n}\nclass Car extends Vehicle {\n    Car() {\n        super(\"Car\");\n        System.out.println(\"Car created\");\n    }\n    @Override\n    void move() { System.out.println(type + \" drives on road\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Vehicle v = new Car(); // the type must be \"Car\"\n        v.move();\n    }\n}",
+     "errorLines": [
+      7,
+      8
+     ],
+     "reason": "`Vehicle` has no no-argument constructor. Add `super(\"Car\");` as the first line of `Car()`.",
+     "wrong": [
+      "`move()` cannot be overridden",
+      "`type` is private in `Vehicle`",
+      "A `Vehicle` variable cannot hold a `Car`"
+     ],
+     "explain": "The hidden `super()` call has no constructor to run.",
+     "id": "ex2-2-1",
+     "prompt": "Q2. The code has ONE compile error. Find it and correct it.",
+     "marks": 0.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Vehicle {\n    String type;\n    Vehicle(String type) { this.type = type; }\n    void move() { System.out.println(type + \" is moving\"); }\n}\nclass Car extends Vehicle {\n    Car() {\n        super(\"Car\");\n        System.out.println(\"Car created\");\n    }\n    @Override\n    void move() { System.out.println(type + \" drives on road\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Vehicle v = new Car(); // the type must be \"Car\"\n        v.move();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "Car created\nCar drives on road"
+     },
+     "wrong": [
+      {
+       "stdout": "Car created\nCar is moving"
+      },
+      {
+       "stdout": "Car drives on road\nCar created"
+      },
+      {
+       "stdout": "Car created\nnull drives on road"
+      }
+     ],
+     "explain": "The constructor prints first, then the overridden `move()`.",
+     "id": "ex2-2-2",
+     "prompt": "Q2. Output after the correction?",
+     "marks": 1
+    },
+    {
+     "type": "find_error",
+     "code": {
+      "lang": "java",
+      "text": "class Employee {\n    private double salary = 5000;\n}\nclass Manager extends Employee {\n    void print() { System.out.println(\"Salary: \" + salary); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Manager().print();\n    }\n}"
+     },
+     "fixed": "class Employee {\n    protected double salary = 5000;\n}\nclass Manager extends Employee {\n    void print() { System.out.println(\"Salary: \" + salary); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Manager().print();\n    }\n}",
+     "errorLines": [
+      2,
+      5
+     ],
+     "reason": "`salary` is `private` in `Employee`, so `Manager` cannot see it. Make it `protected`.",
+     "wrong": [
+      "`print()` must be `static`",
+      "`Manager` needs its own constructor",
+      "`double` cannot be joined to a `String`"
+     ],
+     "explain": "Private fields are not visible in a subclass.",
+     "id": "ex2-3-1",
+     "prompt": "Q2. The code has ONE compile error. Find it and correct it.",
+     "marks": 0.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Employee {\n    protected double salary = 5000;\n}\nclass Manager extends Employee {\n    void print() { System.out.println(\"Salary: \" + salary); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Manager().print();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "Salary: 5000.0"
+     },
+     "wrong": [
+      {
+       "stdout": "Salary: 5000"
+      },
+      {
+       "stdout": "Salary: 0.0"
+      },
+      {
+       "stdout": "Salary: salary"
+      }
+     ],
+     "explain": "A `double` always prints with a decimal point.",
+     "id": "ex2-3-2",
+     "prompt": "Q2. Output after the correction?",
+     "marks": 1
+    },
+    {
+     "type": "find_error",
+     "code": {
+      "lang": "java",
+      "text": "class Animal {\n    public void eat() { System.out.println(\"Animal eats\"); }\n}\nclass Horse extends Animal {\n    @Override\n    void eat() { System.out.println(\"Horse eats hay\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Animal a = new Horse();\n        a.eat();\n        new Animal().eat();\n    }\n}"
+     },
+     "fixed": "class Animal {\n    public void eat() { System.out.println(\"Animal eats\"); }\n}\nclass Horse extends Animal {\n    @Override\n    public void eat() { System.out.println(\"Horse eats hay\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Animal a = new Horse();\n        a.eat();\n        new Animal().eat();\n    }\n}",
+     "errorLines": [
+      6
+     ],
+     "reason": "An override cannot have weaker access. `eat()` must stay `public`.",
+     "wrong": [
+      "`@Override` is only for abstract methods",
+      "`Horse` needs a constructor",
+      "An `Animal` variable cannot call `eat()`"
+     ],
+     "explain": "No modifier is weaker than `public`.",
+     "id": "ex2-4-1",
+     "prompt": "Q2. The code has ONE compile error. Find it and correct it.",
+     "marks": 0.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Animal {\n    public void eat() { System.out.println(\"Animal eats\"); }\n}\nclass Horse extends Animal {\n    @Override\n    public void eat() { System.out.println(\"Horse eats hay\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Animal a = new Horse();\n        a.eat();\n        new Animal().eat();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "Horse eats hay\nAnimal eats"
+     },
+     "wrong": [
+      {
+       "stdout": "Animal eats\nAnimal eats"
+      },
+      {
+       "stdout": "Horse eats hay\nHorse eats hay"
+      },
+      {
+       "stdout": "Animal eats\nHorse eats hay"
+      }
+     ],
+     "explain": "The first object is a `Horse`, the second is a plain `Animal`.",
+     "id": "ex2-4-2",
+     "prompt": "Q2. Output after the correction?",
+     "marks": 1
+    },
+    {
+     "type": "find_error",
+     "code": {
+      "lang": "java",
+      "text": "class Printer {\n    final void print() { System.out.println(\"Printing\"); }\n    void status() { System.out.println(\"Printer idle\"); }\n}\nclass LaserPrinter extends Printer {\n    @Override\n    void print() { System.out.println(\"Laser printing\"); }\n    @Override\n    void status() { System.out.println(\"Laser ready\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Printer p = new LaserPrinter();\n        p.print();\n        p.status();\n    }\n}"
+     },
+     "fixed": "class Printer {\n    final void print() { System.out.println(\"Printing\"); }\n    void status() { System.out.println(\"Printer idle\"); }\n}\nclass LaserPrinter extends Printer {\n    @Override\n    void status() { System.out.println(\"Laser ready\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Printer p = new LaserPrinter();\n        p.print();\n        p.status();\n    }\n}",
+     "errorLines": [
+      6,
+      7
+     ],
+     "reason": "A `final` method cannot be overridden. Delete `print()` from `LaserPrinter`.",
+     "wrong": [
+      "`status()` cannot be overridden",
+      "`Printer` must be `final`",
+      "A `Printer` variable cannot hold a `LaserPrinter`"
+     ],
+     "explain": "`final` on a method blocks overriding.",
+     "id": "ex2-5-1",
+     "prompt": "Q2. The code has ONE compile error. Find it and correct it.",
+     "marks": 0.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Printer {\n    final void print() { System.out.println(\"Printing\"); }\n    void status() { System.out.println(\"Printer idle\"); }\n}\nclass LaserPrinter extends Printer {\n    @Override\n    void status() { System.out.println(\"Laser ready\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Printer p = new LaserPrinter();\n        p.print();\n        p.status();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "Printing\nLaser ready"
+     },
+     "wrong": [
+      {
+       "stdout": "Laser printing\nLaser ready"
+      },
+      {
+       "stdout": "Printing\nPrinter idle"
+      },
+      {
+       "stdout": "Laser printing\nPrinter idle"
+      }
+     ],
+     "explain": "`print()` is inherited unchanged, `status()` is overridden.",
+     "id": "ex2-5-2",
+     "prompt": "Q2. Output after the correction?",
+     "marks": 1
+    },
+    {
+     "type": "find_error",
+     "code": {
+      "lang": "java",
+      "text": "class Animal {\n    String name() { return \"animal\"; }\n}\nclass Dog extends Animal {\n    @Override\n    String name() { return \"dog\"; }\n    String fetch() { return \"ball\"; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        System.out.println(a.name());\n        System.out.println(a.fetch());\n    }\n}"
+     },
+     "fixed": "class Animal {\n    String name() { return \"animal\"; }\n}\nclass Dog extends Animal {\n    @Override\n    String name() { return \"dog\"; }\n    String fetch() { return \"ball\"; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        System.out.println(a.name());\n        System.out.println(((Dog) a).fetch());\n    }\n}",
+     "errorLines": [
+      13
+     ],
+     "reason": "`Animal` has no `fetch()`. Cast first: `((Dog) a).fetch()`.",
+     "wrong": [
+      "`name()` is overridden twice",
+      "A `Dog` cannot be stored in an `Animal`",
+      "`fetch()` must be `static`"
+     ],
+     "explain": "The compiler only allows methods of the declared type.",
+     "id": "ex2-6-1",
+     "prompt": "Q2. The code has ONE compile error. Find it and correct it.",
+     "marks": 0.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Animal {\n    String name() { return \"animal\"; }\n}\nclass Dog extends Animal {\n    @Override\n    String name() { return \"dog\"; }\n    String fetch() { return \"ball\"; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        System.out.println(a.name());\n        System.out.println(((Dog) a).fetch());\n    }\n}"
+     },
+     "answer": {
+      "stdout": "dog\nball"
+     },
+     "wrong": [
+      {
+       "stdout": "animal\nball"
+      },
+      {
+       "stdout": "dog\nfetch"
+      },
+      {
+       "stdout": "animal\nnull"
+      }
+     ],
+     "explain": "`name()` uses the real object, and the cast reaches `fetch()`.",
+     "id": "ex2-6-2",
+     "prompt": "Q2. Output after the correction?",
+     "marks": 1
+    },
+    {
+     "type": "find_error",
+     "code": {
+      "lang": "java",
+      "text": "class Counter {\n    private int value;\n    Counter(int value) { this.value = value; }\n    int getValue() { return value; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Counter c = new Counter(3);\n        System.out.println(c.value);\n        System.out.println(c.getValue() * 2);\n    }\n}"
+     },
+     "fixed": "class Counter {\n    private int value;\n    Counter(int value) { this.value = value; }\n    int getValue() { return value; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Counter c = new Counter(3);\n        System.out.println(c.getValue());\n        System.out.println(c.getValue() * 2);\n    }\n}",
+     "errorLines": [
+      9
+     ],
+     "reason": "`value` is `private`. Read it with `c.getValue()`.",
+     "wrong": [
+      "`Counter(3)` has the wrong argument type",
+      "`getValue()` must be `static`",
+      "`this.value = value` is not allowed"
+     ],
+     "explain": "Private members are only visible inside their own class.",
+     "id": "ex2-7-1",
+     "prompt": "Q2. The code has ONE compile error. Find it and correct it.",
+     "marks": 0.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Counter {\n    private int value;\n    Counter(int value) { this.value = value; }\n    int getValue() { return value; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Counter c = new Counter(3);\n        System.out.println(c.getValue());\n        System.out.println(c.getValue() * 2);\n    }\n}"
+     },
+     "answer": {
+      "stdout": "3\n6"
+     },
+     "wrong": [
+      {
+       "stdout": "3\n3"
+      },
+      {
+       "stdout": "0\n0"
+      },
+      {
+       "stdout": "6\n6"
+      }
+     ],
+     "explain": "The getter returns 3, then it is doubled.",
+     "id": "ex2-7-2",
+     "prompt": "Q2. Output after the correction?",
+     "marks": 1
+    },
+    {
+     "type": "find_error",
+     "code": {
+      "lang": "java",
+      "text": "class Shape {\n    int sides() { return 0; }\n}\nclass Triangle extends Shape {\n    @Override\n    double sides() { return 3; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Shape s = new Triangle();\n        System.out.println(\"Sides: \" + s.sides());\n    }\n}"
+     },
+     "fixed": "class Shape {\n    int sides() { return 0; }\n}\nclass Triangle extends Shape {\n    @Override\n    int sides() { return 3; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Shape s = new Triangle();\n        System.out.println(\"Sides: \" + s.sides());\n    }\n}",
+     "errorLines": [
+      6
+     ],
+     "reason": "An override must keep a compatible return type. Change `double` to `int`.",
+     "wrong": [
+      "`Triangle` needs a constructor",
+      "`sides()` must be `public`",
+      "A `Shape` variable cannot hold a `Triangle`"
+     ],
+     "explain": "`int` and `double` are different return types.",
+     "id": "ex2-8-1",
+     "prompt": "Q2. The code has ONE compile error. Find it and correct it.",
+     "marks": 0.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Shape {\n    int sides() { return 0; }\n}\nclass Triangle extends Shape {\n    @Override\n    int sides() { return 3; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Shape s = new Triangle();\n        System.out.println(\"Sides: \" + s.sides());\n    }\n}"
+     },
+     "answer": {
+      "stdout": "Sides: 3"
+     },
+     "wrong": [
+      {
+       "stdout": "Sides: 0"
+      },
+      {
+       "stdout": "Sides: 3.0"
+      },
+      {
+       "stdout": "Sides: s.sides()"
+      }
+     ],
+     "explain": "The `Triangle` version runs and returns an `int`.",
+     "id": "ex2-8-2",
+     "prompt": "Q2. Output after the correction?",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "title": "Q3 · Fill in this",
+   "steps": [
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Student {\n    private String name;\n    private int age;\n    Student(String name, int age) {\n        {{1}}.name = name;\n        {{2}}.age = age;\n    }\n    String info() { return name + \" \" + age; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(new Student(\"Sara\", 20).info());\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "this",
+       "alt": []
+      },
+      {
+       "answer": "this",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "super",
+      "Student",
+      "new"
+     ],
+     "expect": "Sara 20",
+     "explain": "The parameters hide the fields. `this.name` means the field of this object.",
+     "id": "ex3-1-1",
+     "prompt": "Q3. Fill in the blanks.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Rectangle {\n    double width, height;\n    Rectangle(double width, double height) {\n        this.width = width;\n        {{1}}.height = height;\n    }\n    Rectangle() {\n        {{2}}(1.0, 1.0); // call the other constructor\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Rectangle r = new Rectangle();\n        System.out.println(r.width * r.height);\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "this",
+       "alt": []
+      },
+      {
+       "answer": "this",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "super",
+      "Rectangle",
+      "new"
+     ],
+     "expect": "1.0",
+     "explain": "`this.height` is the field, and `this(...)` calls another constructor of the same class.",
+     "id": "ex3-2-1",
+     "prompt": "Q3. Fill in the blanks.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Book {\n    private String title;\n    private int pages;\n    Book(String title, int pages) {\n        {{1}}.title = title;\n        this.pages = pages;\n    }\n    Book(String title) {\n        {{2}}(title, 100); // default page count\n    }\n    String info() { return title + \": \" + pages; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(new Book(\"Java\").info());\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "this",
+       "alt": []
+      },
+      {
+       "answer": "this",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "super",
+      "Book",
+      "new"
+     ],
+     "expect": "Java: 100",
+     "explain": "Use `this.` for the field and `this(...)` to reuse the bigger constructor.",
+     "id": "ex3-3-1",
+     "prompt": "Q3. Fill in the blanks.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Point {\n    private int x, y;\n    Point(int x, int y) {\n        {{1}}.x = x;\n        {{2}}.y = y;\n    }\n    Point() { {{3}}(0, 0); }\n    public String toString() { return \"(\" + x + \", \" + y + \")\"; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(new Point());\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "this",
+       "alt": []
+      },
+      {
+       "answer": "this",
+       "alt": []
+      },
+      {
+       "answer": "this",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "super",
+      "Point",
+      "new"
+     ],
+     "expect": "(0, 0)",
+     "explain": "All three are `this`: two fields and one constructor call.",
+     "id": "ex3-4-1",
+     "prompt": "Q3. Fill in the blanks.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class BankAccount {\n    private double balance;\n    BankAccount deposit(double amount) {\n        {{1}}.balance += amount;\n        return {{2}}; // allows chaining\n    }\n    double getBalance() { return balance; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        BankAccount a = new BankAccount();\n        a.deposit(50).deposit(25);\n        System.out.println(a.getBalance());\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "this",
+       "alt": []
+      },
+      {
+       "answer": "this",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "super",
+      "balance",
+      "void"
+     ],
+     "expect": "75.0",
+     "explain": "Returning `this` gives back the same object, so calls can be chained.",
+     "id": "ex3-5-1",
+     "prompt": "Q3. Fill in the blanks.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Circle {\n    private double radius;\n    public void setRadius(double radius) {\n        {{1}}.{{2}} = radius;\n    }\n    public double getRadius() { return radius; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Circle c = new Circle();\n        c.setRadius(2.5);\n        System.out.println(c.getRadius());\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "this",
+       "alt": []
+      },
+      {
+       "answer": "radius",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "super",
+      "Circle",
+      "getRadius"
+     ],
+     "expect": "2.5",
+     "explain": "A setter usually reads `this.field = parameter`.",
+     "id": "ex3-6-1",
+     "prompt": "Q3. Fill in the blanks.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Car {\n    private String model;\n    private int year;\n    Car() {\n        {{1}}(\"Basic\");\n    }\n    Car(String model) {\n        {{2}}(model, 2026);\n    }\n    Car(String model, int year) {\n        {{3}}.model = model;\n        this.year = year;\n    }\n    String info() { return model + \" \" + year; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(new Car().info());\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "this",
+       "alt": []
+      },
+      {
+       "answer": "this",
+       "alt": []
+      },
+      {
+       "answer": "this",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "super",
+      "Car",
+      "new"
+     ],
+     "expect": "Basic 2026",
+     "explain": "Constructors chain with `this(...)`, which must be the first statement.",
+     "id": "ex3-7-1",
+     "prompt": "Q3. Fill in the blanks.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Item {\n    private static int total = 0;\n    private int id;\n    Item(int id) {\n        {{1}}.id = id;\n        {{2}}.total++; // static member: use the class name\n    }\n    static int getTotal() { return total; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Item(1);\n        new Item(2);\n        System.out.println(Item.getTotal());\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "this",
+       "alt": []
+      },
+      {
+       "answer": "Item",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "super",
+      "new",
+      "static"
+     ],
+     "expect": "2",
+     "explain": "Instance fields go with `this`. Static fields are best reached through the class name.",
+     "id": "ex3-8-1",
+     "prompt": "Q3. Fill in the blanks.",
+     "marks": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "title": "Q4 · Static error, two ways",
+   "steps": [
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    {{1}} int square(int n) { return n * n; }\n\n    public static void main(String[] args) {\n        System.out.println(square(5));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "static",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "final",
+      "new",
+      "this"
+     ],
+     "expect": "25",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 1: make the member `static`.",
+     "id": "ex4-1-1",
+     "prompt": "Q4. This code did not compile. Way 1: complete the fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    int square(int n) { return n * n; }\n\n    public static void main(String[] args) {\n        Test t = {{1}} Test();\n        System.out.println({{2}}.square(5));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "new",
+       "alt": []
+      },
+      {
+       "answer": "t",
+       "alt": [
+        "new Test()"
+       ]
+      }
+     ],
+     "chips": [
+      "this",
+      "Test",
+      "static"
+     ],
+     "expect": "25",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 2: create an object and go through it.",
+     "id": "ex4-1-2",
+     "prompt": "Q4. Way 2: complete a different fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    {{1}} int count = 0;\n\n    public static void main(String[] args) {\n        count++;\n        System.out.println(count);\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "static",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "final",
+      "new",
+      "this"
+     ],
+     "expect": "1",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 1: make the member `static`.",
+     "id": "ex4-2-1",
+     "prompt": "Q4. This code did not compile. Way 1: complete the fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    int count = 0;\n\n    public static void main(String[] args) {\n        Test t = {{1}} Test();\n        t.count++;\n        System.out.println({{2}}.count);\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "new",
+       "alt": []
+      },
+      {
+       "answer": "t",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "this",
+      "Test",
+      "static"
+     ],
+     "expect": "1",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 2: create an object and go through it.",
+     "id": "ex4-2-2",
+     "prompt": "Q4. Way 2: complete a different fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    {{1}} String greet(String name) { return \"Hi \" + name; }\n\n    public static void main(String[] args) {\n        System.out.println(greet(\"Ali\"));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "static",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "final",
+      "new",
+      "this"
+     ],
+     "expect": "Hi Ali",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 1: make the member `static`.",
+     "id": "ex4-3-1",
+     "prompt": "Q4. This code did not compile. Way 1: complete the fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    String greet(String name) { return \"Hi \" + name; }\n\n    public static void main(String[] args) {\n        Test t = {{1}} Test();\n        System.out.println({{2}}.greet(\"Ali\"));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "new",
+       "alt": []
+      },
+      {
+       "answer": "t",
+       "alt": [
+        "new Test()"
+       ]
+      }
+     ],
+     "chips": [
+      "this",
+      "Test",
+      "static"
+     ],
+     "expect": "Hi Ali",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 2: create an object and go through it.",
+     "id": "ex4-3-2",
+     "prompt": "Q4. Way 2: complete a different fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    {{1}} int total = 100;\n\n    public static void main(String[] args) {\n        total -= 30;\n        System.out.println(total);\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "static",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "final",
+      "new",
+      "this"
+     ],
+     "expect": "70",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 1: make the member `static`.",
+     "id": "ex4-4-1",
+     "prompt": "Q4. This code did not compile. Way 1: complete the fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    int total = 100;\n\n    public static void main(String[] args) {\n        Test t = {{1}} Test();\n        t.total -= 30;\n        System.out.println({{2}}.total);\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "new",
+       "alt": []
+      },
+      {
+       "answer": "t",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "this",
+      "Test",
+      "static"
+     ],
+     "expect": "70",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 2: create an object and go through it.",
+     "id": "ex4-4-2",
+     "prompt": "Q4. Way 2: complete a different fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    {{1}} int add(int a, int b) { return a + b; }\n\n    public static void main(String[] args) {\n        System.out.println(add(4, 9));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "static",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "final",
+      "new",
+      "this"
+     ],
+     "expect": "13",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 1: make the member `static`.",
+     "id": "ex4-5-1",
+     "prompt": "Q4. This code did not compile. Way 1: complete the fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    int add(int a, int b) { return a + b; }\n\n    public static void main(String[] args) {\n        Test t = {{1}} Test();\n        System.out.println({{2}}.add(4, 9));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "new",
+       "alt": []
+      },
+      {
+       "answer": "t",
+       "alt": [
+        "new Test()"
+       ]
+      }
+     ],
+     "chips": [
+      "this",
+      "Test",
+      "static"
+     ],
+     "expect": "13",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 2: create an object and go through it.",
+     "id": "ex4-5-2",
+     "prompt": "Q4. Way 2: complete a different fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    {{1}} String name = \"Java\";\n\n    public static void main(String[] args) {\n        name += \" OOP\";\n        System.out.println(name);\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "static",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "final",
+      "new",
+      "this"
+     ],
+     "expect": "Java OOP",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 1: make the member `static`.",
+     "id": "ex4-6-1",
+     "prompt": "Q4. This code did not compile. Way 1: complete the fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    String name = \"Java\";\n\n    public static void main(String[] args) {\n        Test t = {{1}} Test();\n        t.name += \" OOP\";\n        System.out.println({{2}}.name);\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "new",
+       "alt": []
+      },
+      {
+       "answer": "t",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "this",
+      "Test",
+      "static"
+     ],
+     "expect": "Java OOP",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 2: create an object and go through it.",
+     "id": "ex4-6-2",
+     "prompt": "Q4. Way 2: complete a different fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    {{1}} boolean isEven(int n) { return n % 2 == 0; }\n\n    public static void main(String[] args) {\n        System.out.println(isEven(8));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "static",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "final",
+      "new",
+      "this"
+     ],
+     "expect": "true",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 1: make the member `static`.",
+     "id": "ex4-7-1",
+     "prompt": "Q4. This code did not compile. Way 1: complete the fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    boolean isEven(int n) { return n % 2 == 0; }\n\n    public static void main(String[] args) {\n        Test t = {{1}} Test();\n        System.out.println({{2}}.isEven(8));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "new",
+       "alt": []
+      },
+      {
+       "answer": "t",
+       "alt": [
+        "new Test()"
+       ]
+      }
+     ],
+     "chips": [
+      "this",
+      "Test",
+      "static"
+     ],
+     "expect": "true",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 2: create an object and go through it.",
+     "id": "ex4-7-2",
+     "prompt": "Q4. Way 2: complete a different fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    {{1}} double price = 20;\n\n    public static void main(String[] args) {\n        price *= 2;\n        System.out.println(price);\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "static",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "final",
+      "new",
+      "this"
+     ],
+     "expect": "40.0",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 1: make the member `static`.",
+     "id": "ex4-8-1",
+     "prompt": "Q4. This code did not compile. Way 1: complete the fix.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "public class Test {\n    double price = 20;\n\n    public static void main(String[] args) {\n        Test t = {{1}} Test();\n        t.price *= 2;\n        System.out.println({{2}}.price);\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "new",
+       "alt": []
+      },
+      {
+       "answer": "t",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "this",
+      "Test",
+      "static"
+     ],
+     "expect": "40.0",
+     "explain": "A `static` method has no object, so it cannot use a non-static member directly. Way 2: create an object and go through it.",
+     "id": "ex4-8-2",
+     "prompt": "Q4. Way 2: complete a different fix.",
+     "marks": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "title": "Q5 · Regex",
+   "steps": [
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] tests = { \"2024\", \"20a4\", \"20245\" };\n        for (String pin : tests)\n            System.out.println(pin.{{1}}(\"[{{2}}]{{{3}}}\"));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "matches",
+       "alt": []
+      },
+      {
+       "answer": "0-9",
+       "alt": [
+        "\\\\d"
+       ]
+      },
+      {
+       "answer": "4",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "equals",
+      "contains",
+      "a-z",
+      "6"
+     ],
+     "expect": "true\nfalse\nfalse",
+     "explain": "A PIN is exactly 4 digits: `matches(\"[0-9]{4}\")`.",
+     "id": "ex5-1-1",
+     "prompt": "Q5. Fill in the blanks so the output is `true`, `false`, `false`.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] tests = { \"123456\", \"12345\", \"12a456\" };\n        for (String otp : tests)\n            System.out.println(otp.matches(\"{{1}}\"));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "[0-9]{6}",
+       "alt": [
+        "\\\\d{6}"
+       ]
+      }
+     ],
+     "chips": [
+      "[0-9]{4}",
+      "[0-9]+",
+      "[a-z]{6}"
+     ],
+     "expect": "true\nfalse\nfalse",
+     "explain": "An OTP is exactly 6 digits: `[0-9]{6}`.",
+     "id": "ex5-2-1",
+     "prompt": "Q5. Fill in the blanks so the output is `true`, `false`, `false`.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] tests = { \"KSA\", \"ksa\", \"KSAA\" };\n        for (String code : tests)\n            System.out.println(code.matches(\"[{{1}}]{{{2}}}\"));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "A-Z",
+       "alt": []
+      },
+      {
+       "answer": "3",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "a-z",
+      "0-9",
+      "4"
+     ],
+     "expect": "true\nfalse\nfalse",
+     "explain": "Exactly 3 capital letters: `[A-Z]{3}`.",
+     "id": "ex5-3-1",
+     "prompt": "Q5. Fill in the blanks so the output is `true`, `false`, `false`.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] tests = { \"sara\", \"abcdefghi\", \"ab\" };\n        for (String user : tests)\n            System.out.println(user.matches(\"[a-z]{{{1}}}\"));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "3,8",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "8",
+      "3",
+      "8,3"
+     ],
+     "expect": "true\nfalse\nfalse",
+     "explain": "`{3,8}` means at least 3 and at most 8 repeats.",
+     "id": "ex5-4-1",
+     "prompt": "Q5. Fill in the blanks so the output is `true`, `false`, `false`.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] tests = { \"S1234\", \"1234\", \"S12\" };\n        for (String id : tests)\n            System.out.println(id.matches(\"S{{1}}\"));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "[0-9]{4}",
+       "alt": [
+        "\\\\d{4}"
+       ]
+      }
+     ],
+     "chips": [
+      "[0-9]{5}",
+      "[A-Z]{4}",
+      "[0-9]*"
+     ],
+     "expect": "true\nfalse\nfalse",
+     "explain": "A student id is `S` followed by 4 digits.",
+     "id": "ex5-5-1",
+     "prompt": "Q5. Fill in the blanks so the output is `true`, `false`, `false`.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] tests = { \"0551234567\", \"0651234567\", \"055123456\" };\n        for (String phone : tests)\n            System.out.println(phone.matches(\"05[0-9]{{{1}}}\"));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "8",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "10",
+      "7",
+      "9"
+     ],
+     "expect": "true\nfalse\nfalse",
+     "explain": "The number is 10 digits long: `05` plus 8 more.",
+     "id": "ex5-6-1",
+     "prompt": "Q5. Fill in the blanks so the output is `true`, `false`, `false`.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] tests = { \"Hello\", \"\", \"Hi5\" };\n        for (String word : tests)\n            System.out.println(word.matches(\"[A-Za-z]{{1}}\"));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "+",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "*",
+      "?",
+      "{1}"
+     ],
+     "expect": "true\nfalse\nfalse",
+     "explain": "`+` means one or more. `*` would also accept the empty string.",
+     "id": "ex5-7-1",
+     "prompt": "Q5. Fill in the blanks so the output is `true`, `false`, `false`.",
+     "marks": 0.5
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] tests = { \"ABC-123\", \"AB-123\", \"ABC123\" };\n        for (String plate : tests)\n            System.out.println(plate.matches(\"{{1}}-{{2}}\"));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "[A-Z]{3}",
+       "alt": []
+      },
+      {
+       "answer": "[0-9]{3}",
+       "alt": [
+        "\\\\d{3}"
+       ]
+      }
+     ],
+     "chips": [
+      "[A-Z]+",
+      "[0-9]{4}",
+      "[a-z]{3}"
+     ],
+     "expect": "true\nfalse\nfalse",
+     "explain": "Three capitals, a dash, then three digits.",
+     "id": "ex5-8-1",
+     "prompt": "Q5. Fill in the blanks so the output is `true`, `false`, `false`.",
+     "marks": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "title": "Q6 · ArrayList output",
+   "steps": [
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> list = new ArrayList<>();\n        list.add(\"Java\");\n        list.add(\"C++\");\n        list.add(\"Python\");\n        list.add(1, \"HTML\");\n        list.remove(\"C++\");\n        list.set(0, \"SQL\");\n        System.out.println(list);\n        System.out.println(list.size());\n        list.remove(0);\n        System.out.println(list.get(0));\n        System.out.println(list.contains(\"Java\"));\n    }\n}"
+     },
+     "answer": {
+      "stdout": "[SQL, HTML, Python]\n3\nHTML\nfalse"
+     },
+     "wrong": [
+      {
+       "stdout": "[SQL, HTML, C++, Python]\n4\nHTML\nfalse"
+      },
+      {
+       "stdout": "[SQL, Java, HTML, Python]\n4\nJava\ntrue"
+      },
+      {
+       "stdout": "[SQL, HTML, Python]\n3\nSQL\nfalse"
+      }
+     ],
+     "explain": "`add(1, x)` shifts items right. `set(0, x)` replaces, so \"Java\" is gone.",
+     "id": "ex6-1-1",
+     "prompt": "Q6. What is the output?",
+     "marks": 1.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer> nums = new ArrayList<>();\n        nums.add(10);\n        nums.add(20);\n        nums.add(30);\n        nums.add(40);\n        nums.remove(1);\n        nums.set(1, 99);\n        nums.add(0, 5);\n        System.out.println(nums);\n        System.out.println(nums.size());\n        System.out.println(nums.indexOf(99));\n        nums.clear();\n        System.out.println(nums.isEmpty());\n    }\n}"
+     },
+     "answer": {
+      "stdout": "[5, 10, 99, 40]\n4\n2\ntrue"
+     },
+     "wrong": [
+      {
+       "stdout": "[5, 10, 99, 30, 40]\n5\n2\ntrue"
+      },
+      {
+       "stdout": "[5, 99, 30, 40]\n4\n1\ntrue"
+      },
+      {
+       "stdout": "[5, 10, 99, 40]\n4\n2\nfalse"
+      }
+     ],
+     "explain": "`remove(1)` removes index 1 (the value 20), not the number 1.",
+     "id": "ex6-2-1",
+     "prompt": "Q6. What is the output?",
+     "marks": 1.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> names = new ArrayList<>();\n        names.add(\"Ali\");\n        names.add(\"Sara\");\n        names.add(\"Omar\");\n        names.add(0, \"Noor\");\n        names.remove(2);\n        System.out.println(names);\n        System.out.println(names.indexOf(\"Omar\"));\n        names.set(names.size() - 1, \"Huda\");\n        System.out.println(names.get(2));\n        System.out.println(names.contains(\"Sara\"));\n    }\n}"
+     },
+     "answer": {
+      "stdout": "[Noor, Ali, Omar]\n2\nHuda\nfalse"
+     },
+     "wrong": [
+      {
+       "stdout": "[Noor, Sara, Omar]\n2\nHuda\ntrue"
+      },
+      {
+       "stdout": "[Noor, Ali, Omar]\n3\nOmar\nfalse"
+      },
+      {
+       "stdout": "[Ali, Sara, Noor]\n-1\nHuda\ntrue"
+      }
+     ],
+     "explain": "After adding at 0, index 2 is \"Sara\", so \"Sara\" is removed.",
+     "id": "ex6-3-1",
+     "prompt": "Q6. What is the output?",
+     "marks": 1.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer> nums = new ArrayList<>();\n        nums.add(1);\n        nums.add(2);\n        nums.add(3);\n        nums.add(4);\n        nums.remove(Integer.valueOf(3));\n        nums.remove(0);\n        System.out.println(nums);\n        System.out.println(nums.get(0) + nums.get(1));\n        System.out.println(nums.indexOf(3));\n    }\n}"
+     },
+     "answer": {
+      "stdout": "[2, 4]\n6\n-1"
+     },
+     "wrong": [
+      {
+       "stdout": "[1, 2]\n3\n-1"
+      },
+      {
+       "stdout": "[2, 4]\n24\n-1"
+      },
+      {
+       "stdout": "[2, 3]\n5\n1"
+      }
+     ],
+     "explain": "`remove(Integer.valueOf(3))` removes the value 3. `remove(0)` removes the first position.",
+     "id": "ex6-4-1",
+     "prompt": "Q6. What is the output?",
+     "marks": 1.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> c = new ArrayList<>();\n        c.add(\"red\");\n        c.add(\"blue\");\n        c.add(\"red\");\n        c.add(\"green\");\n        c.remove(\"red\");\n        System.out.println(c);\n        System.out.println(c.indexOf(\"red\"));\n        c.add(2, \"pink\");\n        System.out.println(c.size());\n        System.out.println(c.get(3));\n    }\n}"
+     },
+     "answer": {
+      "stdout": "[blue, red, green]\n1\n4\ngreen"
+     },
+     "wrong": [
+      {
+       "stdout": "[blue, green]\n-1\n3\nred"
+      },
+      {
+       "stdout": "[red, blue, green]\n0\n4\ngreen"
+      },
+      {
+       "stdout": "[blue, red, green]\n1\n4\npink"
+      }
+     ],
+     "explain": "`remove(object)` removes only the first match.",
+     "id": "ex6-5-1",
+     "prompt": "Q6. What is the output?",
+     "marks": 1.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer> v = new ArrayList<>();\n        for (int i = 1; i <= 5; i++)\n            v.add(i * 10);\n        v.remove(2);\n        v.add(2, 25);\n        v.set(0, v.get(0) + v.get(4));\n        System.out.println(v);\n        System.out.println(v.contains(30));\n        System.out.println(v.size());\n    }\n}"
+     },
+     "answer": {
+      "stdout": "[60, 20, 25, 40, 50]\nfalse\n5"
+     },
+     "wrong": [
+      {
+       "stdout": "[50, 20, 25, 40, 50]\nfalse\n5"
+      },
+      {
+       "stdout": "[60, 20, 25, 30, 40, 50]\ntrue\n6"
+      },
+      {
+       "stdout": "[60, 25, 30, 40, 50]\ntrue\n5"
+      }
+     ],
+     "explain": "30 was at index 2 and got removed, then 25 took that place. 10 + 50 = 60.",
+     "id": "ex6-6-1",
+     "prompt": "Q6. What is the output?",
+     "marks": 1.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> s = new ArrayList<>();\n        System.out.println(s.isEmpty());\n        s.add(\"b\");\n        s.add(\"a\");\n        s.add(1, \"c\");\n        System.out.println(s);\n        Collections.sort(s);\n        System.out.println(s);\n        s.remove(s.size() - 1);\n        System.out.println(s + \" \" + s.size());\n    }\n}"
+     },
+     "answer": {
+      "stdout": "true\n[b, c, a]\n[a, b, c]\n[a, b] 2"
+     },
+     "wrong": [
+      {
+       "stdout": "true\n[b, a, c]\n[a, b, c]\n[a, b] 2"
+      },
+      {
+       "stdout": "false\n[b, c, a]\n[a, b, c]\n[a, b] 2"
+      },
+      {
+       "stdout": "true\n[b, c, a]\n[a, b, c]\n[b, c] 2"
+      }
+     ],
+     "explain": "`Collections.sort` reorders the same list.",
+     "id": "ex6-7-1",
+     "prompt": "Q6. What is the output?",
+     "marks": 1.5
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<Integer> n = new ArrayList<>();\n        n.add(7);\n        n.add(3);\n        n.add(7);\n        n.add(9);\n        System.out.println(n.indexOf(7));\n        System.out.println(n.lastIndexOf(7));\n        n.remove(Integer.valueOf(7));\n        System.out.println(n);\n        n.remove(1);\n        System.out.println(n);\n        System.out.println(n.contains(7));\n    }\n}"
+     },
+     "answer": {
+      "stdout": "0\n2\n[3, 7, 9]\n[3, 9]\nfalse"
+     },
+     "wrong": [
+      {
+       "stdout": "0\n2\n[3, 9]\n[3]\nfalse"
+      },
+      {
+       "stdout": "0\n2\n[7, 3, 9]\n[7, 9]\ntrue"
+      },
+      {
+       "stdout": "1\n3\n[3, 7, 9]\n[3, 9]\nfalse"
+      }
+     ],
+     "explain": "Only the first 7 is removed by value. Then index 1 holds the other 7.",
+     "id": "ex6-8-1",
+     "prompt": "Q6. What is the output?",
+     "marks": 1.5
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "title": "Q7 · Inheritance blanks",
+   "steps": [
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Employee {\n    String name;\n    Employee(String name) { this.name = name; }\n    void info() { System.out.println(\"Name: \" + name); }\n}\nclass Manager {{1}} Employee {\n    double bonus;\n    Manager(String name, double bonus) {\n        {{2}}(name);\n        this.bonus = bonus;\n    }\n    @Override\n    void info() {\n        {{3}}.info();\n        System.out.println(\"Bonus: \" + bonus);\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Manager(\"Lama\", 500).info();\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "extends",
+       "alt": []
+      },
+      {
+       "answer": "super",
+       "alt": []
+      },
+      {
+       "answer": "super",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "implements",
+      "this",
+      "new"
+     ],
+     "expect": "Name: Lama\nBonus: 500.0",
+     "explain": "`extends` inherits, `super(name)` calls the parent constructor, `super.info()` calls the parent method.",
+     "id": "ex7-1-1",
+     "prompt": "Q7. Fill in the blanks.",
+     "marks": 1
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Animal {\n    void sound() { System.out.println(\"...\"); }\n}\nclass Dog {{1}} Animal {\n    {{2}}\n    void sound() { System.out.println(\"Woof\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Animal a = {{3}} Dog(); // upcasting\n        a.sound();           // prints Woof\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "extends",
+       "alt": []
+      },
+      {
+       "answer": "@Override",
+       "alt": []
+      },
+      {
+       "answer": "new",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "implements",
+      "@Overload",
+      "super"
+     ],
+     "expect": "Woof",
+     "explain": "`extends`, the `@Override` annotation, and `new` to create the object.",
+     "id": "ex7-2-1",
+     "prompt": "Q7. Fill in the blanks.",
+     "marks": 1
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Person {\n    protected String name;\n    Person(String name) { this.name = name; }\n    public String toString() { return \"Name: \" + name; }\n}\nclass Student extends Person {\n    private int level;\n    Student(String name, int level) {\n        {{1}}(name);\n        this.level = level;\n    }\n    @Override\n    public String {{2}}() {\n        return {{3}}.toString() + \", Level: \" + level;\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(new Student(\"Reem\", 3));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "super",
+       "alt": []
+      },
+      {
+       "answer": "toString",
+       "alt": []
+      },
+      {
+       "answer": "super",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "this",
+      "print",
+      "Person"
+     ],
+     "expect": "Name: Reem, Level: 3",
+     "explain": "Printing an object calls `toString()`. `super.toString()` reuses the parent text.",
+     "id": "ex7-3-1",
+     "prompt": "Q7. Fill in the blanks.",
+     "marks": 1
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Shape {\n    double area() { return 0; }\n}\nclass Square {{1}} Shape {\n    double side;\n    Square(double side) { this.side = side; }\n    @Override\n    double {{2}}() { return side * side; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        {{3}} s = new Square(3);\n        System.out.println(s.area());  // use the parent type\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "extends",
+       "alt": []
+      },
+      {
+       "answer": "area",
+       "alt": []
+      },
+      {
+       "answer": "Shape",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "implements",
+      "side",
+      "double"
+     ],
+     "expect": "9.0",
+     "explain": "A parent variable can hold a child object, and the child `area()` runs.",
+     "id": "ex7-4-1",
+     "prompt": "Q7. Fill in the blanks.",
+     "marks": 1
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Vehicle {\n    void start() { System.out.println(\"Vehicle starts\"); }\n}\nclass Truck extends Vehicle {\n    @Override\n    void start() {\n        {{1}}.start();\n        System.out.println(\"Truck loads\");\n    }\n    void unload() { System.out.println(\"Truck unloads\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Vehicle v = new Truck();\n        v.start();\n        if (v {{2}} Truck)\n            (({{3}}) v).unload();\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "super",
+       "alt": []
+      },
+      {
+       "answer": "instanceof",
+       "alt": []
+      },
+      {
+       "answer": "Truck",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "this",
+      "extends",
+      "Vehicle"
+     ],
+     "expect": "Vehicle starts\nTruck loads\nTruck unloads",
+     "explain": "Test the real type with `instanceof`, then downcast to reach `unload()`.",
+     "id": "ex7-5-1",
+     "prompt": "Q7. Fill in the blanks.",
+     "marks": 1
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Account {\n    {{1}} double balance;   // visible to subclasses, hidden from most others\n    Account(double balance) { this.balance = balance; }\n}\nclass Savings {{2}} Account {\n    Savings() { {{3}}(1000); }\n    void print() { System.out.println(balance); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Savings().print();\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "protected",
+       "alt": []
+      },
+      {
+       "answer": "extends",
+       "alt": []
+      },
+      {
+       "answer": "super",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "private",
+      "implements",
+      "this"
+     ],
+     "expect": "1000.0",
+     "explain": "`protected` members can be used inside subclasses.",
+     "id": "ex7-6-1",
+     "prompt": "Q7. Fill in the blanks.",
+     "marks": 1
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Instrument {\n    void play() { System.out.println(\"playing\"); }\n}\nclass Piano extends Instrument {\n    {{1}}\n    void play() { System.out.println(\"piano\"); }\n}\nclass Drum {{2}} Instrument {\n    @Override\n    void play() { System.out.println(\"drum\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Instrument[] band = { new Piano(), new Drum() };\n        for ({{3}} i : band)\n            i.play();\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "@Override",
+       "alt": []
+      },
+      {
+       "answer": "extends",
+       "alt": []
+      },
+      {
+       "answer": "Instrument",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "@Overload",
+      "implements",
+      "Piano"
+     ],
+     "expect": "piano\ndrum",
+     "explain": "An array of the parent type can hold any child, and each plays its own way.",
+     "id": "ex7-7-1",
+     "prompt": "Q7. Fill in the blanks.",
+     "marks": 1
+    },
+    {
+     "type": "fill_blank",
+     "code": {
+      "lang": "java",
+      "text": "class Point {\n    int x;\n    Point(int x) { this.x = x; }\n    @Override\n    public boolean equals({{1}} o) {\n        if (!(o {{2}} Point)) return false;\n        return x == ((Point) o).{{3}};\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(new Point(4).equals(new Point(4)));\n    }\n}"
+     },
+     "blanks": [
+      {
+       "answer": "Object",
+       "alt": []
+      },
+      {
+       "answer": "instanceof",
+       "alt": []
+      },
+      {
+       "answer": "x",
+       "alt": []
+      }
+     ],
+     "chips": [
+      "Point",
+      "extends",
+      "o"
+     ],
+     "expect": "true",
+     "explain": "To override `equals`, the parameter must be `Object`. Check the type before casting.",
+     "id": "ex7-8-1",
+     "prompt": "Q7. Fill in the blanks.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "title": "Q8 · instanceof and super output",
+   "steps": [
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Animal { }\nclass Dog extends Animal { }\nclass Cat extends Animal { }\n\npublic class Test {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        System.out.println(a instanceof Animal);\n        System.out.println(a instanceof Dog);\n        System.out.println(a instanceof Cat);\n        a = new Cat();\n        System.out.println(a instanceof Dog);\n    }\n}"
+     },
+     "answer": {
+      "stdout": "true\ntrue\nfalse\nfalse"
+     },
+     "wrong": [
+      {
+       "stdout": "true\nfalse\nfalse\nfalse"
+      },
+      {
+       "stdout": "false\ntrue\nfalse\nfalse"
+      },
+      {
+       "stdout": "true\ntrue\nfalse\ntrue"
+      }
+     ],
+     "explain": "`instanceof` checks the real object, and a `Dog` is also an `Animal`.",
+     "id": "ex8-1-1",
+     "prompt": "Q8. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Parent {\n    int x = 10;\n}\nclass Child extends Parent {\n    int x = 20;\n    void print() {\n        System.out.println(x);\n        System.out.println(super.x);\n        System.out.println(this.x + super.x);\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Child().print();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "20\n10\n30"
+     },
+     "wrong": [
+      {
+       "stdout": "20\n20\n40"
+      },
+      {
+       "stdout": "10\n10\n20"
+      },
+      {
+       "stdout": "20\n10\n2010"
+      }
+     ],
+     "explain": "The child `x` hides the parent `x`. `super.x` reaches the parent one.",
+     "id": "ex8-2-1",
+     "prompt": "Q8. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class A { }\nclass B extends A { }\nclass C extends B { }\npublic class Test {\n    public static void main(String[] args) {\n        A obj = new B();\n        System.out.println(obj instanceof A);\n        System.out.println(obj instanceof B);\n        System.out.println(obj instanceof C);\n        System.out.println(obj instanceof Object);\n        System.out.println(null instanceof A);\n    }\n}"
+     },
+     "answer": {
+      "stdout": "true\ntrue\nfalse\ntrue\nfalse"
+     },
+     "wrong": [
+      {
+       "stdout": "true\ntrue\ntrue\ntrue\nfalse"
+      },
+      {
+       "stdout": "false\ntrue\nfalse\ntrue\nfalse"
+      },
+      {
+       "stdout": "true\ntrue\nfalse\ntrue\ntrue"
+      }
+     ],
+     "explain": "An object is an instance of its class and every class above it. `null` is never an instance.",
+     "id": "ex8-3-1",
+     "prompt": "Q8. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Parent {\n    String name = \"Parent\";\n    String who() { return \"I am the parent\"; }\n}\nclass Child extends Parent {\n    String name = \"Child\";\n    @Override\n    String who() { return \"I am the child\"; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Parent p = new Child();\n        System.out.println(p.name);\n        System.out.println(p.who());\n        System.out.println(((Child) p).name);\n    }\n}"
+     },
+     "answer": {
+      "stdout": "Parent\nI am the child\nChild"
+     },
+     "wrong": [
+      {
+       "stdout": "Child\nI am the child\nChild"
+      },
+      {
+       "stdout": "Parent\nI am the parent\nChild"
+      },
+      {
+       "stdout": "Child\nI am the parent\nParent"
+      }
+     ],
+     "explain": "Fields follow the declared type. Methods follow the real object.",
+     "id": "ex8-4-1",
+     "prompt": "Q8. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Fruit { }\nclass Citrus extends Fruit { }\nclass Orange extends Citrus { }\nclass Banana extends Fruit { }\npublic class Test {\n    public static void main(String[] args) {\n        Fruit[] basket = { new Orange(), new Banana(), new Citrus() };\n        for (Fruit f : basket)\n            System.out.println((f instanceof Citrus) + \" \" + (f instanceof Orange));\n    }\n}"
+     },
+     "answer": {
+      "stdout": "true true\nfalse false\ntrue false"
+     },
+     "wrong": [
+      {
+       "stdout": "false true\nfalse false\ntrue false"
+      },
+      {
+       "stdout": "true true\nfalse false\ntrue true"
+      },
+      {
+       "stdout": "true true\ntrue false\ntrue false"
+      }
+     ],
+     "explain": "An `Orange` is a `Citrus`, but a `Citrus` is not always an `Orange`.",
+     "id": "ex8-5-1",
+     "prompt": "Q8. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Base {\n    int value = 5;\n    int get() { return value; }\n}\nclass Sub extends Base {\n    int value = 8;\n    @Override\n    int get() { return value; }\n    void show() {\n        System.out.println(value + super.value);\n        System.out.println(get());\n        System.out.println(super.get());\n        System.out.println(\"\" + value + super.value);\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Sub().show();\n    }\n}"
+     },
+     "answer": {
+      "stdout": "13\n8\n5\n85"
+     },
+     "wrong": [
+      {
+       "stdout": "13\n8\n8\n85"
+      },
+      {
+       "stdout": "85\n8\n5\n13"
+      },
+      {
+       "stdout": "16\n8\n5\n88"
+      }
+     ],
+     "explain": "`super.get()` runs the parent method, which reads the parent field. With a leading `\"\"`, `+` joins text.",
+     "id": "ex8-6-1",
+     "prompt": "Q8. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class Shape {\n    String type() { return \"shape\"; }\n}\nclass Circle extends Shape {\n    @Override\n    String type() { return \"circle\"; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Shape s = new Circle();\n        Shape t = new Shape();\n        System.out.println(s instanceof Circle);\n        System.out.println(t instanceof Circle);\n        System.out.println(s.type() + \" \" + t.type());\n        s = t;\n        System.out.println(s instanceof Circle);\n        System.out.println(s.type());\n    }\n}"
+     },
+     "answer": {
+      "stdout": "true\nfalse\ncircle shape\nfalse\nshape"
+     },
+     "wrong": [
+      {
+       "stdout": "true\nfalse\nshape shape\nfalse\nshape"
+      },
+      {
+       "stdout": "true\nfalse\ncircle shape\ntrue\ncircle"
+      },
+      {
+       "stdout": "false\nfalse\ncircle shape\nfalse\nshape"
+      }
+     ],
+     "explain": "After `s = t`, `s` points to the plain `Shape` object.",
+     "id": "ex8-7-1",
+     "prompt": "Q8. What is the output?",
+     "marks": 1
+    },
+    {
+     "type": "output",
+     "code": {
+      "lang": "java",
+      "text": "class One {\n    static int shared = 1;\n    int own = 1;\n}\nclass Two extends One {\n    int own = 2;\n}\npublic class Test {\n    public static void main(String[] args) {\n        Two a = new Two();\n        One b = a;\n        a.shared = 7;\n        System.out.println(a.own);\n        System.out.println(b.own);\n        System.out.println(One.shared);\n        System.out.println(b instanceof Two);\n    }\n}"
+     },
+     "answer": {
+      "stdout": "2\n1\n7\ntrue"
+     },
+     "wrong": [
+      {
+       "stdout": "2\n2\n7\ntrue"
+      },
+      {
+       "stdout": "2\n1\n1\ntrue"
+      },
+      {
+       "stdout": "2\n1\n7\nfalse"
+      }
+     ],
+     "explain": "One object, two views: the field depends on the variable type. A static field is shared by the class family.",
+     "id": "ex8-8-1",
+     "prompt": "Q8. What is the output?",
+     "marks": 1
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "name": "Model A",
+   "ids": [
+    "ex1-1-1",
+    "ex2-1-1",
+    "ex2-1-2",
+    "ex3-1-1",
+    "ex4-1-1",
+    "ex4-1-2",
+    "ex5-1-1",
+    "ex6-1-1",
+    "ex7-1-1",
+    "ex8-1-1"
+   ]
+  },
+  {
+   "name": "Model B",
+   "ids": [
+    "ex1-2-1",
+    "ex2-2-1",
+    "ex2-2-2",
+    "ex3-2-1",
+    "ex4-2-1",
+    "ex4-2-2",
+    "ex5-2-1",
+    "ex6-2-1",
+    "ex7-2-1",
+    "ex8-2-1"
+   ]
+  },
+  {
+   "name": "Model C",
+   "ids": [
+    "ex1-3-1",
+    "ex2-3-1",
+    "ex2-3-2",
+    "ex3-3-1",
+    "ex4-3-1",
+    "ex4-3-2",
+    "ex5-3-1",
+    "ex6-3-1",
+    "ex7-3-1",
+    "ex8-3-1"
+   ]
+  },
+  {
+   "name": "Model D",
+   "ids": [
+    "ex1-4-1",
+    "ex2-4-1",
+    "ex2-4-2",
+    "ex3-4-1",
+    "ex4-4-1",
+    "ex4-4-2",
+    "ex5-4-1",
+    "ex6-4-1",
+    "ex7-4-1",
+    "ex8-4-1"
+   ]
+  },
+  {
+   "name": "Model E",
+   "ids": [
+    "ex1-5-1",
+    "ex2-5-1",
+    "ex2-5-2",
+    "ex3-5-1",
+    "ex4-5-1",
+    "ex4-5-2",
+    "ex5-5-1",
+    "ex6-5-1",
+    "ex7-5-1",
+    "ex8-5-1"
+   ]
+  },
+  {
+   "name": "Model F",
+   "ids": [
+    "ex1-6-1",
+    "ex2-6-1",
+    "ex2-6-2",
+    "ex3-6-1",
+    "ex4-6-1",
+    "ex4-6-2",
+    "ex5-6-1",
+    "ex6-6-1",
+    "ex7-6-1",
+    "ex8-6-1"
+   ]
+  },
+  {
+   "name": "Model G",
+   "ids": [
+    "ex1-7-1",
+    "ex2-7-1",
+    "ex2-7-2",
+    "ex3-7-1",
+    "ex4-7-1",
+    "ex4-7-2",
+    "ex5-7-1",
+    "ex6-7-1",
+    "ex7-7-1",
+    "ex8-7-1"
+   ]
+  },
+  {
+   "name": "Model H",
+   "ids": [
+    "ex1-8-1",
+    "ex2-8-1",
+    "ex2-8-2",
+    "ex3-8-1",
+    "ex4-8-1",
+    "ex4-8-2",
+    "ex5-8-1",
+    "ex6-8-1",
+    "ex7-8-1",
+    "ex8-8-1"
+   ]
+  }
+ ]
+}

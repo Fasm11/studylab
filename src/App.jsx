@@ -1,0 +1,253 @@
+import { useMemo, useState } from 'react'
+import { findQuestion, isQuestion, questionsOf } from './engine/courses'
+import { shuffle } from './engine/grade'
+import { useLibrary } from './engine/library'
+import { useStore } from './engine/store'
+import Library from './components/Library'
+import Runner from './components/Runner'
+import Sheet from './components/Sheet'
+
+const EXAM_SIZE = 12
+
+function Header({ exam, hasExam, onHome, onExam, onLibrary }) {
+  const { state, setSetting } = useStore()
+  return (
+    <header className="head">
+      <button className="logo" onClick={onHome}>
+        study<span>lab</span>
+      </button>
+      <nav className="navtabs">
+        <button className={'tab' + (exam ? '' : ' on')} onClick={onHome}>
+          Learn
+        </button>
+        {hasExam && (
+          <button className={'tab' + (exam ? ' on' : '')} onClick={onExam}>
+            Exam
+          </button>
+        )}
+      </nav>
+      <div className="stats">
+        <button className="icon" onClick={onLibrary} aria-label="Add or remove courses" title="Add or remove courses">
+          📥
+        </button>
+        <span title="Streak">🔥 {state.streak}</span>
+        <span title="XP">⭐ {state.xp}</span>
+        <label className="toggle" title="Lose a heart per wrong answer">
+          <input type="checkbox" checked={state.settings.hearts} onChange={(e) => setSetting('hearts', e.target.checked)} />
+          ❤️ Hearts
+        </label>
+        <button className="icon" onClick={() => setSetting('dark', !state.settings.dark)} aria-label="Toggle theme">
+          {state.settings.dark ? '☀️' : '🌙'}
+        </button>
+      </div>
+    </header>
+  )
+}
+
+function Home({ courses, onPick, onLibrary }) {
+  const { state } = useStore()
+  const learn = courses.filter((c) => !c.exam)
+  if (!learn.length)
+    return (
+      <main className="wrap">
+        <h1>No courses yet</h1>
+        <p className="sub">Courses are downloaded from a web address. Ask whoever gave you the app for the catalog address.</p>
+        <button className="btn primary" onClick={onLibrary}>
+          Add courses
+        </button>
+      </main>
+    )
+  return (
+    <main className="wrap">
+      <h1>Pick a course</h1>
+      <div className="grid">
+        {learn.map((c) => {
+          const done = c.lessons.filter((l) => state.done[`${c.id}/${l.id}`]).length
+          return (
+            <button key={c.id} className="course" style={{ '--c': c.color }} onClick={() => onPick(c)}>
+              <div className="cicon">{c.icon}</div>
+              <h3>{c.title}</h3>
+              <p>{c.subtitle}</p>
+              <div className="progress small">
+                <div style={{ width: `${(done / c.lessons.length) * 100}%` }} />
+              </div>
+              <small>
+                {done}/{c.lessons.length} lessons · {questionsOf(c).length} questions
+              </small>
+            </button>
+          )
+        })}
+      </div>
+      <button className="link" onClick={onLibrary}>
+        Add or remove courses
+      </button>
+    </main>
+  )
+}
+
+function Path({ course, partNo, setPartNo, onStart, onBack, onSheet }) {
+  const { state } = useStore()
+  const part = partNo == null ? null : course.parts[partNo]
+  const shown = part || course // what the page is about right now
+  const missed = Object.keys(state.mistakes).filter((k) => k.startsWith(course.id + '/')).map((k) => k.split('/')[1]).filter((id) => findQuestion(course, id))
+  const stats = (lessons) => ({
+    done: lessons.filter((l) => state.done[`${course.id}/${l.id}`]).length,
+    questions: lessons.reduce((n, l) => n + l.steps.filter(isQuestion).length, 0),
+  })
+  return (
+    <main className="wrap" style={{ '--c': shown.color }}>
+      {part ? (
+        <button className="link" onClick={() => setPartNo(null)}>
+          ← {course.title}
+        </button>
+      ) : (
+        !course.exam && (
+          <button className="link" onClick={onBack}>
+            ← All courses
+          </button>
+        )
+      )}
+      <h1>
+        {shown.icon} {shown.title}
+      </h1>
+      <p className="sub">{shown.subtitle}</p>
+      {course.parts && !part && (
+        <div className="grid">
+          {course.parts.map((p, n) => {
+            const s = stats(p.lessons)
+            return (
+              <button key={n} className="course" style={{ '--c': p.color }} onClick={() => setPartNo(n)}>
+                <div className="cicon">{p.icon}</div>
+                <h3>
+                  Part {n + 1} · {p.title}
+                </h3>
+                <p>{p.subtitle}</p>
+                <div className="progress small">
+                  <div style={{ width: `${(s.done / p.lessons.length) * 100}%` }} />
+                </div>
+                <small>
+                  {s.done}/{p.lessons.length} lessons · {s.questions} questions
+                </small>
+              </button>
+            )
+          })}
+        </div>
+      )}
+      {course.exam && (
+        <>
+          <h2>Full papers</h2>
+          <p className="sub">Typed answers, no hints, marked at the end. Models A and B are the original paper.</p>
+          <div className="grid">
+            {course.papers.map((p) => (
+              <button key={p.name} className="course" onClick={() => onStart({ mode: 'exam', paper: p })}>
+                <h3>{p.name}</h3>
+                <small>8 questions · 8 marks</small>
+              </button>
+            ))}
+          </div>
+          <h2>Practice one question type</h2>
+        </>
+      )}
+      <div className="path">
+        {(!course.parts || part) &&
+          shown.lessons.map((l, n) => {
+            const done = state.done[`${course.id}/${l.id}`]
+            const qs = l.steps.filter(isQuestion).length
+            return (
+              <button key={l.id} className={'node' + (done ? ' done' : '')} onClick={() => onStart({ mode: 'lesson', lesson: l })}>
+                <span className="dot">{done ? '✓' : n + 1}</span>
+                <span>
+                  <strong>{l.title}</strong>
+                  <small>{qs} questions</small>
+                </span>
+              </button>
+            )
+          })}
+        {!part && (
+          <button className="node special" disabled={!missed.length} onClick={() => onStart({ mode: 'review', ids: missed })}>
+            <span className="dot">↻</span>
+            <span>
+              <strong>Review mistakes</strong>
+              <small>{missed.length ? `${missed.length} waiting` : 'Nothing to review yet'}</small>
+            </span>
+          </button>
+        )}
+        {!course.exam && !part && (
+          <>
+            <button className="node special" onClick={onSheet}>
+              <span className="dot">📄</span>
+              <span>
+                <strong>Cheat sheet</strong>
+                <small>Every rule of this lecture on one page</small>
+              </span>
+            </button>
+            <button className="node special" onClick={() => onStart({ mode: 'exam' })}>
+              <span className="dot">✍</span>
+              <span>
+                <strong>Exam mode</strong>
+                <small>{Math.min(EXAM_SIZE, questionsOf(course).length)} random questions · type your answers · no hints</small>
+              </span>
+            </button>
+          </>
+        )}
+      </div>
+    </main>
+  )
+}
+
+export default function App() {
+  const [course, setCourse] = useState(null)
+  const [run, setRun] = useState(null)
+  const [sheet, setSheet] = useState(false)
+  const [partOf, setPartOf] = useState({}) // open part per course, so finishing a lesson returns to it
+  const { courses, ready } = useLibrary()
+  // A link like ?catalog=https://host/catalog.json opens the add screen with that address filled in.
+  const [lib, setLib] = useState(() => new URLSearchParams(location.search).get('catalog') || false)
+  const examCourse = courses.find((c) => c.exam)
+
+  const session = useMemo(() => {
+    if (!run || !course) return null
+    if (run.mode === 'lesson') return { title: run.lesson.title, steps: run.lesson.steps, lessonId: run.lesson.id }
+    if (run.mode === 'review') return { title: 'Review mistakes', steps: shuffle(run.ids.map((id) => findQuestion(course, id))) }
+    if (run.paper) return { title: run.paper.name, steps: run.paper.steps }
+    return { title: course.title, steps: shuffle(questionsOf(course)).slice(0, EXAM_SIZE) }
+  }, [run, course])
+
+  return (
+    <>
+      <Header
+        exam={!!course?.exam}
+        hasExam={!!examCourse}
+        onHome={() => {
+          setRun(null)
+          setSheet(false)
+          setCourse(null)
+          setLib(false)
+        }}
+        onExam={() => {
+          setRun(null)
+          setSheet(false)
+          setLib(false)
+          setCourse(examCourse)
+        }}
+        onLibrary={() => {
+          setRun(null)
+          setSheet(false)
+          setCourse(null)
+          setLib(true)
+        }}
+      />
+      {lib ? (
+        <Library initialUrl={typeof lib === 'string' ? lib : ''} onBack={() => setLib(false)} />
+      ) : !ready ? null : session ? (
+        <Runner key={run.mode + (run.lesson?.id || '')} course={course} mode={run.mode} {...session} onExit={() => setRun(null)} />
+      ) : course && sheet ? (
+        <Sheet course={course} onBack={() => setSheet(false)} />
+      ) : course ? (
+        <Path course={course} partNo={partOf[course.id]} setPartNo={(n) => setPartOf((o) => ({ ...o, [course.id]: n }))} onStart={setRun} onBack={() => setCourse(null)} onSheet={() => setSheet(true)} />
+      ) : (
+        <Home courses={courses} onPick={setCourse} onLibrary={() => setLib(true)} />
+      )}
+    </>
+  )
+}
