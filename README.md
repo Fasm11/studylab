@@ -25,3 +25,4 @@ It lives at https://fasm11.github.io/studylab/ and serves the packs next to the 
 One-time setup: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 The KMC mathematics course (Arabic) has its own catalog in `kmc/`: https://fasm11.github.io/studylab/kmc/catalog.json (see `kmc/README.md`).
+The Statistics course has its own catalog in `stat/`: https://fasm11.github.io/studylab/stat/catalog.json (see `stat/README.md`).

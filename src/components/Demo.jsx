@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import CodeView from './CodeView'
 import Rich from './Rich'
+import { STAT_DEMOS } from './StatDemo'
+import CHAPTER_DEMOS from './demos'
 
 // Step-through: one line at a time, with variables and printed output.
 // frames: [{ line, note, vars?: {name: value}, print?: 'text appended to output' }]
@@ -86,5 +88,12 @@ function Toggle({ demo, onDone }) {
 export default function Demo({ demo, onDone }) {
   if (demo.type === 'trace') return <Trace demo={demo} onDone={onDone} />
   if (demo.type === 'toggle') return <Toggle demo={demo} onDone={onDone} />
+  const Stat = STAT_DEMOS[demo.type] || CHAPTER_DEMOS[demo.type]
+  if (Stat)
+    return (
+      <div className="demo">
+        <Stat demo={demo} onDone={onDone} />
+      </div>
+    )
   return null
 }

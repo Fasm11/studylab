@@ -1,0 +1,8 @@
+.plot.ch14 .curve { fill: none; stroke: var(--ink); stroke-width: 2; }
+.plot.ch14 .shade { fill: color-mix(in srgb, var(--brand) 40%, transparent); }
+.plot.ch14 .cut { stroke: var(--brand); stroke-width: 2; }
+.plot.ch14 .guide { stroke: var(--mute); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.plot.ch14 .guide.center { stroke: var(--brand); }
+.plot.ch14 .pivot { fill: var(--bad); }
+.plot.ch14 .pivot.level { fill: var(--good); }
+.plot.ch14 .dot { fill: var(--brand); }

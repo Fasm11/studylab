@@ -1,0 +1,14 @@
+.plot text.ch2-start { text-anchor: start; fill: var(--mute); }
+.plot text.ch2-end { text-anchor: end; }
+.plot .ch2-line { stroke: var(--ink); stroke-width: 2; }
+.plot .ch2-mine { stroke: var(--good); stroke-width: 2.5; }
+.plot .ch2-resid { stroke: var(--bad); stroke-width: 1.5; }
+.plot .ch2-predict path { fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.plot .ch2-dot { fill: var(--brand); }
+.ch2-scroll { overflow-x: auto; margin: 10px 0; direction: ltr; }
+.ch2-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ch2-table th, .ch2-table td { border: 1px solid var(--line); padding: 2px; text-align: center; }
+.ch2-table th { padding: 4px 6px; }
+.ch2-table td button { display: block; width: 100%; min-height: 34px; background: var(--card); color: var(--ink); border: 2px solid transparent; border-radius: 6px; font: inherit; cursor: pointer; }
+.ch2-table td.ch2-margin button { color: var(--mute); font-weight: 700; }
+.ch2-table td button.on { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 14%, var(--card)); }

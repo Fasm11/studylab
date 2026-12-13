@@ -25,7 +25,11 @@ function plan(src) {
   if (mainAt >= 0) {
     const re = /\b(?:class|interface|enum)\s+(\w+)/g
     let m
-    while ((m = re.exec(src)) && m.index < mainAt) mainClass = m[1]
+    // only top-level types count: a nested enum or class is not the one to run
+    while ((m = re.exec(src)) && m.index < mainAt) {
+      const before = src.slice(0, m.index)
+      if (before.split('{').length === before.split('}').length) mainClass = m[1]
+    }
   }
   return { file: (pub ? pub[1] : mainClass) + '.java', mainClass }
 }
@@ -145,7 +149,7 @@ async function checkShape(q) {
       if (d.frames.some((f) => !f.note || [].concat(f.line).some((l) => l < 1 || l > lineCount(d.code)))) errs.push('bad trace frame')
     } else if (d.type === 'toggle') {
       if (d.options.some((o) => !o.label || !o.result || !o.note)) errs.push('bad toggle option')
-    } else errs.push('unknown demo type ' + d.type)
+    } // any other demo type was already checked by courseProblem
     return errs
   }
   if (!q.explain) errs.push('missing explain')
@@ -165,10 +169,10 @@ async function checkShape(q) {
   return errs
 }
 
-// Every catalog folder is a separate publishing unit: packs/ (the main courses) and kmc/ (the KMC course).
+// Every catalog folder is a separate publishing unit: packs/ (the main courses), kmc/ (the KMC course) and stat/ (Statistics).
 let total = 0
 let failed = 0
-for (const folder of ['../packs/', '../kmc/']) {
+for (const folder of ['../packs/', '../kmc/', '../stat/']) {
 const rootPath = new URL(folder, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
 const ids = readdirSync(rootPath).filter((d) => existsSync(join(rootPath, d, 'course.json')) && (!onlyCourse || d === onlyCourse))
 const catalog = JSON.parse(readFileSync(join(rootPath, 'catalog.json'), 'utf8'))

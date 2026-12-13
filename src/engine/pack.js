@@ -1,3 +1,4 @@
+import chapterDemoOk from './demos/index.js'
 // Course packs are plain JSON from a URL. This file is the only gate between that data and the app,
 // so it checks every field the app will render, and rebuilds the derived fields (lessons, papers).
 const isStr = (x) => typeof x === 'string'
@@ -15,9 +16,28 @@ const INLINE = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/
 const picture = (i) => i && isStr(i.alt) && (safePath(i.src) || (isStr(i.src) && INLINE.test(i.src)))
 
 const code = (c) => c && isStr(c.text) && isStr(c.lang)
+// Statistics demos. Sizes and spans are capped so a bad pack cannot freeze the page.
+const num = (x) => Number.isFinite(x) && Math.abs(x) <= 1e6
+const nums = (a, least = 2) => Array.isArray(a) && a.length >= least && a.length <= 200 && a.every(num)
+const SHOW = ['mean', 'median', 'sd', 'box']
+const statDemoOk = {
+  points: (d) =>
+    nums(d.data, 4) && num(d.min) && num(d.max) && d.min < d.max && d.max - d.min <= 1000 && d.data.every((v) => v >= d.min && v <= d.max) &&
+    Array.isArray(d.show) && d.show.every((s) => SHOW.includes(s)) && isStr(d.note) &&
+    (!d.transform || (Array.isArray(d.transform.a) && d.transform.a.length === 2 && d.transform.a.every(num) && num(d.transform.b))),
+  histogram: (d) =>
+    num(d.start) && Array.isArray(d.widths) && d.widths.length > 0 && d.widths.every((w) => num(w) && w > 0) &&
+    Array.isArray(d.sets) && d.sets.length > 0 && (d.sets.length > 1 || d.widths.length > 1) && // else it can never be completed
+   
+    d.sets.every((s) => s && isStr(s.label) && isStr(s.note) && nums(s.data) && s.data.every((v) => v >= d.start && (v - d.start) / Math.min(...d.widths) < 100)),
+  stemplot: (d) => nums(d.data) && d.data.every((v) => Number.isInteger(v) && v >= 0) && Math.max(...d.data) - Math.min(...d.data) <= 1000 && isStr(d.note),
+  bars: (d) => Array.isArray(d.items) && d.items.length > 0 && d.items.length <= 20 && d.items.every((i) => i && isStr(i.label) && num(i.count) && i.count > 0) && isStr(d.note),
+}
+const extraDemoOk = { ...statDemoOk, ...chapterDemoOk }
 const demoOk = (d) =>
   d &&
-  ((d.type === 'trace' && code(d.code) && Array.isArray(d.frames) && d.frames.length > 0 && d.frames.every((f) => isStr(f.note) && [].concat(f.line).every(Number.isInteger))) ||
+  ((Object.hasOwn(extraDemoOk, d.type) && extraDemoOk[d.type](d)) ||
+    (d.type === 'trace' && code(d.code) && Array.isArray(d.frames) && d.frames.length > 0 && d.frames.every((f) => isStr(f.note) && [].concat(f.line).every(Number.isInteger))) ||
     (d.type === 'toggle' && Array.isArray(d.options) && d.options.length > 0 && d.options.every((o) => isStr(o.label) && code(o.code) && isStr(o.result) && isStr(o.note))))
 
 // One check per step type: returns true when the step has everything the app will read.
@@ -51,15 +71,21 @@ export function courseProblem(c) {
   if (c.labels !== undefined && (typeof c.labels !== 'object' || c.labels === null || !Object.values(c.labels).every((v) => isStr(v) && v.length < 200))) return 'labels must be text'
   const parts = c.parts || [{ lessons: c.lessons }]
   if (!Array.isArray(parts) || !parts.length) return 'no lessons'
+  // A part may list lessons of other parts by id (`refs`), as a second way into them.
+  const own = parts.flatMap((p) => (p?.refs ? [] : p?.lessons || [])).map((l) => l?.id)
   for (const p of parts) {
     if (c.parts && (!isStr(p.title) || !isStr(p.subtitle) || !isStr(p.icon) || !COLOR.test(p.color))) return 'bad part'
+    if (p.refs !== undefined) {
+      if (p.lessons || !strs(p.refs) || !p.refs.length || p.refs.some((id) => !own.includes(id))) return 'bad part refs'
+      continue
+    }
     if (!Array.isArray(p.lessons) || !p.lessons.length) return 'part without lessons'
     for (const l of p.lessons) {
       const bad = lessonProblem(l)
       if (bad) return bad
     }
   }
-  const qs = parts.flatMap((p) => p.lessons).flatMap((l) => l.steps).filter((s) => s.type !== 'concept')
+  const qs = parts.flatMap((p) => p.lessons || []).flatMap((l) => l.steps).filter((s) => s.type !== 'concept')
   const ids = qs.map((q) => q.id)
   if (new Set(ids).size !== ids.length) return 'duplicate question id'
   for (const p of c.papers || []) if (!isStr(p.name) || !strs(p.ids) || p.ids.some((id) => !ids.includes(id))) return 'paper names an unknown question'
@@ -68,9 +94,11 @@ export function courseProblem(c) {
 
 // Fills in what the pack leaves out: the flat lesson list, and each paper's questions.
 export function normalize(c) {
-  const lessons = c.parts ? c.parts.flatMap((p) => p.lessons) : c.lessons
+  const lessons = c.parts ? c.parts.flatMap((p) => p.lessons || []) : c.lessons
+  const lesson = Object.fromEntries(lessons.map((l) => [l.id, l]))
+  const parts = c.parts?.map((p) => (p.refs ? { ...p, lessons: p.refs.map((id) => lesson[id]) } : p))
   const byId = Object.fromEntries(lessons.flatMap((l) => l.steps).map((s) => [s.id, s]))
-  return { order: 99, ...c, lessons, ...(c.papers && { papers: c.papers.map((p) => ({ name: p.name, steps: p.ids.map((id) => byId[id]) })) }) }
+  return { order: 99, ...c, lessons, ...(parts && { parts }), ...(c.papers && { papers: c.papers.map((p) => ({ name: p.name, steps: p.ids.map((id) => byId[id]) })) }) }
 }
 
 export const catalogProblem = (cat) =>

@@ -32,6 +32,8 @@ jobs:
       - run: cp -r packs dist/packs
       # The KMC course has its own catalog, at <site>/kmc/catalog.json.
       - run: cp -r kmc dist/kmc
+      # Statistics has its own catalog too, at <site>/stat/catalog.json.
+      - run: cp -r stat dist/stat
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

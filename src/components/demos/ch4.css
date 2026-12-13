@@ -1,0 +1,28 @@
+.plot.ch4-run path, .plot .ch4-curve { fill: none; }
+.plot .ch4-path { stroke: var(--brand); stroke-width: 2; }
+.plot .ch4-old { stroke: var(--mute); stroke-width: 1; opacity: .7; }
+.plot .ch4-mu { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.plot .ch4-curve { stroke: var(--ink); stroke-width: 2; }
+.plot .ch4-area { fill: color-mix(in srgb, var(--brand) 45%, transparent); }
+.plot .ch4-fulcrum { fill: var(--bad); }
+
+.plot .ch4-bar { cursor: pointer; outline: none; }
+.plot .ch4-bar .ch4-hit { fill: transparent; }
+.plot .ch4-bar .ch4-col { fill: color-mix(in srgb, var(--brand) 30%, var(--card)); stroke: var(--brand); stroke-width: 1.5; }
+.plot .ch4-bar.on .ch4-col { fill: var(--brand); }
+.plot .ch4-bar:focus-visible .ch4-col { stroke: var(--ink); stroke-width: 3; }
+.plot .ch4-bar text { font-size: 12px; }
+
+.plot text.ch4-halo { paint-order: stroke; stroke: var(--card); stroke-width: 5px; }
+.plot text.ch4-leaf { text-anchor: start; font-size: 12px; }
+.plot text.ch4-leaf.on { fill: var(--brand); font-weight: 700; }
+
+.ch4-pick { display: flex; flex-direction: column; font-weight: 600; flex: 1 1 180px; }
+.ch4-pick select { font: inherit; padding: 6px 8px; border-radius: 10px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+.ch4-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-width: 360px; margin: 0 auto; direction: ltr; }
+.ch4-grid span { text-align: center; padding: 6px 0; border: 2px solid var(--line); border-radius: 8px; font: 13px ui-monospace, Consolas, monospace; }
+.ch4-grid .a, .ch4-key .a { background: color-mix(in srgb, var(--brand) 30%, var(--card)); border-color: var(--brand); }
+.ch4-grid .b, .ch4-key .b { background: color-mix(in srgb, var(--good) 25%, var(--card)); border-color: var(--good); border-style: dashed; }
+.ch4-grid .both, .ch4-key .both { background: var(--brand); border-color: var(--ink); color: #fff; font-weight: 700; }
+.ch4-key { display: flex; gap: 8px; justify-content: center; font-size: 13px; }
+.ch4-key span { border: 2px solid; border-radius: 8px; padding: 1px 8px; }

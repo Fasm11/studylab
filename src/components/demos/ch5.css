@@ -1,0 +1,8 @@
+.plot .ch5-curve { fill: none; stroke: var(--ink); stroke-width: 2; }
+.plot .ch5-dash { fill: none; stroke: var(--mute); stroke-width: 2; stroke-dasharray: 5 4; }
+.plot .ch5-shade { fill: color-mix(in srgb, var(--brand) 45%, transparent); }
+.plot .ch5-pop { fill: color-mix(in srgb, var(--brand) 18%, transparent); stroke: var(--mute); }
+.plot .ch5-hit { fill: var(--brand); }
+.plot .ch5-miss { fill: color-mix(in srgb, var(--mute) 35%, transparent); }
+.plot .ch5-mu { stroke: var(--bad); stroke-width: 2; }
+.plot text.ch5-left { text-anchor: start; }

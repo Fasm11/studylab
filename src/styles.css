@@ -144,3 +144,35 @@ small { color: var(--mute); }
 .rtl .code { direction: ltr; text-align: left; }
 .rtl .opt { text-align: right; }
 .letter { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-inline-end: 10px; border-radius: 50%; background: color-mix(in srgb, var(--brand) 14%, var(--card)); font-weight: 700; }
+
+/* Statistics demos */
+.plot { display: block; width: 100%; height: auto; margin: 10px 0; overflow: visible; direction: ltr; }
+.plot text { fill: var(--ink); font-size: 13px; text-anchor: middle; }
+.plot .mute, .plot .tick text { fill: var(--mute); }
+.plot .axis, .plot .tick line { stroke: var(--mute); }
+.plot .pt { fill: var(--brand); stroke: var(--card); stroke-width: 1.5; cursor: grab; touch-action: none; }
+.plot .pt:focus-visible { stroke: var(--ink); stroke-width: 3; outline: none; }
+.plot .pt.out, .plot .out { fill: var(--bad); }
+.plot .avg line { stroke: var(--bad); stroke-width: 2; }
+.plot .avg text { fill: var(--bad); font-weight: 700; }
+.plot .med line { stroke: var(--good); stroke-width: 2; stroke-dasharray: 5 3; }
+.plot .med text { fill: var(--good); font-weight: 700; }
+.plot .band { fill: color-mix(in srgb, var(--brand) 14%, transparent); }
+.plot .boxplot line, .plot .boxplot rect { stroke: var(--ink); stroke-width: 2; fill: none; }
+.plot .boxplot .mid { stroke-width: 4; }
+.plot .bar-fill { fill: var(--brand); stroke: var(--card); stroke-width: 1.5; }
+.plot.pie { max-width: 220px; margin-inline: auto; }
+.sliders { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0; }
+.sliders label { flex: 1 1 200px; font-weight: 600; }
+.sliders input { display: block; width: 100%; }
+.data { display: flex; flex-wrap: wrap; gap: 6px; }
+.data span { border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; }
+.data span.used { opacity: .45; }
+.data span.now, .stemplot tr.now { background: color-mix(in srgb, var(--brand) 22%, var(--card)); }
+.stemplot { border-collapse: collapse; font-family: ui-monospace, monospace; }
+.stemplot th { border-right: 2px solid var(--ink); padding: 0 10px; text-align: right; }
+.stemplot td { padding: 0 10px; min-width: 12ch; }
+.barrow { display: grid; grid-template-columns: minmax(90px, 1fr) 2fr auto; align-items: center; gap: 8px; margin: 6px 0; }
+.barrow span i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 6px; }
+.track i { display: block; height: 16px; border-radius: 4px; }
+.demo .stepper { flex-wrap: wrap; }

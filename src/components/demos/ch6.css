@@ -1,0 +1,8 @@
+.plot .ch6-mu { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.plot .ch6-hit line { stroke: var(--good); stroke-width: 2.5; }
+.plot .ch6-hit circle { fill: var(--good); }
+.plot .ch6-miss line { stroke: var(--bad); stroke-width: 3.5; }
+.plot .ch6-miss circle { fill: var(--bad); }
+.plot .ch6-curve { fill: none; stroke: var(--brand); stroke-width: 2; }
+.plot .ch6-tail { fill: color-mix(in srgb, var(--brand) 40%, transparent); }
+.ch6-verdict { font-weight: 700; margin: 6px 0; }

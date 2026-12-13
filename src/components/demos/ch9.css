@@ -1,0 +1,19 @@
+.ch9-scroll { overflow-x: auto; margin: 10px 0; }
+.ch9-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ch9-table th, .ch9-table td { border: 1px solid var(--line); padding: 3px; text-align: center; }
+.ch9-table .sum { color: var(--mute); }
+.ch9-table button { width: 100%; min-height: 34px; border: 2px solid transparent; border-radius: 8px; background: var(--card); color: var(--ink); }
+.ch9-table button.on { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 12%, var(--card)); }
+.ch9-cell p { margin: 6px 0; font-size: 14px; }
+.ch9-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.ch9-row { display: grid; grid-template-columns: minmax(56px, auto) 1fr auto; gap: 2px 8px; align-items: center; margin: 8px 0; }
+.ch9-row small { grid-column: 2 / -1; color: var(--mute); }
+.ch9-track { position: relative; height: 18px; background: var(--line); border-radius: 6px; direction: ltr; }
+.ch9-track i { display: block; height: 100%; background: var(--brand); border-radius: 6px; }
+.ch9-track u { position: absolute; top: -3px; bottom: -3px; border-left: 3px dashed var(--ink); }
+.ch9-step { display: flex; gap: 6px; }
+.ch9-step .tab { min-width: 36px; padding: 2px 8px; }
+.plot .ch9-curve { fill: none; stroke: var(--ink); stroke-width: 2; }
+.plot .ch9-area { fill: color-mix(in srgb, var(--bad) 45%, transparent); }
+.plot .ch9-crit line { stroke: var(--good); stroke-width: 2; stroke-dasharray: 5 3; }
+.plot .ch9-crit text { fill: var(--good); font-weight: 700; }

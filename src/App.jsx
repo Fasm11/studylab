@@ -45,9 +45,9 @@ function Header({ exam, hasExam, onHome, onExam, onLibrary }) {
   )
 }
 
-function Home({ courses, onPick, onLibrary }) {
+function Home({ courses, exams, onPick, onLibrary }) {
   const { state } = useStore()
-  const learn = courses.filter((c) => !c.exam)
+  const learn = courses.filter((c) => !!c.exam === exams)
   if (!learn.length)
     return (
       <main className="wrap">
@@ -60,7 +60,7 @@ function Home({ courses, onPick, onLibrary }) {
     )
   return (
     <main className="wrap">
-      <h1>Pick a course</h1>
+      <h1>{exams ? 'Pick an exam' : 'Pick a course'}</h1>
       <div className="grid">
         {learn.map((c) => {
           const done = c.lessons.filter((l) => state.done[`${c.id}/${l.id}`]).length
@@ -122,7 +122,8 @@ function Path({ course, partNo, setPartNo, onStart, onBack, onSheet }) {
               <button key={n} className="course" style={{ '--c': p.color }} onClick={() => setPartNo(n)}>
                 <div className="cicon">{p.icon}</div>
                 <h3>
-                  {t('part')} {n + 1} · {p.title}
+                  {!p.refs && `${t('part')} ${n + 1 - course.parts.slice(0, n).filter((x) => x.refs).length} · `}
+                  {p.title}
                 </h3>
                 <p>{p.subtitle}</p>
                 <div className="progress small">
@@ -139,16 +140,16 @@ function Path({ course, partNo, setPartNo, onStart, onBack, onSheet }) {
       {course.exam && (
         <>
           <h2>Full papers</h2>
-          <p className="sub">Typed answers, no hints, marked at the end. Models A and B are the original paper.</p>
+          <p className="sub">No hints, marked at the end.</p>
           <div className="grid">
             {course.papers.map((p) => (
               <button key={p.name} className="course" onClick={() => onStart({ mode: 'exam', paper: p })}>
                 <h3>{p.name}</h3>
-                <small>8 questions · 8 marks</small>
+                <small>{p.steps.length} questions</small>
               </button>
             ))}
           </div>
-          <h2>Practice one question type</h2>
+          <h2>Practice by topic</h2>
         </>
       )}
       <div className="path">
@@ -175,10 +176,19 @@ function Path({ course, partNo, setPartNo, onStart, onBack, onSheet }) {
             </span>
           </button>
         )}
+        {part?.refs && (
+          <button className="node special" onClick={() => onSheet(part)}>
+            <span className="dot">📄</span>
+            <span>
+              <strong>{t('cheat')}</strong>
+              <small>{t('cheatSub')}</small>
+            </span>
+          </button>
+        )}
         {!course.exam && !part && (
           <>
             {hasConcepts && (
-              <button className="node special" onClick={onSheet}>
+              <button className="node special" onClick={() => onSheet(course)}>
                 <span className="dot">📄</span>
                 <span>
                   <strong>{t('cheat')}</strong>
@@ -203,12 +213,13 @@ function Path({ course, partNo, setPartNo, onStart, onBack, onSheet }) {
 export default function App() {
   const [course, setCourse] = useState(null)
   const [run, setRun] = useState(null)
-  const [sheet, setSheet] = useState(false)
+  const [sheet, setSheet] = useState(false) // what the cheat sheet covers: the course or one part
   const [partOf, setPartOf] = useState({}) // open part per course, so finishing a lesson returns to it
   const { courses, ready } = useLibrary()
   // A link like ?catalog=https://host/catalog.json opens the add screen with that address filled in.
   const [lib, setLib] = useState(() => new URLSearchParams(location.search).get('catalog') || false)
-  const examCourse = courses.find((c) => c.exam)
+  const examCourses = courses.filter((c) => c.exam)
+  const [exams, setExams] = useState(false) // the list of exams, when there is more than one
 
   const session = useMemo(() => {
     if (!run || !course) return null
@@ -221,24 +232,27 @@ export default function App() {
   return (
     <>
       <Header
-        exam={!!course?.exam}
-        hasExam={!!examCourse}
+        exam={exams || !!course?.exam}
+        hasExam={examCourses.length > 0}
         onHome={() => {
           setRun(null)
           setSheet(false)
           setCourse(null)
           setLib(false)
+          setExams(false)
         }}
         onExam={() => {
           setRun(null)
           setSheet(false)
           setLib(false)
-          setCourse(examCourse)
+          setExams(examCourses.length > 1)
+          setCourse(examCourses.length === 1 ? examCourses[0] : null)
         }}
         onLibrary={() => {
           setRun(null)
           setSheet(false)
           setCourse(null)
+          setExams(false)
           setLib(true)
         }}
       />
@@ -251,11 +265,11 @@ export default function App() {
             {!ready ? null : session ? (
               <Runner key={run.mode + (run.lesson?.id || '')} course={course} mode={run.mode} {...session} onExit={() => setRun(null)} />
             ) : course && sheet ? (
-              <Sheet course={course} onBack={() => setSheet(false)} />
+              <Sheet course={{ ...course, title: sheet.title, lessons: sheet.lessons }} onBack={() => setSheet(false)} />
             ) : course ? (
-              <Path course={course} partNo={partOf[course.id]} setPartNo={(n) => setPartOf((o) => ({ ...o, [course.id]: n }))} onStart={setRun} onBack={() => setCourse(null)} onSheet={() => setSheet(true)} />
+              <Path course={course} partNo={partOf[course.id]} setPartNo={(n) => setPartOf((o) => ({ ...o, [course.id]: n }))} onStart={setRun} onBack={() => setCourse(null)} onSheet={setSheet} />
             ) : (
-              <Home courses={courses} onPick={setCourse} onLibrary={() => setLib(true)} />
+              <Home courses={courses} exams={exams} onPick={setCourse} onLibrary={() => setLib(true)} />
             )}
           </div>
         </LabelsContext.Provider>
