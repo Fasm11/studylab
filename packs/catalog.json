@@ -3,9 +3,9 @@
   "courses": [
     {
       "id": "java-oop",
-      "version": 3,
+      "version": 4,
       "title": "Java OOP",
-      "subtitle": "Lectures 04–07 · objects, inheritance, polymorphism",
+      "subtitle": "Lectures 02–08 · basics, objects, inheritance, interfaces",
       "icon": "☕",
       "color": "#7048e8",
       "url": "java-oop/course.json"

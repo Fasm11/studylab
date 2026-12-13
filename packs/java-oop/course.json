@@ -1,15 +1,3120 @@
 {
- "version": 3,
+ "version": 4,
  "id": "java-oop",
  "order": 1,
  "title": "Java OOP",
- "subtitle": "Lectures 04–07 · objects, inheritance, polymorphism",
+ "subtitle": "Lectures 02–08 · basics, objects, inheritance, interfaces",
  "icon": "☕",
  "color": "#7048e8",
  "parts": [
   {
-   "id": "java-l04-objects-classes",
+   "id": "java-l02-basics",
    "order": 1,
+   "title": "Java Basics",
+   "subtitle": "Lecture 02 · types, operators, selection, strings",
+   "icon": "🔤",
+   "color": "#0c8599",
+   "lessons": [
+    {
+     "id": "l02-programs",
+     "title": "Programs, compilers and the first program",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "From source code to a running program",
+       "body": [
+        "A computer only understands **machine language**. We write in a **high-level language** and have it translated.",
+        "`javac` compiles `.java` source into **bytecode**, and the **JVM** runs that bytecode. The same bytecode runs on any system with a JVM: write once, run anywhere.",
+        "The **JDK** holds the tools (the engine). An **IDE** such as NetBeans or BlueJ is the control panel around them."
+       ]
+      },
+      {
+       "type": "concept",
+       "title": "Three kinds of error",
+       "body": [
+        "**Syntax error**: the grammar is wrong, so the compiler refuses the program.",
+        "**Runtime error**: the program starts and then stops, for example on division by zero.",
+        "**Logic error**: the program runs but gives a wrong result. Tap each version."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "Correct",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println((9.0 / 5) * 35 + 32);\n    }\n}"
+          },
+          "result": "Prints 95.0",
+          "note": "`9.0 / 5` is real division, so this converts 35 °C to 95 °F."
+         },
+         {
+          "label": "Logic error",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println((9 / 5) * 35 + 32);\n    }\n}"
+          },
+          "result": "Prints 67",
+          "note": "`9 / 5` is integer division and gives 1. No error message, just a wrong answer.",
+          "bad": true
+         },
+         {
+          "label": "Runtime error",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println(1 / 0);\n    }\n}"
+          },
+          "result": "Runtime error: ArithmeticException",
+          "note": "It compiles, then crashes while running.",
+          "bad": true
+         },
+         {
+          "label": "Syntax error",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println(\"Welcome to Java);\n    }\n}"
+          },
+          "result": "Compile error",
+          "note": "The closing quote is missing, so nothing runs.",
+          "bad": true
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "The simplest program",
+       "body": [
+        "Every program has at least one **class**, and class names start with a capital letter.",
+        "Execution starts in the **main** method.",
+        "Use comments, indentation and meaningful names."
+       ],
+       "code": {
+        "lang": "java",
+        "text": "public class Welcome {\n    public static void main(String[] args) {\n        // Display a message on the console\n        System.out.println(\"Welcome to Java!\");\n    }\n}"
+       }
+      },
+      {
+       "id": "l02-prog-bytecode",
+       "type": "mcq",
+       "prompt": "What does the Java compiler produce?",
+       "answer": "Bytecode, which the JVM runs",
+       "wrong": [
+        "Native machine code for your processor only",
+        "Assembly language",
+        "A new `.java` file"
+       ],
+       "explain": "Java compiles to bytecode. The JVM on each system executes it."
+      },
+      {
+       "id": "l02-prog-edition",
+       "type": "mcq",
+       "prompt": "Which Java edition is meant for basic and standalone applications?",
+       "answer": "Java SE",
+       "wrong": [
+        "Java ME",
+        "Java EE",
+        "Java JDK"
+       ],
+       "explain": "SE is the Standard Edition. ME targets small devices and EE targets server-side applications."
+      },
+      {
+       "id": "l02-prog-kind",
+       "type": "mcq",
+       "prompt": "A program runs to the end but prints a wrong total. What kind of error is this?",
+       "answer": "Logic error",
+       "wrong": [
+        "Syntax error",
+        "Runtime error",
+        "Compile error"
+       ],
+       "explain": "Nothing stopped the program. The instructions themselves were wrong."
+      },
+      {
+       "id": "l02-prog-main",
+       "type": "find_error",
+       "prompt": "The compiler rejects this. Which line?",
+       "code": {
+        "lang": "java",
+        "text": "public class ShowSyntaxErrors {\n    public static main(String[] args) {\n        System.out.println(\"Welcome to Java\");\n    }\n}"
+       },
+       "errorLines": [
+        2
+       ],
+       "reason": "The `main` method has no return type; it needs `void`",
+       "wrong": [
+        "`main` must not be `static`",
+        "`String[] args` is not allowed",
+        "A class name cannot contain the word `Errors`"
+       ],
+       "fixed": "public class ShowSyntaxErrors {\n    public static void main(String[] args) {\n        System.out.println(\"Welcome to Java\");\n    }\n}",
+       "explain": "A method declares what it returns. `main` returns nothing, so it says `void`."
+      },
+      {
+       "id": "l02-prog-area",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        double radius;\n        double area;\n        radius = 20;\n        area = radius * radius * 3.14159;\n        System.out.println(\"The area for the circle of radius \" + radius + \" is \" + area);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "The area for the circle of radius 20.0 is 1256.636"
+       },
+       "wrong": [
+        {
+         "stdout": "The area for the circle of radius 20 is 1256.636"
+        },
+        {
+         "stdout": "The area for the circle of radius 20.0 is 1257"
+        },
+        "compile"
+       ],
+       "explain": "`radius` is a `double`, so it prints as `20.0`."
+      }
+     ]
+    },
+    {
+     "id": "l02-variables",
+     "title": "Identifiers, variables and constants",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Rules for identifiers",
+       "body": [
+        "Letters, digits, underscores `_` and dollar signs `$`, of any length.",
+        "It cannot start with a digit, cannot be a reserved word, and cannot be `true`, `false` or `null`.",
+        "Valid: `_count`, `numberOfStudents2`, `radius`, `$area`. Invalid: `2radius`, `area-size`, `true`, `class`."
+       ]
+      },
+      {
+       "type": "concept",
+       "title": "Declare, assign, or both",
+       "body": [
+        "`int x;` declares. `x = 10;` assigns. `int x = 10;` does both.",
+        "Java is case sensitive: `radius` and `Radius` are two different names, and `int` must be lowercase."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    public static void main(String[] args) {\n        double radius;\n        double area;\n        radius = 1.0;\n        area = radius * radius * 3.14159;\n        System.out.println(area);\n        radius = 2.0;\n        area = radius * radius * 3.14159;\n        System.out.println(area);\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 3,
+          "note": "Two boxes are declared. They hold nothing usable yet."
+         },
+         {
+          "line": 5,
+          "note": "Assign a value.",
+          "vars": {
+           "radius": "1.0"
+          }
+         },
+         {
+          "line": 6,
+          "note": "Compute from the current value.",
+          "vars": {
+           "radius": "1.0",
+           "area": "3.14159"
+          }
+         },
+         {
+          "line": 7,
+          "note": "Print it.",
+          "print": "3.14159"
+         },
+         {
+          "line": 8,
+          "note": "The same variable gets a new value. `area` does not change by itself.",
+          "vars": {
+           "radius": "2.0",
+           "area": "3.14159"
+          }
+         },
+         {
+          "line": 6,
+          "note": "Compute again.",
+          "vars": {
+           "radius": "2.0",
+           "area": "12.56636"
+          }
+         },
+         {
+          "line": 7,
+          "note": "Print the new area.",
+          "print": "12.56636"
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Constants and naming",
+       "body": [
+        "`final double PI = 3.14159;` can be assigned only once. A **blank final** may be assigned later, but exactly once.",
+        "Variables and methods: `computeArea`. Classes: `ComputeArea`. Constants: `MAX_VALUE`."
+       ]
+      },
+      {
+       "id": "l02-var-valid",
+       "type": "mcq",
+       "prompt": "Which of these is a **valid** identifier?",
+       "answer": "`$area`",
+       "wrong": [
+        "`2radius`",
+        "`area-size`",
+        "`class`"
+       ],
+       "explain": "`$` is allowed. A leading digit, a hyphen and a reserved word are not."
+      },
+      {
+       "id": "l02-var-constant",
+       "type": "mcq",
+       "prompt": "Which name follows the convention for a constant?",
+       "answer": "`MAX_VALUE`",
+       "wrong": [
+        "`maxValue`",
+        "`MaxValue`",
+        "`max-value`"
+       ],
+       "explain": "Constants are all capitals with underscores between words."
+      },
+      {
+       "id": "l02-var-final",
+       "type": "find_error",
+       "prompt": "Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        final int SIZE = 3;\n        System.out.println(SIZE);\n        SIZE = 4;\n    }\n}"
+       },
+       "errorLines": [
+        5
+       ],
+       "reason": "A `final` variable cannot be assigned a second time",
+       "wrong": [
+        "`SIZE` must be written in lowercase",
+        "A constant cannot be an `int`",
+        "`final` is only allowed outside `main`"
+       ],
+       "fixed": "public class Test {\n    public static void main(String[] args) {\n        final int SIZE = 3;\n        System.out.println(SIZE);\n    }\n}",
+       "explain": "`final` means one assignment only."
+      },
+      {
+       "id": "l02-var-declare",
+       "type": "fill_blank",
+       "prompt": "Declare a constant and a whole number so this prints `6`.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        {{1}} int SIDES = 3;\n        {{2}} total = SIDES * 2;\n        System.out.println(total);\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "final"
+        },
+        {
+         "answer": "int"
+        }
+       ],
+       "chips": [
+        "var",
+        "Int",
+        "const"
+       ],
+       "expect": "6",
+       "explain": "`final` makes a constant. The primitive type is `int`, all lowercase."
+      },
+      {
+       "id": "l02-var-blank-final",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        final int limit;\n        limit = 5;\n        System.out.println(limit);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "5"
+       },
+       "wrong": [
+        {
+         "stdout": "0"
+        },
+        "compile",
+        "runtime"
+       ],
+       "explain": "A blank final may be assigned exactly once before it is used."
+      }
+     ]
+    },
+    {
+     "id": "l02-types",
+     "title": "Data types, operators and casting",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Primitive types",
+       "body": [
+        "Whole numbers: `byte`, `short`, `int`, `long`. Real numbers: `float`, `double`.",
+        "Also `char` for one character and `boolean` for `true` or `false`.",
+        "`String` is a class type, not a primitive type."
+       ]
+      },
+      {
+       "type": "concept",
+       "title": "Integer division and casting",
+       "body": [
+        "If both operands are integers, `/` drops the fraction. `%` gives the remainder.",
+        "**Widening** (`double d = 3;`) is automatic. **Narrowing** needs a cast, and `(int)` cuts off the fraction."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "int / int",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println(5 / 2);\n    }\n}"
+          },
+          "result": "Prints 2",
+          "note": "Both are integers, so the result is an integer."
+         },
+         {
+          "label": "int / double",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        double x = 5 / 2.0;\n        System.out.println(x);\n    }\n}"
+          },
+          "result": "Prints 2.5",
+          "note": "One `double` operand makes the whole division real."
+         },
+         {
+          "label": "cast",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        int x = (int) (5 / 2.0);\n        System.out.println(x);\n    }\n}"
+          },
+          "result": "Prints 2",
+          "note": "`(int)` truncates 2.5 to 2. It does not round."
+         },
+         {
+          "label": "no cast",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        int x = 5 / 2.0;\n        System.out.println(x);\n    }\n}"
+          },
+          "result": "Compile error",
+          "note": "A `double` cannot go into an `int` without a cast.",
+          "bad": true
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Augmented assignment and ++",
+       "body": [
+        "`x += 8` means `x = x + 8`.",
+        "`x++` gives the old value and then adds one. `++x` adds one first."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    public static void main(String[] args) {\n        int x = 10;\n        x += 5;\n        int a = x++;\n        int b = ++x;\n        System.out.println(x + \" \" + a + \" \" + b);\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 3,
+          "note": "Start.",
+          "vars": {
+           "x": "10"
+          }
+         },
+         {
+          "line": 4,
+          "note": "Same as `x = x + 5`.",
+          "vars": {
+           "x": "15"
+          }
+         },
+         {
+          "line": 5,
+          "note": "`a` takes the old value, then `x` grows.",
+          "vars": {
+           "x": "16",
+           "a": "15"
+          }
+         },
+         {
+          "line": 6,
+          "note": "`x` grows first, then `b` takes it.",
+          "vars": {
+           "x": "17",
+           "a": "15",
+           "b": "17"
+          }
+         },
+         {
+          "line": 7,
+          "note": "Print all three.",
+          "print": "17 15 17"
+         }
+        ]
+       }
+      },
+      {
+       "id": "l02-type-trunc",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int i = (int) 3.9;\n        System.out.println(i);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "3"
+       },
+       "wrong": [
+        {
+         "stdout": "4"
+        },
+        {
+         "stdout": "3.9"
+        },
+        "compile"
+       ],
+       "explain": "Casting to `int` truncates."
+      },
+      {
+       "id": "l02-type-divide",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println(7 / 2 + 7 % 2);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "4"
+       },
+       "wrong": [
+        {
+         "stdout": "4.5"
+        },
+        {
+         "stdout": "3"
+        },
+        {
+         "stdout": "5"
+        }
+       ],
+       "explain": "`7 / 2` is 3 and `7 % 2` is 1."
+      },
+      {
+       "id": "l02-type-narrow",
+       "type": "find_error",
+       "prompt": "What is wrong? Pick the line and the reason.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        double half = 5 / 2.0;\n        int x = 5 / 2.0;\n        System.out.println(x);\n    }\n}"
+       },
+       "errorLines": [
+        4
+       ],
+       "reason": "The result is a `double`, which needs an explicit cast to become an `int`",
+       "wrong": [
+        "`5 / 2.0` divides by zero",
+        "An `int` cannot be the result of a division",
+        "`2.0` is not a valid number"
+       ],
+       "fixed": "public class Test {\n    public static void main(String[] args) {\n        double half = 5 / 2.0;\n        int x = (int) (5 / 2.0);\n        System.out.println(x);\n    }\n}",
+       "explain": "Narrowing conversions are never automatic."
+      },
+      {
+       "id": "l02-type-cast",
+       "type": "fill_blank",
+       "prompt": "Make this print `2.5`, then the whole part `2`.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        {{1}} d = 5 / 2.0;\n        int whole = ({{2}}) d;\n        System.out.println(d + \" \" + whole);\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "double"
+        },
+        {
+         "answer": "int"
+        }
+       ],
+       "chips": [
+        "float",
+        "long",
+        "char"
+       ],
+       "expect": "2.5 2",
+       "explain": "`5 / 2.0` is a `double`. Casting with `(int)` keeps the whole part."
+      },
+      {
+       "id": "l02-type-string",
+       "type": "mcq",
+       "prompt": "Which of these is **not** a primitive type?",
+       "answer": "`String`",
+       "wrong": [
+        "`char`",
+        "`boolean`",
+        "`double`"
+       ],
+       "explain": "`String` is a class in the Java library, so it is a reference type."
+      }
+     ]
+    },
+    {
+     "id": "l02-input",
+     "title": "Console input and output",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Reading with Scanner",
+       "body": [
+        "Import `java.util.Scanner`, create `new Scanner(System.in)`, then call a method that matches the type: `nextInt()`, `nextDouble()`, `next()` (one word), `nextLine()` (the whole line)."
+       ],
+       "code": {
+        "lang": "java",
+        "text": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        System.out.print(\"Enter your full name: \");\n        String name = input.nextLine();\n        System.out.print(\"Enter your age: \");\n        int age = input.nextInt();\n        System.out.println(\"Your name is \" + name + \", you are \" + age + \" years old\");\n    }\n}"
+       }
+      },
+      {
+       "type": "concept",
+       "title": "print, println and printf",
+       "body": [
+        "`print` leaves the cursor on the same line. `println` moves to the next line.",
+        "`printf` fills in format specifiers: `%d` integer, `%f` real, `%.2f` two decimals, `%s` text, `%c` character, `%b` boolean, `%n` new line."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "print",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.print(\"Java \");\n        System.out.print(\"World!\");\n    }\n}"
+          },
+          "result": "Prints Java World!",
+          "note": "Both calls write on one line."
+         },
+         {
+          "label": "println",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println(\"Java\");\n        System.out.println(\"World!\");\n    }\n}"
+          },
+          "result": "Prints Java\nWorld!",
+          "note": "Each call ends its line."
+         },
+         {
+          "label": "printf",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.printf(java.util.Locale.US, \"GPA: %.2f%n\", 4.56785);\n    }\n}"
+          },
+          "result": "Prints GPA: 4.57",
+          "note": "`%.2f` rounds to two decimals. (`Locale.US` just keeps the decimal point the same on every computer.)"
+         }
+        ]
+       }
+      },
+      {
+       "id": "l02-in-double",
+       "type": "mcq",
+       "prompt": "Which call reads a `double` from a Scanner named `input`?",
+       "answer": "`input.nextDouble()`",
+       "wrong": [
+        "`input.readDouble()`",
+        "`input.double()`",
+        "`Scanner.nextDouble()`"
+       ],
+       "explain": "The method name is `next` plus the type, called on your Scanner object."
+      },
+      {
+       "id": "l02-in-next",
+       "type": "mcq",
+       "prompt": "The user types `Ali Ahmed`. What does `input.next()` return?",
+       "answer": "`Ali`",
+       "wrong": [
+        "`Ali Ahmed`",
+        "`A`",
+        "`Ahmed`"
+       ],
+       "explain": "`next()` stops at the first space. `nextLine()` reads the whole line."
+      },
+      {
+       "id": "l02-in-scanner",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "import java.util.Scanner;\npublic class Test {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(\"Ali 45\");\n        String name = input.next();\n        int age = input.nextInt();\n        System.out.println(age + 1 + \" \" + name);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "46 Ali"
+       },
+       "wrong": [
+        {
+         "stdout": "451 Ali"
+        },
+        {
+         "stdout": "45 Ali"
+        },
+        "compile"
+       ],
+       "explain": "Here the Scanner reads from a text instead of the keyboard. `age + 1` is added before the string appears."
+      },
+      {
+       "id": "l02-in-import",
+       "type": "fill_blank",
+       "prompt": "Complete the program so it reads the number and doubles it.",
+       "code": {
+        "lang": "java",
+        "text": "import java.util.{{1}};\npublic class Test {\n    public static void main(String[] args) {\n        Scanner input = {{2}} Scanner(\"21\");\n        int n = input.{{3}}();\n        System.out.println(n * 2);\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "Scanner"
+        },
+        {
+         "answer": "new"
+        },
+        {
+         "answer": "nextInt"
+        }
+       ],
+       "chips": [
+        "next",
+        "Input",
+        "nextString"
+       ],
+       "expect": "42",
+       "explain": "Import the class, create it with `new`, and read an integer with `nextInt()`."
+      },
+      {
+       "id": "l02-in-printf",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int count = 5;\n        System.out.printf(\"count is %d and name is %s\", count, \"Ahmed\");\n    }\n}"
+       },
+       "answer": {
+        "stdout": "count is 5 and name is Ahmed"
+       },
+       "wrong": [
+        {
+         "stdout": "count is %d and name is %s"
+        },
+        {
+         "stdout": "count is 5.0 and name is Ahmed"
+        },
+        "runtime"
+       ],
+       "explain": "Each specifier is replaced by the next argument."
+      }
+     ]
+    },
+    {
+     "id": "l02-selection",
+     "title": "Selection: if, else and logical operators",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Conditions",
+       "body": [
+        "Six comparison operators, `< <= > >= == !=`, each giving `true` or `false`.",
+        "Combine them with `!` (not), `&&` (and), `||` (or) and `^` (exclusive or: true when exactly one side is true).",
+        "`if` runs a statement when the condition is true. `if ... else` picks one of two."
+       ]
+      },
+      {
+       "type": "concept",
+       "title": "Which if does else belong to?",
+       "body": [
+        "An `else` matches the **most recent** `if` in the same block that has no `else` yet. Braces change the match."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "No braces",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        int i = 1, j = 2, k = 3;\n        if (i > j)\n            if (i > k)\n                System.out.println(\"A\");\n        else\n            System.out.println(\"B\");\n        System.out.println(\"end\");\n    }\n}"
+          },
+          "result": "Prints end",
+          "note": "Indentation lies: the `else` belongs to `if (i > k)`, which is never reached.",
+          "bad": true
+         },
+         {
+          "label": "Braces",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        int i = 1, j = 2, k = 3;\n        if (i > j) {\n            if (i > k)\n                System.out.println(\"A\");\n        }\n        else\n            System.out.println(\"B\");\n        System.out.println(\"end\");\n    }\n}"
+          },
+          "result": "Prints B\nend",
+          "note": "Now the `else` belongs to `if (i > j)`."
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Precedence and the ternary operator",
+       "body": [
+        "Order: `++ --`, unary and casts, `!`, `* / %`, `+ -`, comparisons, `== !=`, `^`, `&&`, `||`, then assignment.",
+        "`condition ? valueIfTrue : valueIfFalse` is a short if-else that produces a value."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    public static void main(String[] args) {\n        boolean r = 3 + 4 * 4 > 5 * (4 + 3) - 1;\n        int x = -5;\n        int y = (x > 0) ? 1 : -1;\n        System.out.println(r + \" \" + y);\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 3,
+          "note": "Parentheses, then `*`, then `+` and `-`: `19 > 34`.",
+          "vars": {
+           "r": "false"
+          }
+         },
+         {
+          "line": 4,
+          "note": "A negative number.",
+          "vars": {
+           "r": "false",
+           "x": "-5"
+          }
+         },
+         {
+          "line": 5,
+          "note": "The condition is false, so the second value is chosen.",
+          "vars": {
+           "r": "false",
+           "x": "-5",
+           "y": "-1"
+          }
+         },
+         {
+          "line": 6,
+          "note": "Print both.",
+          "print": "false -1"
+         }
+        ]
+       }
+      },
+      {
+       "id": "l02-sel-hifive",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int number = 10;\n        if (number % 5 == 0)\n            System.out.println(\"HiFive\");\n        if (number % 2 == 0)\n            System.out.println(\"HiEven\");\n    }\n}"
+       },
+       "answer": {
+        "stdout": "HiFive\nHiEven"
+       },
+       "wrong": [
+        {
+         "stdout": "HiFive"
+        },
+        {
+         "stdout": "HiEven"
+        },
+        "compile"
+       ],
+       "explain": "These are two separate `if` statements, so both can run."
+      },
+      {
+       "id": "l02-sel-dangling",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int i = 3, j = 2, k = 4;\n        if (i > j)\n            if (i > k)\n                System.out.println(\"A\");\n            else\n                System.out.println(\"B\");\n    }\n}"
+       },
+       "answer": {
+        "stdout": "B"
+       },
+       "wrong": [
+        {
+         "stdout": "A"
+        },
+        {
+         "stdout": "AB"
+        },
+        "compile"
+       ],
+       "explain": "`i > j` is true and `i > k` is false, so the inner `else` runs."
+      },
+      {
+       "id": "l02-sel-semicolon",
+       "type": "output",
+       "prompt": "`radius` is negative. What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int radius = -1;\n        if (radius >= 0);\n        {\n            System.out.println(\"area\");\n        }\n    }\n}"
+       },
+       "answer": {
+        "stdout": "area"
+       },
+       "wrong": [
+        {
+         "stdout": ""
+        },
+        "compile",
+        "runtime"
+       ],
+       "explain": "The `;` ends the `if` with an empty statement. The block after it always runs: a logic error."
+      },
+      {
+       "id": "l02-sel-xor",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println((true ^ true) + \" \" + (true ^ false));\n    }\n}"
+       },
+       "answer": {
+        "stdout": "false true"
+       },
+       "wrong": [
+        {
+         "stdout": "true true"
+        },
+        {
+         "stdout": "true false"
+        },
+        {
+         "stdout": "false false"
+        }
+       ],
+       "explain": "`^` is true only when the two sides differ."
+      },
+      {
+       "id": "l02-sel-even",
+       "type": "fill_blank",
+       "prompt": "Print `7 is odd` with the conditional operator.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int num = 7;\n        System.out.println(num + ((num {{1}} 2 == 0) {{2}} \" is even\" {{3}} \" is odd\"));\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "%"
+        },
+        {
+         "answer": "?"
+        },
+        {
+         "answer": ":"
+        }
+       ],
+       "chips": [
+        "/",
+        ";",
+        "&&"
+       ],
+       "expect": "7 is odd",
+       "explain": "`num % 2 == 0` tests for an even number, and `? :` chooses the text."
+      },
+      {
+       "id": "l02-sel-assign",
+       "type": "find_error",
+       "prompt": "This should test whether `x` is 5. Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int x = 5;\n        if (x = 5)\n            System.out.println(\"five\");\n    }\n}"
+       },
+       "errorLines": [
+        4
+       ],
+       "reason": "`=` assigns; a condition needs a `boolean`, such as `x == 5`",
+       "wrong": [
+        "`if` needs braces",
+        "`x` cannot be compared with a literal",
+        "The semicolon is missing after the condition"
+       ],
+       "fixed": "public class Test {\n    public static void main(String[] args) {\n        int x = 5;\n        if (x == 5)\n            System.out.println(\"five\");\n    }\n}",
+       "explain": "`x = 5` has the value 5, an `int`, which is not a condition."
+      }
+     ]
+    },
+    {
+     "id": "l02-switch",
+     "title": "The switch statement",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "switch rules",
+       "body": [
+        "The switch expression is a `char`, `byte`, `short` or `int` (modern Java also allows `String` and enums). It is not a boolean.",
+        "Case values must be constants of a matching type.",
+        "Execution starts at the matching case and **continues** until `break` or the end. `default` is optional."
+       ]
+      },
+      {
+       "type": "concept",
+       "title": "With and without break",
+       "body": [
+        "Day is 5. Compare the two versions."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "break",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        int day = 5;\n        String s;\n        switch (day) {\n            case 5: s = \"Friday\"; break;\n            case 6: s = \"Saturday\"; break;\n            default: s = \"Invalid day\";\n        }\n        System.out.println(s);\n    }\n}"
+          },
+          "result": "Prints Friday",
+          "note": "`break` leaves the switch after the matching case."
+         },
+         {
+          "label": "no break",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        int day = 5;\n        String s;\n        switch (day) {\n            case 5: s = \"Friday\";\n            case 6: s = \"Saturday\";\n            default: s = \"Invalid day\";\n        }\n        System.out.println(s);\n    }\n}"
+          },
+          "result": "Prints Invalid day",
+          "note": "It falls through every case below, and the last assignment wins.",
+          "bad": true
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Grouping cases",
+       "body": [
+        "Empty cases share the code of the next one."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "day = 3",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        int day = 3;\n        switch (day) {\n            case 1: case 2: case 3: case 4: case 5:\n                System.out.println(\"Weekday\"); break;\n            case 6: case 7:\n                System.out.println(\"Weekend\"); break;\n            default:\n                System.out.println(\"Invalid\");\n        }\n    }\n}"
+          },
+          "result": "Prints Weekday",
+          "note": "3 falls through to the code after `case 5`."
+         },
+         {
+          "label": "day = 7",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        int day = 7;\n        switch (day) {\n            case 1: case 2: case 3: case 4: case 5:\n                System.out.println(\"Weekday\"); break;\n            case 6: case 7:\n                System.out.println(\"Weekend\"); break;\n            default:\n                System.out.println(\"Invalid\");\n        }\n    }\n}"
+          },
+          "result": "Prints Weekend",
+          "note": "6 and 7 share one branch."
+         }
+        ]
+       }
+      },
+      {
+       "id": "l02-sw-fall",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int day = 3;\n        switch (day) {\n            case 1: System.out.print(\"Mon \");\n            case 3: System.out.print(\"Wed \");\n            case 4: System.out.print(\"Thu \");\n                    break;\n            case 5: System.out.print(\"Fri \");\n        }\n    }\n}"
+       },
+       "answer": {
+        "stdout": "Wed Thu"
+       },
+       "wrong": [
+        {
+         "stdout": "Wed"
+        },
+        {
+         "stdout": "Mon Wed Thu"
+        },
+        {
+         "stdout": "Wed Thu Fri"
+        }
+       ],
+       "explain": "It starts at `case 3` and runs until the `break`."
+      },
+      {
+       "id": "l02-sw-default",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int day = -1;\n        String s;\n        switch (day) {\n            case 1: s = \"Sunday\"; break;\n            case 2: s = \"Monday\"; break;\n            default: s = \"Invalid day\"; break;\n        }\n        System.out.println(s);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "Invalid day"
+       },
+       "wrong": [
+        {
+         "stdout": "Sunday"
+        },
+        "compile",
+        "runtime"
+       ],
+       "explain": "No case matches -1, so `default` runs."
+      },
+      {
+       "id": "l02-sw-unset",
+       "type": "find_error",
+       "prompt": "Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int day = 5;\n        String dayString;\n        String dayType;\n        switch (day) {\n            case 6: case 7: dayType = \"Weekend\"; break;\n            default: dayType = \"Weekday\";\n        }\n        System.out.println(dayString + \" is a \" + dayType);\n    }\n}"
+       },
+       "errorLines": [
+        10
+       ],
+       "reason": "`dayString` is used but was never given a value",
+       "wrong": [
+        "`dayType` cannot be assigned inside a switch",
+        "Two cases cannot share one branch",
+        "`default` must come first"
+       ],
+       "fixed": "public class Test {\n    public static void main(String[] args) {\n        int day = 5;\n        String dayString = \"Day \" + day;\n        String dayType;\n        switch (day) {\n            case 6: case 7: dayType = \"Weekend\"; break;\n            default: dayType = \"Weekday\";\n        }\n        System.out.println(dayString + \" is a \" + dayType);\n    }\n}",
+       "explain": "A local variable must be assigned before it is read."
+      },
+      {
+       "id": "l02-sw-fill",
+       "type": "fill_blank",
+       "prompt": "Complete the switch so it prints `B`.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int score = 2;\n        {{1}} (score) {\n            {{2}} 2:\n                System.out.println(\"B\");\n                {{3}};\n            default:\n                System.out.println(\"C\");\n        }\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "switch"
+        },
+        {
+         "answer": "case"
+        },
+        {
+         "answer": "break"
+        }
+       ],
+       "chips": [
+        "if",
+        "continue",
+        "when"
+       ],
+       "expect": "B",
+       "explain": "Without `break`, `C` would be printed too."
+      },
+      {
+       "id": "l02-sw-type",
+       "type": "mcq",
+       "prompt": "Which value **cannot** be used as a switch expression?",
+       "answer": "A `boolean` condition such as `x > 0`",
+       "wrong": [
+        "An `int` variable",
+        "A `char` variable",
+        "A `short` variable"
+       ],
+       "explain": "A switch matches exact values. It does not test conditions."
+      }
+     ]
+    },
+    {
+     "id": "l02-math",
+     "title": "Math methods and characters",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "The Math class",
+       "body": [
+        "`Math` is in `java.lang`, so no import is needed. It has `PI`, `E`, trigonometry, `exp`, `log`, `log10`, `pow`, `sqrt`, `min`, `max`, `abs` and `random`.",
+        "`Math.random()` returns a `double` from 0.0 up to but not including 1.0. `min + (int)(Math.random() * count)` gives a whole number in a range."
+       ],
+       "code": {
+        "lang": "java",
+        "text": "int digit = (int) (Math.random() * 10);        // 0 to 9\nint upper = 50 + (int) (Math.random() * 50);   // 50 to 99\nint one   = 1 + (int) (Math.random() * 10);    // 1 to 10"
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Rounding",
+       "body": [
+        "`ceil` goes up and `floor` goes down, both returning a `double`.",
+        "`rint` goes to the nearest integer, and a tie goes to the **even** one. `round` adds 0.5 and takes the floor."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "ceil / floor",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println(Math.ceil(-2.1) + \" \" + Math.floor(-2.1));\n    }\n}"
+          },
+          "result": "Prints -2.0 -3.0",
+          "note": "Up means toward positive infinity, even for negative numbers."
+         },
+         {
+          "label": "rint",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println(Math.rint(4.5) + \" \" + Math.rint(5.5));\n    }\n}"
+          },
+          "result": "Prints 4.0 6.0",
+          "note": "Ties go to the even neighbour."
+         },
+         {
+          "label": "round",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println(Math.round(4.5) + \" \" + Math.round(5.5));\n    }\n}"
+          },
+          "result": "Prints 5 6",
+          "note": "Ties go up, and the result is a whole number."
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "char, ASCII and Unicode",
+       "body": [
+        "A `char` is one 16-bit Unicode character, written `'A'` or `'\\u0041'`.",
+        "`'0'` is 48, `'A'` is 65 and `'a'` is 97. `++` moves to the next character.",
+        "`Character` has `isDigit`, `isLetter`, `isLetterOrDigit`, `isUpperCase`, `isLowerCase`, `toUpperCase` and `toLowerCase`."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    public static void main(String[] args) {\n        char letter = 'A';\n        int x = letter;\n        System.out.println(x);\n        System.out.println(++letter);\n        System.out.println(Character.toLowerCase(letter));\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 3,
+          "note": "One character.",
+          "vars": {
+           "letter": "A"
+          }
+         },
+         {
+          "line": 4,
+          "note": "Widening gives its code.",
+          "vars": {
+           "letter": "A",
+           "x": "65"
+          }
+         },
+         {
+          "line": 5,
+          "note": "The number, not the letter.",
+          "print": "65"
+         },
+         {
+          "line": 6,
+          "note": "The next character.",
+          "vars": {
+           "letter": "B",
+           "x": "65"
+          },
+          "print": "B"
+         },
+         {
+          "line": 7,
+          "note": "`letter` itself is unchanged.",
+          "print": "b"
+         }
+        ]
+       }
+      },
+      {
+       "id": "l02-math-pow",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println(Math.pow(2, 3) + \" \" + Math.sqrt(16));\n    }\n}"
+       },
+       "answer": {
+        "stdout": "8.0 4.0"
+       },
+       "wrong": [
+        {
+         "stdout": "8 4"
+        },
+        {
+         "stdout": "6.0 4.0"
+        },
+        {
+         "stdout": "9.0 4.0"
+        }
+       ],
+       "explain": "Both methods return `double`."
+      },
+      {
+       "id": "l02-math-round",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println(Math.round(-2.6) + \" \" + Math.rint(2.5));\n    }\n}"
+       },
+       "answer": {
+        "stdout": "-3 2.0"
+       },
+       "wrong": [
+        {
+         "stdout": "-2 3.0"
+        },
+        {
+         "stdout": "-3 3.0"
+        },
+        {
+         "stdout": "-2 2.0"
+        }
+       ],
+       "explain": "-2.6 is closest to -3, and the tie 2.5 goes to the even 2."
+      },
+      {
+       "id": "l02-math-charplus",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        char c = 'a';\n        System.out.println(c + 1);\n        System.out.println((char) (c + 1));\n    }\n}"
+       },
+       "answer": {
+        "stdout": "98\nb"
+       },
+       "wrong": [
+        {
+         "stdout": "a1\nb"
+        },
+        {
+         "stdout": "b\nb"
+        },
+        "compile"
+       ],
+       "explain": "`char + int` is an `int`. Cast it back to see the letter."
+      },
+      {
+       "id": "l02-math-range",
+       "type": "mcq",
+       "prompt": "What can `10 + (int)(Math.random() * 5)` produce?",
+       "answer": "10 to 14",
+       "wrong": [
+        "10 to 15",
+        "0 to 15",
+        "11 to 15"
+       ],
+       "explain": "`(int)(Math.random() * 5)` is 0 to 4."
+      },
+      {
+       "id": "l02-math-count",
+       "type": "fill_blank",
+       "prompt": "Count the digits in `Saudi2030`.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        String text = \"Saudi2030\";\n        int digits = 0;\n        for (int i = 0; i < text.{{1}}(); i++) {\n            char ch = text.{{2}}(i);\n            if (Character.{{3}}(ch))\n                digits++;\n        }\n        System.out.println(digits);\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "length"
+        },
+        {
+         "answer": "charAt"
+        },
+        {
+         "answer": "isDigit"
+        }
+       ],
+       "chips": [
+        "size",
+        "isLetter",
+        "get"
+       ],
+       "expect": "4",
+       "explain": "`length()` and `charAt` belong to the String; `isDigit` belongs to `Character`."
+      }
+     ]
+    },
+    {
+     "id": "l02-strings",
+     "title": "Working with strings",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "String basics",
+       "body": [
+        "`String` is a reference type. Its instance methods are called on a string; static methods such as those of `Math` need no object.",
+        "`length()`, `charAt(i)`, `concat(s)`, `toUpperCase()`, `toLowerCase()`, `trim()`. Indexes start at 0, so the last is `length() - 1`.",
+        "Joining with `+` turns the other value into text."
+       ]
+      },
+      {
+       "type": "concept",
+       "title": "Comparing and searching",
+       "body": [
+        "`equals`, `equalsIgnoreCase` and `compareTo` (negative, zero or positive) compare contents. `startsWith` and `endsWith` test the ends.",
+        "`indexOf` and `lastIndexOf` return a position, or -1. `substring(begin, end)` stops **before** `end`."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    public static void main(String[] args) {\n        String s = \"Ahmed Ali\";\n        int k = s.indexOf(' ');\n        String first = s.substring(0, k);\n        String last = s.substring(k + 1);\n        System.out.println(first + \"|\" + last);\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 3,
+          "note": "The full name.",
+          "vars": {
+           "s": "Ahmed Ali"
+          }
+         },
+         {
+          "line": 4,
+          "note": "The space is at index 5.",
+          "vars": {
+           "k": "5"
+          }
+         },
+         {
+          "line": 5,
+          "note": "Indexes 0 to 4.",
+          "vars": {
+           "k": "5",
+           "first": "Ahmed"
+          }
+         },
+         {
+          "line": 6,
+          "note": "From index 6 to the end.",
+          "vars": {
+           "k": "5",
+           "first": "Ahmed",
+           "last": "Ali"
+          }
+         },
+         {
+          "line": 7,
+          "note": "Print both parts.",
+          "print": "Ahmed|Ali"
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Converting",
+       "body": [
+        "`Integer.parseInt(s)` and `Double.parseDouble(s)` turn text into numbers. `number + \"\"` turns a number into text."
+       ]
+      },
+      {
+       "id": "l02-str-ends",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        String m = \"Welcome to Java\";\n        System.out.println(m.length() + \" \" + m.charAt(0) + m.charAt(m.length() - 1));\n    }\n}"
+       },
+       "answer": {
+        "stdout": "15 Wa"
+       },
+       "wrong": [
+        {
+         "stdout": "14 Wa"
+        },
+        {
+         "stdout": "15 Wv"
+        },
+        "runtime"
+       ],
+       "explain": "There are 15 characters; the last is at index 14."
+      },
+      {
+       "id": "l02-str-concat",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println(\"Chapter\" + 2 + 3);\n        System.out.println(2 + 3 + \"Chapter\");\n    }\n}"
+       },
+       "answer": {
+        "stdout": "Chapter23\n5Chapter"
+       },
+       "wrong": [
+        {
+         "stdout": "Chapter5\n5Chapter"
+        },
+        {
+         "stdout": "Chapter23\n23Chapter"
+        },
+        "compile"
+       ],
+       "explain": "`+` works left to right: once a string appears, the rest is joined as text."
+      },
+      {
+       "id": "l02-str-equals",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        String name1 = \"ahmed\";\n        String name2 = \"Ahmed\";\n        if (name1.equals(name2))\n            System.out.println(\"completely equal\");\n        else if (name1.equalsIgnoreCase(name2))\n            System.out.println(\"equal\");\n        else\n            System.out.println(\"not equal\");\n    }\n}"
+       },
+       "answer": {
+        "stdout": "equal"
+       },
+       "wrong": [
+        {
+         "stdout": "completely equal"
+        },
+        {
+         "stdout": "not equal"
+        },
+        "compile"
+       ],
+       "explain": "They differ only in the case of the first letter."
+      },
+      {
+       "id": "l02-str-compare",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        System.out.println(\"ABC\".compareTo(\"ABE\"));\n    }\n}"
+       },
+       "answer": {
+        "stdout": "-2"
+       },
+       "wrong": [
+        {
+         "stdout": "2"
+        },
+        {
+         "stdout": "0"
+        },
+        {
+         "stdout": "-1"
+        }
+       ],
+       "explain": "The first difference is `C` against `E`: 67 - 69 = -2."
+      },
+      {
+       "id": "l02-str-parse",
+       "type": "fill_blank",
+       "prompt": "Add the two numbers, not the two texts.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        String a = \"12\", b = \"30\";\n        int sum = Integer.{{1}}(a) + Integer.{{2}}(b);\n        System.out.println(sum);\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "parseInt"
+        },
+        {
+         "answer": "parseInt"
+        }
+       ],
+       "chips": [
+        "valueText",
+        "toString",
+        "parse"
+       ],
+       "expect": "42",
+       "explain": "`parseInt` turns a string of digits into an `int`."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "java-l03-loops-arrays",
+   "order": 2,
+   "title": "Loops, Methods & Arrays",
+   "subtitle": "Lecture 03 · loops, methods, arrays, enums",
+   "icon": "🔁",
+   "color": "#5c940d",
+   "lessons": [
+    {
+     "id": "l03-while",
+     "title": "while and do-while loops",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "The three things a loop needs",
+       "body": [
+        "A **control variable**, a **condition** that uses it, and an **update** that changes it.",
+        "`while` tests first, so the body may run zero times. `do ... while` tests afterwards, so it runs at least once."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    public static void main(String[] args) {\n        int count = 0;\n        while (count < 3) {\n            System.out.println(\"Welcome to Java\");\n            count++;\n        }\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 3,
+          "note": "The control variable.",
+          "vars": {
+           "count": "0"
+          }
+         },
+         {
+          "line": 4,
+          "note": "0 < 3, so enter.",
+          "vars": {
+           "count": "0"
+          }
+         },
+         {
+          "line": 5,
+          "note": "First line.",
+          "print": "Welcome to Java"
+         },
+         {
+          "line": 6,
+          "note": "Update.",
+          "vars": {
+           "count": "1"
+          }
+         },
+         {
+          "line": 5,
+          "note": "Second line.",
+          "print": "Welcome to Java"
+         },
+         {
+          "line": 6,
+          "note": "Update.",
+          "vars": {
+           "count": "2"
+          }
+         },
+         {
+          "line": 5,
+          "note": "Third line.",
+          "print": "Welcome to Java"
+         },
+         {
+          "line": 6,
+          "note": "Now 3 < 3 is false and the loop ends.",
+          "vars": {
+           "count": "3"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Sentinel values",
+       "body": [
+        "When you do not know how many times to repeat, stop on a special input value, a **sentinel**, that can never be real data."
+       ],
+       "code": {
+        "lang": "java",
+        "text": "int sentinel = 999;\nint age = 0;\nScanner in = new Scanner(System.in);\nwhile (age != sentinel) {\n    System.out.println(\"Enter age (or 999 to quit): \");\n    age = in.nextInt();\n}"
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Do not test floating-point values for equality",
+       "body": [
+        "`0.1` cannot be stored exactly, so `item != 0` below may never become false. This loop can run forever."
+       ],
+       "code": {
+        "lang": "java",
+        "text": "double item = 1;\ndouble sum = 0;\nwhile (item != 0) {   // no guarantee item will be 0\n    sum += item;\n    item -= 0.1;\n}"
+       }
+      },
+      {
+       "id": "l03-wh-count",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int count = 0;\n        while (count < 100)\n            count++;\n        System.out.println(count);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "100"
+       },
+       "wrong": [
+        {
+         "stdout": "99"
+        },
+        {
+         "stdout": "101"
+        },
+        {
+         "stdout": "0"
+        }
+       ],
+       "explain": "The loop stops when `count < 100` first fails."
+      },
+      {
+       "id": "l03-wh-chars",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        char ch = 'a';\n        while (ch < 'e') {\n            System.out.print(ch);\n            ch++;\n        }\n    }\n}"
+       },
+       "answer": {
+        "stdout": "abcd"
+       },
+       "wrong": [
+        {
+         "stdout": "abcde"
+        },
+        {
+         "stdout": "a b c d"
+        },
+        "compile"
+       ],
+       "explain": "A `char` can be compared and incremented. `'e'` itself is excluded."
+      },
+      {
+       "id": "l03-do-once",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int i = 10;\n        do {\n            System.out.println(i);\n            i++;\n        } while (i < 5);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "10"
+       },
+       "wrong": [
+        {
+         "stdout": ""
+        },
+        {
+         "stdout": "10\n11"
+        },
+        "compile"
+       ],
+       "explain": "The body runs before the condition is checked."
+      },
+      {
+       "id": "l03-do-fill",
+       "type": "fill_blank",
+       "prompt": "Print `123` with a do-while loop.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int i = 1;\n        {{1}} {\n            System.out.print(i);\n            i++;\n        } {{2}} (i <= 3);\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "do"
+        },
+        {
+         "answer": "while"
+        }
+       ],
+       "chips": [
+        "for",
+        "until",
+        "loop"
+       ],
+       "expect": "123",
+       "explain": "A do-while ends with `while (condition);`."
+      },
+      {
+       "id": "l03-wh-zero",
+       "type": "mcq",
+       "prompt": "Which loop can run its body **zero** times?",
+       "answer": "`while`",
+       "wrong": [
+        "`do ... while`",
+        "Neither",
+        "Only an infinite loop"
+       ],
+       "explain": "`while` checks the condition before the first pass."
+      }
+     ]
+    },
+    {
+     "id": "l03-for",
+     "title": "for loops, nesting, break and continue",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "The for loop",
+       "body": [
+        "`for (start; condition; update)` puts all three loop requirements on one line. Use it when the number of repetitions is known.",
+        "With nothing in the parentheses, `for (;;)`, it is an infinite loop."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int i = 1; i <= 3; i++) {\n            sum += i;\n        }\n        System.out.println(sum);\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 3,
+          "note": "Start.",
+          "vars": {
+           "sum": "0"
+          }
+         },
+         {
+          "line": 4,
+          "note": "i starts at 1 and 1 <= 3.",
+          "vars": {
+           "sum": "0",
+           "i": "1"
+          }
+         },
+         {
+          "line": 5,
+          "note": "Add.",
+          "vars": {
+           "sum": "1",
+           "i": "1"
+          }
+         },
+         {
+          "line": 5,
+          "note": "i = 2.",
+          "vars": {
+           "sum": "3",
+           "i": "2"
+          }
+         },
+         {
+          "line": 5,
+          "note": "i = 3.",
+          "vars": {
+           "sum": "6",
+           "i": "3"
+          }
+         },
+         {
+          "line": 7,
+          "note": "i became 4, so the loop ended.",
+          "print": "6"
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "The stray semicolon",
+       "body": [
+        "A `;` after the parentheses makes an empty loop body. The block below then runs once, after the loop."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "Correct",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        for (int i = 0; i < 3; i++) {\n            System.out.print(\"x\");\n        }\n    }\n}"
+          },
+          "result": "Prints xxx",
+          "note": "The block is the loop body."
+         },
+         {
+          "label": "With ;",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        int i;\n        for (i = 0; i < 3; i++);\n        {\n            System.out.print(\"x\");\n        }\n    }\n}"
+          },
+          "result": "Prints x",
+          "note": "A logic error: the loop does nothing three times.",
+          "bad": true
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "break and continue",
+       "body": [
+        "`break` leaves the loop at once. `continue` skips to the next pass (in a `for`, to the update).",
+        "A **nested loop** is a loop inside another: the inner one finishes completely on every pass of the outer one."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "break",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            if (i == 3) break;\n            System.out.print(i);\n        }\n    }\n}"
+          },
+          "result": "Prints 12",
+          "note": "The loop ends at 3."
+         },
+         {
+          "label": "continue",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            if (i == 3) continue;\n            System.out.print(i);\n        }\n    }\n}"
+          },
+          "result": "Prints 1245",
+          "note": "Only 3 is skipped."
+         },
+         {
+          "label": "nested",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        for (int r = 1; r <= 3; r++) {\n            for (int c = 1; c <= r; c++)\n                System.out.print(\"*\");\n            System.out.println();\n        }\n    }\n}"
+          },
+          "result": "Prints *\n**\n***",
+          "note": "The inner loop runs `r` times on row `r`."
+         }
+        ]
+       }
+      },
+      {
+       "id": "l03-for-print",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        for (int i = 1; i < 5; System.out.print(i++));\n    }\n}"
+       },
+       "answer": {
+        "stdout": "1234"
+       },
+       "wrong": [
+        {
+         "stdout": "12345"
+        },
+        {
+         "stdout": "2345"
+        },
+        "compile"
+       ],
+       "explain": "The update part can be any statement. `i++` prints the old value."
+      },
+      {
+       "id": "l03-for-two",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int n = 0;\n        for (int i = 0, j = 0; i + j < 10; i++, j++)\n            n++;\n        System.out.println(n);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "5"
+       },
+       "wrong": [
+        {
+         "stdout": "10"
+        },
+        {
+         "stdout": "4"
+        },
+        "compile"
+       ],
+       "explain": "Both `i` and `j` grow each pass, so `i + j` goes 0, 2, 4, 6, 8."
+      },
+      {
+       "id": "l03-for-break",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int sum = 0;\n        int number = 0;\n        while (number < 20) {\n            number++;\n            sum += number;\n            if (sum >= 100)\n                break;\n        }\n        System.out.println(number + \" \" + sum);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "14 105"
+       },
+       "wrong": [
+        {
+         "stdout": "20 210"
+        },
+        {
+         "stdout": "13 91"
+        },
+        {
+         "stdout": "15 120"
+        }
+       ],
+       "explain": "The sum first reaches 100 when `number` is 14."
+      },
+      {
+       "id": "l03-for-continue",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int sum = 0;\n        int number = 0;\n        while (number < 20) {\n            number++;\n            if (number == 10 || number == 11)\n                continue;\n            sum += number;\n        }\n        System.out.println(sum);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "189"
+       },
+       "wrong": [
+        {
+         "stdout": "210"
+        },
+        {
+         "stdout": "200"
+        },
+        {
+         "stdout": "199"
+        }
+       ],
+       "explain": "1 to 20 is 210, minus the skipped 10 and 11."
+      },
+      {
+       "id": "l03-for-convert",
+       "type": "fill_blank",
+       "prompt": "Turn this counting task into a `for` loop that prints `0 1 2 3 4 `.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        {{1}} (int i = 0; i {{2}} 5; {{3}}) {\n            System.out.print(i + \" \");\n        }\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "for"
+        },
+        {
+         "answer": "<"
+        },
+        {
+         "answer": "i++"
+        }
+       ],
+       "chips": [
+        "while",
+        "<=",
+        "i--"
+       ],
+       "expect": "0 1 2 3 4",
+       "explain": "Start, condition and update all sit in the header."
+      }
+     ]
+    },
+    {
+     "id": "l03-methods",
+     "title": "Methods",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Defining and calling a method",
+       "body": [
+        "A **method** groups statements under a name so you can reuse them, hide details and reduce complexity.",
+        "The **signature** is the name plus the parameter list. Parameters in the header are **formal**; the values you pass are **actual** parameters, or arguments, in the same order."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    static int max(int num1, int num2) {\n        if (num1 > num2) return num1;\n        return num2;\n    }\n    public static void main(String[] args) {\n        int i = 5;\n        int j = 2;\n        int k = max(i, j);\n        System.out.println(k);\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 7,
+          "note": "Execution starts in `main`.",
+          "vars": {
+           "i": "5"
+          }
+         },
+         {
+          "line": 8,
+          "note": "Two values.",
+          "vars": {
+           "i": "5",
+           "j": "2"
+          }
+         },
+         {
+          "line": 9,
+          "note": "The values of `i` and `j` are copied into the parameters."
+         },
+         {
+          "line": 3,
+          "note": "Inside `max`.",
+          "vars": {
+           "num1": "5",
+           "num2": "2"
+          }
+         },
+         {
+          "line": 10,
+          "note": "The returned value landed in `k`.",
+          "vars": {
+           "k": "5"
+          },
+          "print": "5"
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "void and return",
+       "body": [
+        "A `void` method returns no value. It may still use a bare `return;` to leave early.",
+        "A method with a return type must return a value on **every** path. Call another class's method as `ClassName.method()`."
+       ],
+       "code": {
+        "lang": "java",
+        "text": "public static int sign(int n) {\n    if (n > 0)\n        return 1;\n    else if (n == 0)\n        return 0;\n    else            // not \"else if (n < 0)\"\n        return -1;\n}"
+       }
+      },
+      {
+       "id": "l03-m-sum",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static int sum(int a, int b) {\n        int s = 0;\n        for (int i = a; i <= b; i++)\n            s += i;\n        return s;\n    }\n    public static void main(String[] args) {\n        System.out.println(sum(1, 10));\n        System.out.println(sum(20, 30));\n    }\n}"
+       },
+       "answer": {
+        "stdout": "55\n275"
+       },
+       "wrong": [
+        {
+         "stdout": "45\n245"
+        },
+        {
+         "stdout": "55\n250"
+        },
+        "compile"
+       ],
+       "explain": "One method, reused with different arguments."
+      },
+      {
+       "id": "l03-m-grade",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static void grade(double score) {\n        if (score >= 90) System.out.println(\"A\");\n        else if (score >= 80) System.out.println(\"B\");\n        else if (score >= 70) System.out.println(\"C\");\n        else System.out.println(\"D\");\n    }\n    public static void main(String[] args) {\n        grade(85);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "B"
+       },
+       "wrong": [
+        {
+         "stdout": "A"
+        },
+        {
+         "stdout": "BCD"
+        },
+        "compile"
+       ],
+       "explain": "The `int` 85 is widened to `double`, and the first true branch runs."
+      },
+      {
+       "id": "l03-m-nprint",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static void nPrintln(String message, int n) {\n        for (int i = 0; i < n; i++)\n            System.out.println(message);\n    }\n    public static void main(String[] args) {\n        nPrintln(\"Java\", 3);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "Java\nJava\nJava"
+       },
+       "wrong": [
+        {
+         "stdout": "Java"
+        },
+        {
+         "stdout": "Java 3"
+        },
+        "compile"
+       ],
+       "explain": "The message is printed `n` times."
+      },
+      {
+       "id": "l03-m-order",
+       "type": "find_error",
+       "prompt": "Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static void nPrintln(String message, int n) {\n        for (int i = 0; i < n; i++)\n            System.out.println(message);\n    }\n    public static void main(String[] args) {\n        nPrintln(15, \"Computer Science\");\n    }\n}"
+       },
+       "errorLines": [
+        7
+       ],
+       "reason": "The arguments are in the wrong order for the parameter types",
+       "wrong": [
+        "`nPrintln` must return a value",
+        "A method cannot take a `String`",
+        "`15` is too large a count"
+       ],
+       "fixed": "public class Test {\n    static void nPrintln(String message, int n) {\n        for (int i = 0; i < n; i++)\n            System.out.println(message);\n    }\n    public static void main(String[] args) {\n        nPrintln(\"Computer Science\", 15);\n    }\n}",
+       "explain": "Arguments are matched to parameters by position."
+      },
+      {
+       "id": "l03-m-sign",
+       "type": "find_error",
+       "prompt": "The logic is right, but it does not compile. Which line shows why?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static int sign(int n) {\n        if (n > 0)\n            return 1;\n        else if (n == 0)\n            return 0;\n        else if (n < 0)\n            return -1;\n    }\n    public static void main(String[] args) {\n        System.out.println(sign(-3));\n    }\n}"
+       },
+       "errorLines": [
+        2,
+        7,
+        9
+       ],
+       "reason": "The compiler sees a path where the method ends without returning a value",
+       "wrong": [
+        "`-1` is not a valid `int`",
+        "A method may only have one `return`",
+        "`n` must be declared inside the method"
+       ],
+       "fixed": "public class Test {\n    static int sign(int n) {\n        if (n > 0)\n            return 1;\n        else if (n == 0)\n            return 0;\n        else\n            return -1;\n    }\n    public static void main(String[] args) {\n        System.out.println(sign(-3));\n    }\n}",
+       "explain": "The compiler does not work out that the three conditions cover everything. End with a plain `else`."
+      },
+      {
+       "id": "l03-m-fill",
+       "type": "fill_blank",
+       "prompt": "Complete the method so it prints `49`.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static {{1}} square(int x) {\n        {{2}} x * x;\n    }\n    public static void main(String[] args) {\n        System.out.println(square(7));\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "int"
+        },
+        {
+         "answer": "return"
+        }
+       ],
+       "chips": [
+        "void",
+        "print",
+        "break"
+       ],
+       "expect": "49",
+       "explain": "The return type is `int`, and `return` sends the value back."
+      },
+      {
+       "id": "l03-m-signature",
+       "type": "mcq",
+       "prompt": "What makes up a method signature?",
+       "answer": "The method name and its parameter list",
+       "wrong": [
+        "The return type and the name",
+        "The modifiers and the body",
+        "The name only"
+       ],
+       "explain": "The return type is not part of the signature."
+      }
+     ]
+    },
+    {
+     "id": "l03-overload",
+     "title": "Overloading and scope",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Overloading",
+       "body": [
+        "Several methods can share a name if their **parameter lists** differ. The compiler picks the most specific match."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "int",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    static void show(int x) { System.out.println(\"int\"); }\n    static void show(double x) { System.out.println(\"double\"); }\n    public static void main(String[] args) {\n        show(3);\n    }\n}"
+          },
+          "result": "Prints int",
+          "note": "An exact match wins."
+         },
+         {
+          "label": "double",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    static void show(int x) { System.out.println(\"int\"); }\n    static void show(double x) { System.out.println(\"double\"); }\n    public static void main(String[] args) {\n        show(3.0);\n    }\n}"
+          },
+          "result": "Prints double",
+          "note": "`3.0` is a `double`."
+         },
+         {
+          "label": "ambiguous",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    static double max(int a, double b) { return a > b ? a : b; }\n    static double max(double a, int b) { return a > b ? a : b; }\n    public static void main(String[] args) {\n        System.out.println(max(1, 2));\n    }\n}"
+          },
+          "result": "Compile error",
+          "note": "Both fit equally well, so the call is **ambiguous**.",
+          "bad": true
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Scope and lifetime",
+       "body": [
+        "A variable is visible only inside the block that declares it, and is destroyed afterwards.",
+        "**Instance** variables belong to each object, **argument** variables to a method call, and **local** variables to the block.",
+        "Two separate loops may both declare `i`, but a block inside a method may not redeclare a local already in scope."
+       ]
+      },
+      {
+       "id": "l03-ov-pick",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static void add(int a, int b) { System.out.println(\"ints \" + (a + b)); }\n    static void add(double a, double b) { System.out.println(\"doubles \" + (a + b)); }\n    public static void main(String[] args) {\n        add(2, 3);\n        add(2.0, 3);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "ints 5\ndoubles 5.0"
+       },
+       "wrong": [
+        {
+         "stdout": "ints 5\nints 5"
+        },
+        {
+         "stdout": "doubles 5.0\ndoubles 5.0"
+        },
+        "compile"
+       ],
+       "explain": "`2.0` is a `double`, so the second call needs the double version; 3 is widened."
+      },
+      {
+       "id": "l03-ov-valid",
+       "type": "mcq",
+       "prompt": "Which pair is a legal overload?",
+       "answer": "`f(int x)` and `f(String x)`",
+       "wrong": [
+        "`int f(int x)` and `double f(int x)`",
+        "`f(int a)` and `f(int b)`",
+        "`f()` and `private f()`"
+       ],
+       "explain": "Only the parameter list counts, not the return type, names or modifiers."
+      },
+      {
+       "id": "l03-ov-ambiguous",
+       "type": "find_error",
+       "prompt": "Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static double max(int a, double b) { return a > b ? a : b; }\n    static double max(double a, int b) { return a > b ? a : b; }\n    public static void main(String[] args) {\n        System.out.println(max(1, 2));\n    }\n}"
+       },
+       "errorLines": [
+        5
+       ],
+       "reason": "The call is ambiguous: neither version is more specific",
+       "wrong": [
+        "Two methods cannot be named `max`",
+        "`?:` cannot return a `double`",
+        "`max` is a reserved word"
+       ],
+       "fixed": "public class Test {\n    static double max(int a, double b) { return a > b ? a : b; }\n    static double max(double a, int b) { return a > b ? a : b; }\n    public static void main(String[] args) {\n        System.out.println(max(1, 2.0));\n    }\n}",
+       "explain": "Writing `2.0` makes only the first version applicable."
+      },
+      {
+       "id": "l03-scope-dup",
+       "type": "find_error",
+       "prompt": "Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int x = 1;\n        for (int i = 1; i < 10; i++) {\n            int x = 0;\n            x += i;\n        }\n    }\n}"
+       },
+       "errorLines": [
+        5
+       ],
+       "reason": "`x` is already declared in the enclosing method",
+       "wrong": [
+        "`i` cannot be used inside the loop",
+        "A loop cannot declare variables",
+        "`x += i` needs a cast"
+       ],
+       "fixed": "public class Test {\n    public static void main(String[] args) {\n        int x = 1;\n        for (int i = 1; i < 10; i++) {\n            x += i;\n        }\n    }\n}",
+       "explain": "A block inside a method cannot redeclare a local that is still in scope."
+      },
+      {
+       "id": "l03-scope-two",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int x = 1;\n        for (int i = 1; i < 4; i++) x += i;\n        for (int i = 1; i < 4; i++) x += i;\n        System.out.println(x);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "13"
+       },
+       "wrong": [
+        {
+         "stdout": "7"
+        },
+        "compile",
+        "runtime"
+       ],
+       "explain": "Each loop has its own `i`, so declaring it twice is fine."
+      }
+     ]
+    },
+    {
+     "id": "l03-arrays",
+     "title": "Arrays",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Declaring and creating",
+       "body": [
+        "An array holds a fixed number of values of one type. `int[] a;` only declares a reference; `a = new int[5];` creates the elements.",
+        "New elements get default values: 0 for numbers, `false` for booleans, `'\\u0000'` for chars, `null` for objects.",
+        "Arrays are **objects**, not primitive values, which is why they are created with `new`."
+       ],
+       "code": {
+        "lang": "java",
+        "text": "int[] prime;                     // or: int prime[];\nint[] intArray = new int[100];   // 100 zeros\nint[] steps = { 0, 3, 6, 9 };    // create and fill at once"
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Indexes",
+       "body": [
+        "The first index is 0 and the last is `length - 1`. `length` is a field, with no parentheses.",
+        "An index outside that range throws `ArrayIndexOutOfBoundsException` while running."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    public static void main(String[] args) {\n        int[] a = new int[4];\n        a[0] = 7;\n        a[3] = 9;\n        System.out.println(a[0] + a[1] + a[3]);\n        System.out.println(a.length);\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 3,
+          "note": "Four zeros.",
+          "vars": {
+           "a": "[0, 0, 0, 0]"
+          }
+         },
+         {
+          "line": 4,
+          "note": "First element.",
+          "vars": {
+           "a": "[7, 0, 0, 0]"
+          }
+         },
+         {
+          "line": 5,
+          "note": "Last element.",
+          "vars": {
+           "a": "[7, 0, 0, 9]"
+          }
+         },
+         {
+          "line": 6,
+          "note": "Adds the numbers.",
+          "print": "16"
+         },
+         {
+          "line": 7,
+          "note": "The size.",
+          "print": "4"
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "The for-each loop",
+       "body": [
+        "`for (int num : numbers)` visits each element in order, with no index."
+       ],
+       "code": {
+        "lang": "java",
+        "text": "for (int num : numbers) {\n    if (num > max) max = num;\n}"
+       }
+      },
+      {
+       "id": "l03-ar-default",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int[] a = new int[5];\n        int[] b = {32, 6, 32, -2};\n        System.out.println(a[4] + \" \" + b[3]);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "0 -2"
+       },
+       "wrong": [
+        {
+         "stdout": "null -2"
+        },
+        {
+         "stdout": "0 32"
+        },
+        "runtime"
+       ],
+       "explain": "`a` is all zeros, and index 3 is the fourth element of `b`."
+      },
+      {
+       "id": "l03-ar-bounds",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int[] b = {32, 6, 32, -2};\n        System.out.println(b[4]);\n    }\n}"
+       },
+       "answer": "runtime",
+       "wrong": [
+        {
+         "stdout": "0"
+        },
+        {
+         "stdout": "-2"
+        },
+        "compile"
+       ],
+       "explain": "Valid indexes are 0 to 3."
+      },
+      {
+       "id": "l03-ar-concat",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int[] a = new int[5];\n        int[] b = {32, 6, 32, -2};\n        System.out.println(\"A: \" + a[1] + a[2]);\n        System.out.println(\"B: \" + (b[1] + b[3]));\n    }\n}"
+       },
+       "answer": {
+        "stdout": "A: 00\nB: 4"
+       },
+       "wrong": [
+        {
+         "stdout": "A: 0\nB: 4"
+        },
+        {
+         "stdout": "A: 00\nB: 6-2"
+        },
+        "compile"
+       ],
+       "explain": "Without parentheses, the numbers are joined to the text one by one."
+      },
+      {
+       "id": "l03-ar-max",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int[] marks = {125, 132, 95, 116, 110};\n        int max = marks[0];\n        for (int m : marks)\n            if (m > max) max = m;\n        System.out.println(max);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "132"
+       },
+       "wrong": [
+        {
+         "stdout": "125"
+        },
+        {
+         "stdout": "110"
+        },
+        {
+         "stdout": "578"
+        }
+       ],
+       "explain": "The for-each loop keeps the largest value seen."
+      },
+      {
+       "id": "l03-ar-split",
+       "type": "find_error",
+       "prompt": "Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        double[] myList;\n        myList = {1.9, 2.9, 3.4, 3.5};\n        System.out.println(myList.length);\n    }\n}"
+       },
+       "errorLines": [
+        4
+       ],
+       "reason": "An array initializer is only allowed in the declaration; use `new double[] {...}` later",
+       "wrong": [
+        "An array cannot hold `double` values",
+        "`length` is not defined for arrays",
+        "The list is missing its size"
+       ],
+       "fixed": "public class Test {\n    public static void main(String[] args) {\n        double[] myList;\n        myList = new double[] {1.9, 2.9, 3.4, 3.5};\n        System.out.println(myList.length);\n    }\n}",
+       "explain": "Splitting declaration and initialization needs `new`."
+      },
+      {
+       "id": "l03-ar-sum",
+       "type": "fill_blank",
+       "prompt": "Add up the array.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int[] a = {45, 16, 90};\n        double total = 0;\n        for (int i = 0; i < a.{{1}}; i++)\n            total {{2}} a[i];\n        System.out.println(total);\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "length"
+        },
+        {
+         "answer": "+="
+        }
+       ],
+       "chips": [
+        "length()",
+        "size",
+        "="
+       ],
+       "expect": "151.0",
+       "explain": "`total` is a `double`, so it prints with `.0`."
+      }
+     ]
+    },
+    {
+     "id": "l03-array-methods",
+     "title": "Arrays and methods",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Copying an array",
+       "body": [
+        "`b = a;` does **not** copy: both names then refer to one array.",
+        "Copy the elements with a loop or `System.arraycopy(source, from, target, to, count)`."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "assign",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        int[] a = {2, 3, 1};\n        int[] b = a;\n        b[0] = 99;\n        System.out.println(a[0]);\n    }\n}"
+          },
+          "result": "Prints 99",
+          "note": "One array, two names.",
+          "bad": true
+         },
+         {
+          "label": "arraycopy",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    public static void main(String[] args) {\n        int[] a = {2, 3, 1};\n        int[] b = new int[a.length];\n        System.arraycopy(a, 0, b, 0, a.length);\n        b[0] = 99;\n        System.out.println(a[0]);\n    }\n}"
+          },
+          "result": "Prints 2",
+          "note": "Two separate arrays."
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Passing and returning arrays",
+       "body": [
+        "A method receives a copy of the **reference**, so changes to the elements are seen by the caller. A primitive argument is only copied.",
+        "A method can return an array, and `new int[]{3, 1, 2}` passes an **anonymous array** with no name."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    static void change(int number, int[] numbers) {\n        number = 1001;\n        numbers[0] = 5555;\n    }\n    public static void main(String[] args) {\n        int x = 1;\n        int[] y = new int[10];\n        change(x, y);\n        System.out.println(x);\n        System.out.println(y[0]);\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 7,
+          "note": "A primitive.",
+          "vars": {
+           "x": "1"
+          }
+         },
+         {
+          "line": 8,
+          "note": "An array of zeros.",
+          "vars": {
+           "x": "1",
+           "y[0]": "0"
+          }
+         },
+         {
+          "line": 3,
+          "note": "Only the method's own copy changes.",
+          "vars": {
+           "x": "1",
+           "number": "1001"
+          }
+         },
+         {
+          "line": 4,
+          "note": "The shared array changes.",
+          "vars": {
+           "x": "1",
+           "y[0]": "5555"
+          }
+         },
+         {
+          "line": 10,
+          "note": "`x` is unchanged.",
+          "print": "1"
+         },
+         {
+          "line": 11,
+          "note": "The element changed.",
+          "print": "5555"
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Searching and sorting",
+       "body": [
+        "A linear search compares each element with the key.",
+        "`java.util.Arrays.sort(array)` sorts in place; characters sort by their Unicode values."
+       ],
+       "code": {
+        "lang": "java",
+        "text": "for (int i = 0; i < list.length; i++)\n    if (key == list[i])\n        System.out.println(key + \" exists at: \" + i);"
+       }
+      },
+      {
+       "id": "l03-am-reverse",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static int[] reverse(int[] arr) {\n        int[] result = new int[arr.length];\n        for (int i = 0, j = result.length - 1; i < arr.length; i++, j--)\n            result[j] = arr[i];\n        return result;\n    }\n    public static void main(String[] args) {\n        int[] list = reverse(new int[]{1, 2, 3});\n        for (int v : list) System.out.print(v);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "321"
+       },
+       "wrong": [
+        {
+         "stdout": "123"
+        },
+        {
+         "stdout": "333"
+        },
+        "compile"
+       ],
+       "explain": "A new array is filled from the back and returned."
+      },
+      {
+       "id": "l03-am-sort",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        char[] c = {'a', 'A', '4', 'F'};\n        java.util.Arrays.sort(c);\n        System.out.println(c);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "4AFa"
+       },
+       "wrong": [
+        {
+         "stdout": "4aAF"
+        },
+        {
+         "stdout": "aAF4"
+        },
+        {
+         "stdout": "AFa4"
+        }
+       ],
+       "explain": "Digits come before capitals, and capitals before lowercase letters."
+      },
+      {
+       "id": "l03-am-search",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int[] list = {6, 4, 1, 9, 3};\n        for (int i = 0; i < list.length; i++)\n            if (list[i] == 9)\n                System.out.println(\"9 at \" + i);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "9 at 3"
+       },
+       "wrong": [
+        {
+         "stdout": "9 at 4"
+        },
+        {
+         "stdout": "9 at 9"
+        },
+        "compile"
+       ],
+       "explain": "Indexes start at 0."
+      },
+      {
+       "id": "l03-am-reassign",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static void change(int[] n) {\n        n = new int[] {7, 8};\n    }\n    public static void main(String[] args) {\n        int[] y = {1, 2};\n        change(y);\n        System.out.println(y[0]);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "1"
+       },
+       "wrong": [
+        {
+         "stdout": "7"
+        },
+        "compile",
+        "runtime"
+       ],
+       "explain": "Assigning the parameter only redirects the method's copy of the reference."
+      },
+      {
+       "id": "l03-am-copy",
+       "type": "fill_blank",
+       "prompt": "Copy the array so changing the copy leaves the original alone.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int[] a = {2, 3, 1};\n        int[] b = {{1}} int[a.length];\n        System.{{2}}(a, 0, b, 0, a.length);\n        b[0] = 9;\n        System.out.println(a[0] + \" \" + b[0] + \" \" + b[1]);\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "new"
+        },
+        {
+         "answer": "arraycopy"
+        }
+       ],
+       "chips": [
+        "copy",
+        "clone",
+        "Arrays"
+       ],
+       "expect": "2 9 3",
+       "explain": "`System.arraycopy` copies the elements into the new array."
+      }
+     ]
+    },
+    {
+     "id": "l03-2d",
+     "title": "Two-dimensional arrays",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Rows and columns",
+       "body": [
+        "`int[][] m = new int[3][4];` is 3 rows of 4 columns, used as `m[row][column]`. Two nested loops visit every element.",
+        "`m.length` is the number of rows and `m[0].length` the length of the first row."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    public static void main(String[] args) {\n        int[][] m = { {1, 2}, {3, 4} };\n        int sum = 0;\n        for (int r = 0; r < m.length; r++)\n            for (int c = 0; c < m[r].length; c++)\n                sum += m[r][c];\n        System.out.println(sum);\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 3,
+          "note": "Two rows of two.",
+          "vars": {
+           "m": "[[1,2],[3,4]]"
+          }
+         },
+         {
+          "line": 7,
+          "note": "r = 0, c = 0.",
+          "vars": {
+           "sum": "1"
+          }
+         },
+         {
+          "line": 7,
+          "note": "r = 0, c = 1.",
+          "vars": {
+           "sum": "3"
+          }
+         },
+         {
+          "line": 7,
+          "note": "r = 1, c = 0.",
+          "vars": {
+           "sum": "6"
+          }
+         },
+         {
+          "line": 7,
+          "note": "r = 1, c = 1.",
+          "vars": {
+           "sum": "10"
+          }
+         },
+         {
+          "line": 8,
+          "note": "Every element was visited once.",
+          "print": "10"
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Ragged arrays and more dimensions",
+       "body": [
+        "Each row is an array of its own, so rows may have different lengths: a **ragged** array.",
+        "More brackets give more dimensions: `int[][][] cube = new int[3][3][3];`."
+       ],
+       "code": {
+        "lang": "java",
+        "text": "int[][] matrix = {\n    {1, 2, 3, 4, 5},\n    {2, 3, 4, 5},\n    {3, 4, 5},\n    {4, 5},\n    {5}\n};"
+       }
+      },
+      {
+       "id": "l03-2d-print",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int[][] mat = { {1, 2}, {3, 4}, {5, 6} };\n        for (int[] row : mat)\n            for (int x : row)\n                System.out.print(x + \" \");\n    }\n}"
+       },
+       "answer": {
+        "stdout": "1 2 3 4 5 6"
+       },
+       "wrong": [
+        {
+         "stdout": "1 3 5 2 4 6"
+        },
+        {
+         "stdout": "1 2"
+        },
+        "compile"
+       ],
+       "explain": "The outer loop takes rows, the inner loop their elements."
+      },
+      {
+       "id": "l03-2d-ragged",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int[][] m = { {1, 2, 3, 4, 5}, {2, 3, 4, 5}, {3, 4, 5} };\n        System.out.println(m.length + \" \" + m[2].length);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "3 3"
+       },
+       "wrong": [
+        {
+         "stdout": "5 3"
+        },
+        {
+         "stdout": "3 5"
+        },
+        {
+         "stdout": "12 3"
+        }
+       ],
+       "explain": "Three rows; the third row has three elements."
+      },
+      {
+       "id": "l03-2d-cube",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int[][][] c = new int[3][3][3];\n        c[1][1][1] = 5;\n        System.out.println(c.length + c[1][1][1] + c[0][0][0]);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "8"
+       },
+       "wrong": [
+        {
+         "stdout": "350"
+        },
+        {
+         "stdout": "27"
+        },
+        {
+         "stdout": "9"
+        }
+       ],
+       "explain": "These are all numbers, so `+` adds them: 3 + 5 + 0."
+      },
+      {
+       "id": "l03-2d-fill",
+       "type": "fill_blank",
+       "prompt": "Make a table with 2 rows and 3 columns and set its last element.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        int[][] t = new int[{{1}}][{{2}}];\n        t[1][2] = 8;\n        System.out.println(t.length + \" \" + t[0].length + \" \" + t[1][2]);\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "2"
+        },
+        {
+         "answer": "3"
+        }
+       ],
+       "chips": [
+        "1",
+        "4",
+        "6"
+       ],
+       "expect": "2 3 8",
+       "explain": "Rows first, then columns."
+      },
+      {
+       "id": "l03-2d-pass",
+       "type": "mcq",
+       "prompt": "Which header accepts a two-dimensional `int` array?",
+       "answer": "`static void printArray(int[][] mat)`",
+       "wrong": [
+        "`static void printArray(int mat)`",
+        "`static void printArray(int[] mat)`",
+        "`static void printArray(int[2] mat)`"
+       ],
+       "explain": "The parameter type has one pair of brackets per dimension."
+      }
+     ]
+    },
+    {
+     "id": "l03-enum",
+     "title": "Enumerated types",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "enum",
+       "body": [
+        "An **enum** is a type with a fixed set of named constants. A variable of that type can hold only one of them; anything else is a compile error.",
+        "Compare with `==`, or use a `switch`, where the case labels are written without the type name."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    enum Day { SUNDAY, MONDAY, FRIDAY, SATURDAY }\n    public static void main(String[] args) {\n        Day day = Day.FRIDAY;\n        switch (day) {\n            case FRIDAY:\n                System.out.println(\"Fridays are best.\");\n                break;\n            default:\n                System.out.println(\"So-so.\");\n        }\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 4,
+          "note": "Pick one constant.",
+          "vars": {
+           "day": "FRIDAY"
+          }
+         },
+         {
+          "line": 5,
+          "note": "Match the constant.",
+          "vars": {
+           "day": "FRIDAY"
+          }
+         },
+         {
+          "line": 6,
+          "note": "This is it.",
+          "vars": {
+           "day": "FRIDAY"
+          }
+         },
+         {
+          "line": 7,
+          "note": "Print, then `break`.",
+          "print": "Fridays are best."
+         }
+        ]
+       }
+      },
+      {
+       "id": "l03-en-if",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    enum Days { SUNDAY, MONDAY, TUESDAY, FRIDAY, SATURDAY }\n    public static void main(String[] args) {\n        Days day = Days.FRIDAY;\n        if (day == Days.SUNDAY) System.out.println(\"Its Sunday\");\n        else if (day == Days.MONDAY) System.out.println(\"Its Monday\");\n        else System.out.println(\"Its Saturday\");\n    }\n}"
+       },
+       "answer": {
+        "stdout": "Its Saturday"
+       },
+       "wrong": [
+        {
+         "stdout": "Its Sunday"
+        },
+        {
+         "stdout": "FRIDAY"
+        },
+        "compile"
+       ],
+       "explain": "`FRIDAY` matches neither test, so the final `else` runs, whatever its message says."
+      },
+      {
+       "id": "l03-en-switch",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    enum Days { SUNDAY, MONDAY, FRIDAY, SATURDAY }\n    public static void main(String[] args) {\n        Days day = Days.SATURDAY;\n        switch (day) {\n            case MONDAY: System.out.println(\"Mondays are good.\"); break;\n            case SATURDAY: case SUNDAY: System.out.println(\"Weekends are best.\"); break;\n            default: System.out.println(\"So-so.\");\n        }\n    }\n}"
+       },
+       "answer": {
+        "stdout": "Weekends are best."
+       },
+       "wrong": [
+        {
+         "stdout": "Mondays are good."
+        },
+        {
+         "stdout": "So-so."
+        },
+        "compile"
+       ],
+       "explain": "`SATURDAY` and `SUNDAY` share one branch."
+      },
+      {
+       "id": "l03-en-bad",
+       "type": "find_error",
+       "prompt": "Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    enum Size { SMALL, LARGE }\n    public static void main(String[] args) {\n        Size s = Size.SMALL;\n        s = \"LARGE\";\n        System.out.println(s);\n    }\n}"
+       },
+       "errorLines": [
+        5
+       ],
+       "reason": "An enum variable accepts only the enum's constants, not a `String`",
+       "wrong": [
+        "An enum variable can never change",
+        "`SMALL` must be in quotes",
+        "`println` cannot print an enum"
+       ],
+       "fixed": "public class Test {\n    enum Size { SMALL, LARGE }\n    public static void main(String[] args) {\n        Size s = Size.SMALL;\n        s = Size.LARGE;\n        System.out.println(s);\n    }\n}",
+       "explain": "Use `Size.LARGE`."
+      },
+      {
+       "id": "l03-en-fill",
+       "type": "fill_blank",
+       "prompt": "Declare the enum and use one of its constants.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    {{1}} Color { RED, GREEN }\n    public static void main(String[] args) {\n        Color c = {{2}}.GREEN;\n        System.out.println(c);\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "enum"
+        },
+        {
+         "answer": "Color"
+        }
+       ],
+       "chips": [
+        "class",
+        "new",
+        "c"
+       ],
+       "expect": "GREEN",
+       "explain": "`enum` defines the type; constants are reached through its name."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "java-l04-objects-classes",
+   "order": 3,
    "title": "Objects & Classes",
    "subtitle": "Lecture 04 · constructors, static, access, references, this",
    "icon": "🧱",
@@ -1642,7 +4747,7 @@
   },
   {
    "id": "java-l05-thinking",
-   "order": 2,
+   "order": 4,
    "title": "Thinking in Objects",
    "subtitle": "Lecture 05 · relationships, wrappers, BigInteger, Strings",
    "icon": "🧩",
@@ -3281,7 +6386,7 @@
   },
   {
    "id": "java-l06-inheritance",
-   "order": 3,
+   "order": 5,
    "title": "Inheritance",
    "subtitle": "Lecture 06 · extends, super, overriding, protected",
    "icon": "🧬",
@@ -4526,7 +7631,7 @@
   },
   {
    "id": "java-l07-polymorphism",
-   "order": 4,
+   "order": 6,
    "title": "Polymorphism",
    "subtitle": "Lecture 07 · dynamic binding, casting, equals, ArrayList",
    "icon": "🎭",
@@ -5967,6 +9072,916 @@
        ],
        "fixed": "class Person {\n    Person() { System.out.println(\"Person\"); }\n}\nclass Student extends Person {\n    Student() {\n        super();\n        System.out.println(\"Student\");\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Student();\n    }\n}",
        "explain": "The parent must be built before the child does anything, so the compiler forces `super(...)` or `this(...)` to come first."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "java-l08-abstract",
+   "order": 7,
+   "title": "Abstract Classes & Interfaces",
+   "subtitle": "Lecture 08 · abstract, interfaces, Comparable, clone",
+   "icon": "📐",
+   "color": "#c2255c",
+   "lessons": [
+    {
+     "id": "l08-abstract",
+     "title": "Abstract classes",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Abstraction",
+       "body": [
+        "**Abstraction** hides how something works and shows only what it does, as when you send a message without knowing how it is delivered.",
+        "An `abstract` class can hold **abstract methods** (no body) and ordinary methods."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "abstract class Animal {\n    abstract void sound();\n    void sleep() { System.out.println(\"Zzz\"); }\n}\nclass Dog extends Animal {\n    void sound() { System.out.println(\"Woof\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Animal obj = new Dog();\n        obj.sound();\n        obj.sleep();\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 10,
+          "note": "An abstract type can hold a concrete object.",
+          "vars": {
+           "obj": "Dog (held as Animal)"
+          }
+         },
+         {
+          "line": 11,
+          "note": "Dog supplies the body.",
+          "print": "Woof"
+         },
+         {
+          "line": 12,
+          "note": "The ordinary method is inherited.",
+          "print": "Zzz"
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "The rules",
+       "body": [
+        "A class with an abstract method must be declared abstract, but an abstract class need not have any.",
+        "You cannot use `new` on an abstract class. You **can** use it as a type, for example `Animal[] zoo = new Animal[10];`, which makes an array of references.",
+        "A concrete subclass must implement every inherited abstract method. A subclass may also stay abstract.",
+        "A subclass of a concrete class (such as `Object`) may be abstract, and may even override a concrete method as abstract."
+       ]
+      },
+      {
+       "id": "l08-ab-new",
+       "type": "find_error",
+       "prompt": "Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "abstract class Animal {\n    abstract void sound();\n}\nclass Dog extends Animal {\n    void sound() { System.out.println(\"Woof\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Animal a = new Animal();\n        a.sound();\n    }\n}"
+       },
+       "errorLines": [
+        9
+       ],
+       "reason": "An abstract class cannot be instantiated",
+       "wrong": [
+        "`sound` is not defined for `Animal`",
+        "`Dog` must also be abstract",
+        "An abstract class cannot be a variable type"
+       ],
+       "fixed": "abstract class Animal {\n    abstract void sound();\n}\nclass Dog extends Animal {\n    void sound() { System.out.println(\"Woof\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        a.sound();\n    }\n}",
+       "explain": "`Animal` may be the type of the variable, but the object must be concrete."
+      },
+      {
+       "id": "l08-ab-missing",
+       "type": "find_error",
+       "prompt": "Which line shows the problem?",
+       "code": {
+        "lang": "java",
+        "text": "abstract class Animal {\n    abstract void sound();\n}\nclass Cat extends Animal {\n}\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(\"hi\");\n    }\n}"
+       },
+       "errorLines": [
+        4
+       ],
+       "reason": "`Cat` is concrete but does not implement the abstract method `sound`",
+       "wrong": [
+        "An abstract method needs a body",
+        "`Animal` must not have abstract methods",
+        "`Cat` needs a `main` method"
+       ],
+       "fixed": "abstract class Animal {\n    abstract void sound();\n}\nclass Cat extends Animal {\n    void sound() { System.out.println(\"Meow\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(\"hi\");\n    }\n}",
+       "explain": "Implement the method, or declare `Cat` abstract too. This holds even if the method is never called."
+      },
+      {
+       "id": "l08-ab-ctor",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "abstract class Shape {\n    Shape() { System.out.print(\"Shape \"); }\n    abstract String name();\n}\nclass Circle extends Shape {\n    Circle() { System.out.print(\"Circle \"); }\n    String name() { return \"round\"; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Shape s = new Circle();\n        System.out.println(s.name());\n    }\n}"
+       },
+       "answer": {
+        "stdout": "Shape Circle round"
+       },
+       "wrong": [
+        {
+         "stdout": "Circle round"
+        },
+        {
+         "stdout": "Shape round"
+        },
+        "compile"
+       ],
+       "explain": "An abstract class still has a constructor, which runs when a subclass object is built."
+      },
+      {
+       "id": "l08-ab-fill",
+       "type": "fill_blank",
+       "prompt": "Declare the class and its method with no body.",
+       "code": {
+        "lang": "java",
+        "text": "{{1}} class Vehicle {\n    abstract int wheels(){{2}}\n}\nclass Bike extends Vehicle {\n    int wheels() { return 2; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Vehicle v = new Bike();\n        System.out.println(v.wheels());\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "abstract"
+        },
+        {
+         "answer": ";"
+        }
+       ],
+       "chips": [
+        "static",
+        "{}",
+        "final"
+       ],
+       "expect": "2",
+       "explain": "An abstract method ends with `;`, and its class must be abstract."
+      },
+      {
+       "id": "l08-ab-true",
+       "type": "mcq",
+       "prompt": "Which statement is **true**?",
+       "answer": "An abstract class may contain no abstract methods",
+       "wrong": [
+        "A concrete class may contain one abstract method",
+        "You can create an abstract class with `new`",
+        "An abstract class cannot have concrete methods"
+       ],
+       "explain": "Declaring a class abstract only stops `new`; it does not require abstract methods."
+      }
+     ]
+    },
+    {
+     "id": "l08-number",
+     "title": "The Number and Calendar classes",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Number",
+       "body": [
+        "`Integer`, `Double`, `BigInteger`, `BigDecimal` and the other numeric classes extend the abstract class `Number`.",
+        "So one `ArrayList<Number>` holds them all, and `doubleValue()` works on each."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "import java.util.ArrayList;\nimport java.math.BigInteger;\npublic class Test {\n    public static void main(String[] args) {\n        ArrayList<Number> list = new ArrayList<>();\n        list.add(45);\n        list.add(3445.53);\n        list.add(new BigInteger(\"3432323234\"));\n        Number max = list.get(0);\n        for (Number n : list)\n            if (max.doubleValue() < n.doubleValue())\n                max = n;\n        System.out.println(max);\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 5,
+          "note": "A list of `Number`.",
+          "vars": {
+           "list": "[]"
+          }
+         },
+         {
+          "line": 6,
+          "note": "45 is boxed to an Integer.",
+          "vars": {
+           "list": "[45]"
+          }
+         },
+         {
+          "line": 7,
+          "note": "A Double.",
+          "vars": {
+           "list": "[45, 3445.53]"
+          }
+         },
+         {
+          "line": 8,
+          "note": "A BigInteger.",
+          "vars": {
+           "list": "[45, 3445.53, 3432323234]"
+          }
+         },
+         {
+          "line": 13,
+          "note": "Compared through `doubleValue()`.",
+          "print": "3432323234"
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Calendar and GregorianCalendar",
+       "body": [
+        "`Date` is an instant in time. The abstract class `Calendar` reads year, month, day and time from it; `GregorianCalendar` is the concrete subclass for our calendar.",
+        "`calendar.get(Calendar.YEAR)` reads a field. **Months start at 0**, so 11 is December. `DAY_OF_WEEK` runs from 1 (Sunday) to 7."
+       ],
+       "code": {
+        "lang": "java",
+        "text": "Calendar calendar = new GregorianCalendar();   // now\nSystem.out.println(\"YEAR: \" + calendar.get(Calendar.YEAR));\nSystem.out.println(\"MONTH: \" + calendar.get(Calendar.MONTH));\nCalendar old = new GregorianCalendar(1997, 11, 25);   // 25 December 1997"
+       }
+      },
+      {
+       "id": "l08-num-int",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        Number n = 3.9;\n        System.out.println(n.intValue() + \" \" + n.doubleValue());\n    }\n}"
+       },
+       "answer": {
+        "stdout": "3 3.9"
+       },
+       "wrong": [
+        {
+         "stdout": "4 3.9"
+        },
+        {
+         "stdout": "3.9 3.9"
+        },
+        "compile"
+       ],
+       "explain": "`intValue()` cuts off the fraction."
+      },
+      {
+       "id": "l08-num-month",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "import java.util.*;\npublic class Test {\n    public static void main(String[] args) {\n        Calendar c = new GregorianCalendar(1997, 11, 25);\n        System.out.println(c.get(Calendar.MONTH) + \" \" + c.get(Calendar.DATE));\n    }\n}"
+       },
+       "answer": {
+        "stdout": "11 25"
+       },
+       "wrong": [
+        {
+         "stdout": "12 25"
+        },
+        {
+         "stdout": "10 25"
+        },
+        "compile"
+       ],
+       "explain": "`MONTH` is 0-based: December is 11."
+      },
+      {
+       "id": "l08-num-weekday",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "import java.util.*;\npublic class Test {\n    public static void main(String[] args) {\n        Calendar c = new GregorianCalendar(1997, 11, 25);\n        String[] days = {\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\"};\n        System.out.println(days[c.get(Calendar.DAY_OF_WEEK) - 1]);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "Thursday"
+       },
+       "wrong": [
+        {
+         "stdout": "Wednesday"
+        },
+        {
+         "stdout": "Friday"
+        },
+        "runtime"
+       ],
+       "explain": "25 December 1997 was a Thursday. `DAY_OF_WEEK` starts at 1, hence the `- 1`."
+      },
+      {
+       "id": "l08-num-abstract",
+       "type": "find_error",
+       "prompt": "Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "import java.util.*;\npublic class Test {\n    public static void main(String[] args) {\n        Calendar c = new Calendar();\n        System.out.println(c.get(Calendar.YEAR) > 2000);\n    }\n}"
+       },
+       "errorLines": [
+        4
+       ],
+       "reason": "`Calendar` is abstract; create a `GregorianCalendar` instead",
+       "wrong": [
+        "`YEAR` is not a constant",
+        "`get` returns a `String`",
+        "`Calendar` needs a date in its constructor"
+       ],
+       "fixed": "import java.util.*;\npublic class Test {\n    public static void main(String[] args) {\n        Calendar c = new GregorianCalendar();\n        System.out.println(c.get(Calendar.YEAR) > 2000);\n    }\n}",
+       "explain": "Use the concrete subclass with the abstract type."
+      },
+      {
+       "id": "l08-num-super",
+       "type": "mcq",
+       "prompt": "Which class is the superclass of `Integer`, `Double` and `BigDecimal`?",
+       "answer": "`Number`",
+       "wrong": [
+        "`Object` only, directly",
+        "`Math`",
+        "`Comparable`"
+       ],
+       "explain": "All numeric wrapper and big-number classes extend `Number`."
+      }
+     ]
+    },
+    {
+     "id": "l08-interface",
+     "title": "Interfaces",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "What an interface is",
+       "body": [
+        "An **interface** lists behaviour a class promises to provide. A class `implements` it, and may implement several, which is how Java gets multiple inheritance.",
+        "Its fields are automatically `public static final` and its methods `public abstract`. (Since Java 8 it may also have `default` and `static` methods with bodies.)"
+       ],
+       "code": {
+        "lang": "java",
+        "text": "public interface T1 {          // the same as:\n    int K = 1;                 // public static final int K = 1;\n    void p();                  // public abstract void p();\n}"
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Implementing two interfaces",
+       "body": [
+        "Like an abstract class, an interface cannot be instantiated, but it can be a variable type."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "interface Swimmer { void swim(); }\ninterface Flyer { void fly(); }\nclass Duck implements Swimmer, Flyer {\n    public void swim() { System.out.println(\"splash\"); }\n    public void fly() { System.out.println(\"flap\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Duck d = new Duck();\n        d.swim();\n        Flyer f = d;\n        f.fly();\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 9,
+          "note": "One object, two promises.",
+          "vars": {
+           "d": "Duck"
+          }
+         },
+         {
+          "line": 10,
+          "note": "From Swimmer.",
+          "print": "splash"
+         },
+         {
+          "line": 11,
+          "note": "The same object seen as a Flyer.",
+          "vars": {
+           "f": "Duck (held as Flyer)"
+          }
+         },
+         {
+          "line": 12,
+          "note": "Only Flyer's methods are visible through `f`.",
+          "print": "flap"
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Conflicts",
+       "body": [
+        "If two interfaces give a class incompatible things, such as the same method with different return types, the compiler reports an error."
+       ]
+      },
+      {
+       "id": "l08-if-const",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "interface T1 { int K = 7; }\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(T1.K * 2);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "14"
+       },
+       "wrong": [
+        {
+         "stdout": "7"
+        },
+        "compile",
+        "runtime"
+       ],
+       "explain": "A constant is reached as `InterfaceName.NAME`."
+      },
+      {
+       "id": "l08-if-public",
+       "type": "find_error",
+       "prompt": "Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "interface Shouter {\n    void shout();\n}\nclass Kid implements Shouter {\n    void shout() { System.out.println(\"HEY\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Kid().shout();\n    }\n}"
+       },
+       "errorLines": [
+        5
+       ],
+       "reason": "Interface methods are public, so the implementation must be `public`",
+       "wrong": [
+        "An interface method needs a body",
+        "`Kid` must be abstract",
+        "A class cannot implement only one interface"
+       ],
+       "fixed": "interface Shouter {\n    void shout();\n}\nclass Kid implements Shouter {\n    public void shout() { System.out.println(\"HEY\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new Kid().shout();\n    }\n}",
+       "explain": "You may not give a method weaker access than the one it implements."
+      },
+      {
+       "id": "l08-if-final",
+       "type": "find_error",
+       "prompt": "Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "interface Limits { int MAX = 10; }\npublic class Test {\n    public static void main(String[] args) {\n        Limits.MAX = 20;\n        System.out.println(Limits.MAX);\n    }\n}"
+       },
+       "errorLines": [
+        4
+       ],
+       "reason": "Interface fields are `final` and cannot be reassigned",
+       "wrong": [
+        "`MAX` is private",
+        "An interface cannot have fields",
+        "`Limits` must be instantiated first"
+       ],
+       "fixed": "interface Limits { int MAX = 10; }\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(Limits.MAX);\n    }\n}",
+       "explain": "`int MAX = 10;` really means `public static final int MAX = 10;`."
+      },
+      {
+       "id": "l08-if-fill",
+       "type": "fill_blank",
+       "prompt": "Make `Lamp` keep the promise.",
+       "code": {
+        "lang": "java",
+        "text": "{{1}} Switchable {\n    void on();\n}\nclass Lamp {{2}} Switchable {\n    {{3}} void on() { System.out.println(\"light\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Switchable s = new Lamp();\n        s.on();\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "interface"
+        },
+        {
+         "answer": "implements"
+        },
+        {
+         "answer": "public"
+        }
+       ],
+       "chips": [
+        "extends",
+        "private",
+        "abstract"
+       ],
+       "expect": "light",
+       "explain": "A class *implements* an interface, with public methods."
+      },
+      {
+       "id": "l08-if-multi",
+       "type": "mcq",
+       "prompt": "How does Java allow a form of multiple inheritance?",
+       "answer": "A class can implement several interfaces",
+       "wrong": [
+        "A class can extend several classes",
+        "An abstract class can extend two classes",
+        "By overloading constructors"
+       ],
+       "explain": "Only one superclass is allowed, but any number of interfaces."
+      }
+     ]
+    },
+    {
+     "id": "l08-comparable",
+     "title": "The Comparable interface",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "A natural order",
+       "body": [
+        "`Comparable<E>` has one method, `int compareTo(E o)`: negative if `this` comes first, zero if equal, positive if it comes after.",
+        "`String`, `Date` and the wrapper classes (including `Character`), `BigInteger` and `BigDecimal` implement it. Those classes also override `toString`, `equals` and `hashCode`."
+       ]
+      },
+      {
+       "type": "concept",
+       "title": "Sorting with it",
+       "body": [
+        "`java.util.Arrays.sort` needs elements that are `Comparable`. Give your own class a `compareTo` and it can be sorted too."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    static class Box implements Comparable<Box> {\n        int size;\n        Box(int size) { this.size = size; }\n        public int compareTo(Box o) { return size - o.size; }\n    }\n    public static void main(String[] args) {\n        Box[] boxes = { new Box(3), new Box(1), new Box(2) };\n        java.util.Arrays.sort(boxes);\n        for (Box b : boxes)\n            System.out.print(b.size);\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 8,
+          "note": "Three boxes out of order.",
+          "vars": {
+           "boxes": "3, 1, 2"
+          }
+         },
+         {
+          "line": 9,
+          "note": "`sort` calls `compareTo` to order them.",
+          "vars": {
+           "boxes": "1, 2, 3"
+          }
+         },
+         {
+          "line": 11,
+          "note": "Now in ascending order.",
+          "print": "123"
+         }
+        ]
+       }
+      },
+      {
+       "id": "l08-cmp-cities",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        String[] cities = {\"Savannah\", \"Boston\", \"Atlanta\", \"Tampa\"};\n        java.util.Arrays.sort(cities);\n        System.out.println(cities[0] + \" \" + cities[3]);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "Atlanta Tampa"
+       },
+       "wrong": [
+        {
+         "stdout": "Savannah Tampa"
+        },
+        {
+         "stdout": "Atlanta Savannah"
+        },
+        "compile"
+       ],
+       "explain": "`String` sorts alphabetically."
+      },
+      {
+       "id": "l08-cmp-int",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    public static void main(String[] args) {\n        Integer a = 3, b = 5;\n        System.out.println(a.compareTo(b) + \" \" + b.compareTo(a) + \" \" + a.compareTo(3));\n    }\n}"
+       },
+       "answer": {
+        "stdout": "-1 1 0"
+       },
+       "wrong": [
+        {
+         "stdout": "-2 2 0"
+        },
+        {
+         "stdout": "1 -1 0"
+        },
+        "compile"
+       ],
+       "explain": "`Integer.compareTo` returns -1, 0 or 1."
+      },
+      {
+       "id": "l08-cmp-big",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "import java.math.BigInteger;\npublic class Test {\n    public static void main(String[] args) {\n        BigInteger[] n = { new BigInteger(\"2323231092923992\"), new BigInteger(\"432232323239292\"), new BigInteger(\"54623239292\") };\n        java.util.Arrays.sort(n);\n        System.out.println(n[0]);\n    }\n}"
+       },
+       "answer": {
+        "stdout": "54623239292"
+       },
+       "wrong": [
+        {
+         "stdout": "2323231092923992"
+        },
+        {
+         "stdout": "432232323239292"
+        },
+        "runtime"
+       ],
+       "explain": "`BigInteger` compares by value, so the smallest comes first."
+      },
+      {
+       "id": "l08-cmp-none",
+       "type": "find_error",
+       "prompt": "This compiles but crashes. Which line throws?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static class Box {\n        int size = 1;\n    }\n    public static void main(String[] args) {\n        Box[] boxes = { new Box(), new Box() };\n        java.util.Arrays.sort(boxes);\n    }\n}"
+       },
+       "errorLines": [
+        7
+       ],
+       "reason": "`Box` does not implement `Comparable`, so `sort` cannot order it",
+       "wrong": [
+        "An array of objects cannot be created",
+        "`sort` only works on `int` arrays",
+        "`size` has no constructor"
+       ],
+       "fixed": "public class Test {\n    static class Box implements Comparable<Box> {\n        int size = 1;\n        public int compareTo(Box o) { return size - o.size; }\n    }\n    public static void main(String[] args) {\n        Box[] boxes = { new Box(), new Box() };\n        java.util.Arrays.sort(boxes);\n    }\n}",
+       "explain": "`sort` casts each element to `Comparable`, which fails with a ClassCastException.",
+       "fail": "runtime"
+      },
+      {
+       "id": "l08-cmp-fill",
+       "type": "fill_blank",
+       "prompt": "Make students sort by grade.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static class Student implements {{1}}<Student> {\n        int grade;\n        Student(int g) { grade = g; }\n        public int {{2}}(Student o) { return grade - o.grade; }\n    }\n    public static void main(String[] args) {\n        Student[] s = { new Student(90), new Student(70) };\n        java.util.Arrays.sort(s);\n        System.out.println(s[0].grade);\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "Comparable"
+        },
+        {
+         "answer": "compareTo"
+        }
+       ],
+       "chips": [
+        "Cloneable",
+        "equals",
+        "Sortable"
+       ],
+       "expect": "70",
+       "explain": "Implement `Comparable` and its `compareTo`."
+      }
+     ]
+    },
+    {
+     "id": "l08-clone",
+     "title": "Cloning objects",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Cloneable",
+       "body": [
+        "**Cloning** makes a new object with the same contents, so changing one does not change the other.",
+        "The class implements `java.lang.Cloneable` (a marker with no methods) and overrides `Object`'s `clone()`, which `throws CloneNotSupportedException`."
+       ],
+       "demo": {
+        "type": "trace",
+        "code": {
+         "lang": "java",
+         "text": "public class Test {\n    static class DogName implements Cloneable {\n        String dname;\n        public Object clone() throws CloneNotSupportedException {\n            return super.clone();\n        }\n    }\n    public static void main(String[] args) throws CloneNotSupportedException {\n        DogName obj1 = new DogName();\n        obj1.dname = \"Dog1\";\n        DogName obj2 = (DogName) obj1.clone();\n        obj1.dname = \"Dog2\";\n        System.out.println(obj1.dname);\n        System.out.println(obj2.dname);\n    }\n}"
+        },
+        "frames": [
+         {
+          "line": 10,
+          "note": "Set the first object.",
+          "vars": {
+           "obj1": "Dog1"
+          }
+         },
+         {
+          "line": 11,
+          "note": "A second object with the same field values.",
+          "vars": {
+           "obj1": "Dog1",
+           "obj2": "Dog1"
+          }
+         },
+         {
+          "line": 12,
+          "note": "Only the original changes.",
+          "vars": {
+           "obj1": "Dog2",
+           "obj2": "Dog1"
+          }
+         },
+         {
+          "line": 13,
+          "note": "The original.",
+          "print": "Dog2"
+         },
+         {
+          "line": 14,
+          "note": "The copy.",
+          "print": "Dog1"
+         }
+        ]
+       }
+      },
+      {
+       "type": "concept",
+       "title": "Shallow and deep copy",
+       "body": [
+        "`super.clone()` makes a **shallow** copy: a field that refers to an object is copied as a reference, so both share that object.",
+        "A **deep** copy clones the referenced objects too."
+       ],
+       "demo": {
+        "type": "toggle",
+        "options": [
+         {
+          "label": "Shallow",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    static class House implements Cloneable {\n        int[] rooms = {1};\n        public House copy() throws CloneNotSupportedException {\n            return (House) super.clone();\n        }\n    }\n    public static void main(String[] args) throws CloneNotSupportedException {\n        House a = new House();\n        House b = a.copy();\n        b.rooms[0] = 9;\n        System.out.println(a.rooms[0]);\n    }\n}"
+          },
+          "result": "Prints 9",
+          "note": "Two houses, one shared array.",
+          "bad": true
+         },
+         {
+          "label": "Deep",
+          "code": {
+           "lang": "java",
+           "text": "public class Test {\n    static class House implements Cloneable {\n        int[] rooms = {1};\n        public House copy() throws CloneNotSupportedException {\n            House h = (House) super.clone();\n            h.rooms = rooms.clone();\n            return h;\n        }\n    }\n    public static void main(String[] args) throws CloneNotSupportedException {\n        House a = new House();\n        House b = a.copy();\n        b.rooms[0] = 9;\n        System.out.println(a.rooms[0]);\n    }\n}"
+          },
+          "result": "Prints 1",
+          "note": "The array was copied too."
+         }
+        ]
+       }
+      },
+      {
+       "id": "l08-cl-calendar",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "import java.util.*;\npublic class Test {\n    public static void main(String[] args) {\n        Calendar a = new GregorianCalendar(2003, 2, 1);\n        Calendar b = (Calendar) a.clone();\n        System.out.println(a == b);\n        System.out.println(a.equals(b));\n    }\n}"
+       },
+       "answer": {
+        "stdout": "false\ntrue"
+       },
+       "wrong": [
+        {
+         "stdout": "true\ntrue"
+        },
+        {
+         "stdout": "false\nfalse"
+        },
+        "compile"
+       ],
+       "explain": "The copy is a different object (`==` is false) with equal contents (`equals` is true)."
+      },
+      {
+       "id": "l08-cl-none",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static class Cat {\n        public Object copy() throws CloneNotSupportedException {\n            return super.clone();\n        }\n    }\n    public static void main(String[] args) throws Exception {\n        new Cat().copy();\n        System.out.println(\"copied\");\n    }\n}"
+       },
+       "answer": "runtime",
+       "wrong": [
+        {
+         "stdout": "copied"
+        },
+        "compile",
+        {
+         "stdout": "null"
+        }
+       ],
+       "explain": "Without `implements Cloneable`, `Object.clone()` throws `CloneNotSupportedException`."
+      },
+      {
+       "id": "l08-cl-fill",
+       "type": "fill_blank",
+       "prompt": "Make `Point` cloneable.",
+       "code": {
+        "lang": "java",
+        "text": "public class Test {\n    static class Point implements {{1}} {\n        int x = 4;\n        public Object {{2}}() throws CloneNotSupportedException {\n            return {{3}}.clone();\n        }\n    }\n    public static void main(String[] args) throws Exception {\n        Point p = (Point) new Point().clone();\n        System.out.println(p.x);\n    }\n}"
+       },
+       "blanks": [
+        {
+         "answer": "Cloneable"
+        },
+        {
+         "answer": "clone"
+        },
+        {
+         "answer": "super"
+        }
+       ],
+       "chips": [
+        "Comparable",
+        "copy",
+        "this"
+       ],
+       "expect": "4",
+       "explain": "`super.clone()` calls `Object`'s copy, allowed because the class is `Cloneable`."
+      },
+      {
+       "id": "l08-cl-shallow",
+       "type": "mcq",
+       "prompt": "After a shallow copy, a field that holds an array is…",
+       "answer": "shared by the original and the copy",
+       "wrong": [
+        "copied into a new array",
+        "set to `null` in the copy",
+        "removed from the original"
+       ],
+       "explain": "Only the reference is copied."
+      }
+     ]
+    },
+    {
+     "id": "l08-compare",
+     "title": "Interfaces vs abstract classes",
+     "steps": [
+      {
+       "type": "concept",
+       "title": "Side by side",
+       "body": [
+        "**Extending**: a class extends one class (abstract or not). An interface can extend any number of interfaces, but no class.",
+        "**Methods**: an abstract class mixes abstract and concrete methods, with `public` or `protected` abstract ones. Interface methods are public, and in the classic form all abstract.",
+        "**Variables**: an abstract class can have any fields. An interface only has `public static final` constants.",
+        "**Keyword**: `abstract` is required on an abstract method in a class, and optional in an interface.",
+        "Use an interface to specify common behaviour; use an abstract class to share code and state."
+       ]
+      },
+      {
+       "id": "l08-vs-both",
+       "type": "output",
+       "prompt": "What does this print?",
+       "code": {
+        "lang": "java",
+        "text": "interface Named { String name(); }\nabstract class Pet implements Named {\n    String hello() { return \"I am \" + name(); }\n}\nclass Cat extends Pet {\n    public String name() { return \"Tom\"; }\n}\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(new Cat().hello());\n    }\n}"
+       },
+       "answer": {
+        "stdout": "I am Tom"
+       },
+       "wrong": [
+        {
+         "stdout": "I am name()"
+        },
+        "compile",
+        "runtime"
+       ],
+       "explain": "An abstract class may leave the interface's method to its subclasses."
+      },
+      {
+       "id": "l08-vs-fields",
+       "type": "mcq",
+       "prompt": "Which can hold an ordinary (non-final) instance variable?",
+       "answer": "Only the abstract class",
+       "wrong": [
+        "Only the interface",
+        "Both",
+        "Neither"
+       ],
+       "explain": "Interface fields are always constants."
+      },
+      {
+       "id": "l08-vs-extends",
+       "type": "mcq",
+       "prompt": "Which declaration is legal?",
+       "answer": "`interface C extends A, B` where A and B are interfaces",
+       "wrong": [
+        "`class C extends A, B` where A and B are classes",
+        "`interface C extends D` where D is a class",
+        "`class C implements D` where D is an abstract class"
+       ],
+       "explain": "Interfaces may extend several interfaces."
+      },
+      {
+       "id": "l08-vs-two",
+       "type": "find_error",
+       "prompt": "Which line does not compile?",
+       "code": {
+        "lang": "java",
+        "text": "abstract class A { }\nabstract class B { }\nclass C extends A, B { }\npublic class Test {\n    public static void main(String[] args) {\n        new C();\n    }\n}"
+       },
+       "errorLines": [
+        3
+       ],
+       "reason": "A class can extend only one class",
+       "wrong": [
+        "Abstract classes cannot be extended",
+        "`C` needs a constructor",
+        "`A` has no methods"
+       ],
+       "fixed": "abstract class A { }\ninterface B { }\nclass C extends A implements B { }\npublic class Test {\n    public static void main(String[] args) {\n        new C();\n    }\n}",
+       "explain": "One superclass, plus any number of interfaces."
+      },
+      {
+       "id": "l08-vs-keyword",
+       "type": "mcq",
+       "prompt": "Where is the word `abstract` optional on an abstract method?",
+       "answer": "In an interface",
+       "wrong": [
+        "In an abstract class",
+        "In a concrete class",
+        "Nowhere"
+       ],
+       "explain": "Interface methods without a body are abstract automatically."
       }
      ]
     }
