@@ -26,3 +26,4 @@ One-time setup: repository **Settings → Pages → Build and deployment → Sou
 
 The KMC mathematics course (Arabic) has its own catalog in `kmc/`: https://fasm11.github.io/studylab/kmc/catalog.json (see `kmc/README.md`).
 The Statistics course has its own catalog in `stat/`: https://fasm11.github.io/studylab/stat/catalog.json (see `stat/README.md`).
+The Technical Reports course and exam have their own catalog in `tr/`: https://fasm11.github.io/studylab/tr/catalog.json (see `tr/README.md`).

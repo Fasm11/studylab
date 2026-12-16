@@ -34,6 +34,8 @@ jobs:
       - run: cp -r kmc dist/kmc
       # Statistics has its own catalog too, at <site>/stat/catalog.json.
       - run: cp -r stat dist/stat
+      # Technical Reports too, at <site>/tr/catalog.json.
+      - run: cp -r tr dist/tr
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

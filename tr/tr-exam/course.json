@@ -1,0 +1,5837 @@
+{
+ "id": "tr-exam",
+ "title": "Technical Reports Exam",
+ "subtitle": "396 questions · 3 mock papers",
+ "icon": "📝",
+ "version": 4,
+ "color": "#1971c2",
+ "runnable": false,
+ "letters": [
+  "a",
+  "b",
+  "c",
+  "d"
+ ],
+ "order": 100,
+ "exam": true,
+ "lessons": [
+  {
+   "id": "e_rules",
+   "title": "Exam rules and traps",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "rules1_1",
+     "prompt": "Which sentence follows the exam rules for formal writing?",
+     "answer": "It is widely agreed that email reduces reliance on the office.",
+     "wrong": [
+      "In my opinion, email reduces reliance on the office.",
+      "Personally, I believe email reduces reliance on the office.",
+      "I think email kind of cuts down on office stuff."
+     ],
+     "explain": "Impersonal academic phrasing is required; personal phrases and slang are not."
+    },
+    {
+     "type": "mcq",
+     "id": "rules1_2",
+     "prompt": "You rewrite a sentence from an article in your own words but do not cite it. This is",
+     "answer": "still plagiarism",
+     "wrong": [
+      "acceptable, because the words are yours",
+      "acceptable if the sentence is short",
+      "only a formatting error"
+     ],
+     "explain": "Paraphrasing still requires an in-text citation."
+    },
+    {
+     "type": "mcq",
+     "id": "rules1_3",
+     "prompt": "In reading comprehension, a statement is true in real life but the text never mentions it. The answer is",
+     "answer": "Not Given",
+     "wrong": [
+      "True",
+      "False",
+      "The answer depends on your knowledge"
+     ],
+     "explain": "Use only the information provided. Real-world knowledge is not allowed."
+    },
+    {
+     "type": "mcq",
+     "id": "rules1_4",
+     "prompt": "Which topic is excluded from the exam?",
+     "answer": "Oral presentations",
+     "wrong": [
+      "Memos",
+      "Plagiarism",
+      "Argumentative essays"
+     ],
+     "explain": "Proposals and Oral Presentations are not in the exam."
+    },
+    {
+     "type": "mcq",
+     "id": "rules1_5",
+     "prompt": "Which pair is easy to confuse, so you should attach a distinct keyword to each member?",
+     "answer": "The four types of summaries",
+     "wrong": [
+      "The parts of a memo heading",
+      "The three email header fields",
+      "The two kinds of figures"
+     ],
+     "explain": "The study guide names the 7 statistical errors and the 4 summary types as the main look-alike sets."
+    }
+   ]
+  },
+  {
+   "id": "e_ch1",
+   "title": "Ch. 1 · Intro to Technical Communication",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "ch1_1",
+     "prompt": "Which is a main feature of technical communication?",
+     "answer": "It is reader-centered",
+     "wrong": [
+      "It is writer-centered",
+      "It is always produced by one person",
+      "It is delivered only on paper"
+     ],
+     "explain": "Main features: reader-centered, accessible and efficient, often produced by teams, delivered in paper and digital versions."
+    },
+    {
+     "type": "mcq",
+     "id": "ch1_2",
+     "prompt": "Technical communication is often produced by",
+     "answer": "teams",
+     "wrong": [
+      "a single expert only",
+      "the reader",
+      "the audience"
+     ],
+     "explain": "One of the four main features: it is often produced by teams."
+    },
+    {
+     "type": "mcq",
+     "id": "ch1_3",
+     "prompt": "A manual that lets readers install software step by step mainly serves the purpose to",
+     "answer": "instruct",
+     "wrong": [
+      "inform",
+      "persuade",
+      "entertain"
+     ],
+     "explain": "To instruct means to enable readers to perform a task or follow a procedure."
+    },
+    {
+     "type": "mcq",
+     "id": "ch1_4",
+     "prompt": "A document that anticipates and answers readers' questions serves the purpose to",
+     "answer": "inform",
+     "wrong": [
+      "instruct",
+      "persuade",
+      "amuse"
+     ],
+     "explain": "To inform: anticipate and answer your readers' questions."
+    },
+    {
+     "type": "mcq",
+     "id": "ch1_5",
+     "prompt": "A report that tries to influence people's thinking serves the purpose to",
+     "answer": "persuade",
+     "wrong": [
+      "inform",
+      "instruct",
+      "archive"
+     ],
+     "explain": "To persuade: influence people's thinking."
+    },
+    {
+     "type": "mcq",
+     "id": "ch1_6",
+     "prompt": "Which is NOT one of the four basic tasks of an effective technical communicator?",
+     "answer": "Memorize company slogans",
+     "wrong": [
+      "Deliver information readers can use",
+      "Weigh the ethical issues",
+      "Practice good teamwork"
+     ],
+     "explain": "The four tasks: deliver usable information, use persuasive reasoning, weigh ethical issues, practice good teamwork."
+    },
+    {
+     "type": "mcq",
+     "id": "ch1_7",
+     "prompt": "How many basic tasks does an effective technical communicator perform, according to the slides?",
+     "answer": "Four",
+     "wrong": [
+      "Two",
+      "Three",
+      "Five"
+     ],
+     "explain": "Four: deliver information, use persuasive reasoning, weigh ethical issues, practice teamwork."
+    },
+    {
+     "type": "mcq",
+     "id": "ch1_8",
+     "prompt": "The three purposes of technical communication",
+     "answer": "sometimes overlap",
+     "wrong": [
+      "never overlap",
+      "apply only to letters",
+      "apply only to digital documents"
+     ],
+     "explain": "The slides say they sometimes overlap."
+    }
+   ]
+  },
+  {
+   "id": "e_ch2",
+   "title": "Ch. 2 · Specific Audiences",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "ch2_1",
+     "prompt": "The people who will use the document directly are the",
+     "answer": "primary audience",
+     "wrong": [
+      "secondary audience",
+      "sponsors only",
+      "reviewers only"
+     ],
+     "explain": "Primary audience = the main users of the document."
+    },
+    {
+     "type": "mcq",
+     "id": "ch2_2",
+     "prompt": "A manager who must approve a project based on your report but will not use it day to day belongs to the",
+     "answer": "secondary audience",
+     "wrong": [
+      "primary audience",
+      "highly technical audience",
+      "none of the audiences"
+     ],
+     "explain": "Secondary readers advise decision makers, support the project, or are affected by the document."
+    },
+    {
+     "type": "mcq",
+     "id": "ch2_3",
+     "prompt": "An instruction manual's main purpose is to instruct. Its extra aim of promoting the product is its",
+     "answer": "secondary purpose",
+     "wrong": [
+      "primary purpose",
+      "primary audience",
+      "secondary audience"
+     ],
+     "explain": "Primary purpose = main purpose; secondary purpose = what else the document does."
+    },
+    {
+     "type": "mcq",
+     "id": "ch2_4",
+     "prompt": "Which audience wants facts and figures without long explanations?",
+     "answer": "Highly technical",
+     "wrong": [
+      "Nontechnical",
+      "Semitechnical",
+      "General public"
+     ],
+     "explain": "Specialists expect the data they need without long explanations."
+    },
+    {
+     "type": "mcq",
+     "id": "ch2_5",
+     "prompt": "Readers with some technical background but less than experts are",
+     "answer": "semitechnical",
+     "wrong": [
+      "highly technical",
+      "nontechnical",
+      "primary"
+     ],
+     "explain": "Semitechnical = some background, but not as much as the experts."
+    },
+    {
+     "type": "mcq",
+     "id": "ch2_6",
+     "prompt": "Which describes a nontechnical audience?",
+     "answer": "Wants the big picture in everyday language",
+     "wrong": [
+      "Wants only raw data without interpretation",
+      "Enjoys long abstract theory",
+      "Has specialized training"
+     ],
+     "explain": "Laypersons want the big picture and expect technical data translated into everyday language."
+    },
+    {
+     "type": "mcq",
+     "id": "ch2_7",
+     "prompt": "Nontechnical readers are often frustrated by information that is",
+     "answer": "unexplained or uninterpreted",
+     "wrong": [
+      "short",
+      "visual",
+      "written in plain language"
+     ],
+     "explain": "They are bored by excess detail but frustrated by unexplained or uninterpreted information."
+    },
+    {
+     "type": "mcq",
+     "id": "ch2_8",
+     "prompt": "Your document is longer than two pages and the readers have different technical backgrounds. The slides advise you to",
+     "answer": "address the primary readers and add appendices, glossaries or hyperlinks for the secondary readers",
+     "wrong": [
+      "rewrite it three times at different levels",
+      "write for the least informed reader only",
+      "remove all technical content"
+     ],
+     "explain": "For documents over two pages: address primary readers, then provide appendices, glossaries, hyperlinks for secondary readers."
+    },
+    {
+     "type": "mcq",
+     "id": "ch2_9",
+     "prompt": "For a document of one page with readers at different technical levels, the best approach is to",
+     "answer": "rewrite it at different levels for different backgrounds",
+     "wrong": [
+      "add a glossary only",
+      "write it for experts only",
+      "avoid visuals"
+     ],
+     "explain": "Short documents can simply be rewritten for each level."
+    },
+    {
+     "type": "mcq",
+     "id": "st_ch2_1",
+     "prompt": "In Figure 2.2, informed persons need",
+     "answer": "facts and figures explained",
+     "wrong": [
+      "just the facts and figures",
+      "facts explained in the simplest terms",
+      "only the recommendations"
+     ],
+     "explain": "Informed persons → semitechnical → facts and figures explained."
+    },
+    {
+     "type": "mcq",
+     "id": "st_ch2_2",
+     "prompt": "In Figure 2.2, which readers get \"just the facts and figures\"?",
+     "answer": "Experts",
+     "wrong": [
+      "Informed persons",
+      "Laypersons",
+      "Secondary readers"
+     ],
+     "explain": "Experts → highly technical."
+    },
+    {
+     "type": "mcq",
+     "id": "st_ch2_3",
+     "prompt": "Which is one of the three questions in Figure 2.2?",
+     "answer": "How much do these readers need?",
+     "wrong": [
+      "How long should the report be?",
+      "Who paid for the research?",
+      "Which font will they prefer?"
+     ],
+     "explain": "Who will use it, at what level, how much they need."
+    }
+   ]
+  },
+  {
+   "id": "e_ch3",
+   "title": "Ch. 3 · Persuading Your Audience",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "ch3_2",
+     "prompt": "Assuring readers that the information is accurate and the writer is competent is",
+     "answer": "implicit persuasion",
+     "wrong": [
+      "explicit persuasion",
+      "compliance",
+      "internalization"
+     ],
+     "explain": "Implicit persuasion builds trust in accuracy and competence."
+    },
+    {
+     "type": "mcq",
+     "id": "ch3_3",
+     "prompt": "A proposal that tries to win readers over on a controversial issue uses",
+     "answer": "explicit persuasion",
+     "wrong": [
+      "implicit persuasion",
+      "informal outlining",
+      "identification"
+     ],
+     "explain": "Explicit persuasion takes a stand on an issue that is somehow controversial."
+    },
+    {
+     "type": "mcq",
+     "id": "ch3_4",
+     "prompt": "A reader accepts a request only because the boss insists. This is",
+     "answer": "compliance",
+     "wrong": [
+      "identification",
+      "internalization",
+      "relationship"
+     ],
+     "explain": "Compliance = acceptance under pressure."
+    },
+    {
+     "type": "mcq",
+     "id": "ch3_5",
+     "prompt": "A reader agrees because the writer is a friend who would appreciate it. This is",
+     "answer": "identification",
+     "wrong": [
+      "compliance",
+      "internalization",
+      "power"
+     ],
+     "explain": "Identification = acceptance for personal reasons."
+    },
+    {
+     "type": "mcq",
+     "id": "ch3_6",
+     "prompt": "Which level of response is the ideal that writers should aim for?",
+     "answer": "Internalization",
+     "wrong": [
+      "Compliance",
+      "Identification",
+      "Resistance"
+     ],
+     "explain": "Internalization: the argument makes good sense to the reader."
+    },
+    {
+     "type": "mcq",
+     "id": "ch3_7",
+     "prompt": "Which connection strategy matches compliance?",
+     "answer": "Power connection",
+     "wrong": [
+      "Relationship connection",
+      "Rational connection",
+      "Cultural connection"
+     ],
+     "explain": "Power ↔ Compliance."
+    },
+    {
+     "type": "mcq",
+     "id": "ch3_8",
+     "prompt": "Which connection strategy matches identification?",
+     "answer": "Relationship connection",
+     "wrong": [
+      "Power connection",
+      "Rational connection",
+      "Legal connection"
+     ],
+     "explain": "Relationship ↔ Identification."
+    },
+    {
+     "type": "mcq",
+     "id": "ch3_9",
+     "prompt": "Which connection strategy matches internalization?",
+     "answer": "Rational connection",
+     "wrong": [
+      "Power connection",
+      "Relationship connection",
+      "Emotional connection"
+     ],
+     "explain": "Rational ↔ Internalization."
+    },
+    {
+     "type": "mcq",
+     "id": "ch3_10",
+     "prompt": "\"Do it because it makes sense\" is an example of the",
+     "answer": "rational connection",
+     "wrong": [
+      "power connection",
+      "relationship connection",
+      "compliance level"
+     ],
+     "explain": "Rational connection leads to internalization."
+    },
+    {
+     "type": "mcq",
+     "id": "ch3_11",
+     "prompt": "Why do audiences who have already made up their minds resist persuasion?",
+     "answer": "Because of confirmation bias",
+     "wrong": [
+      "Because they are nontechnical",
+      "Because the document is too short",
+      "Because they are secondary readers"
+     ],
+     "explain": "The slides link resistance to confirmation bias."
+    },
+    {
+     "type": "mcq",
+     "id": "st_ch3_1",
+     "prompt": "Which response is described as grudging and often unproductive?",
+     "answer": "Compliance",
+     "wrong": [
+      "Identification",
+      "Internalization",
+      "Implicit persuasion"
+     ],
+     "explain": "Figure 3.2: compliance is grudging."
+    },
+    {
+     "type": "mcq",
+     "id": "st_ch3_2",
+     "prompt": "Which response is described as willing and productive?",
+     "answer": "Identification",
+     "wrong": [
+      "Compliance",
+      "Internalization",
+      "Explicit persuasion"
+     ],
+     "explain": "Figure 3.2: identification is willing and productive; internalization is the ideal."
+    }
+   ]
+  },
+  {
+   "id": "e_ch10",
+   "title": "Ch. 10 · Organizing for Readers",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "ch10_1",
+     "prompt": "Which part of a document announces the writer's viewpoint and previews what follows?",
+     "answer": "The introduction",
+     "wrong": [
+      "The body",
+      "The conclusion",
+      "The appendix"
+     ],
+     "explain": "The introduction attracts attention, announces the viewpoint, and previews."
+    },
+    {
+     "type": "mcq",
+     "id": "ch10_2",
+     "prompt": "In the body of a document, staying focused on the writer's viewpoint creates",
+     "answer": "unity",
+     "wrong": [
+      "coherence",
+      "chunking",
+      "compliance"
+     ],
+     "explain": "Unity = remaining focused on the viewpoint. Coherence = carrying a line of thought throughout."
+    },
+    {
+     "type": "mcq",
+     "id": "ch10_3",
+     "prompt": "Carrying a line of thought through the whole body creates",
+     "answer": "coherence",
+     "wrong": [
+      "unity",
+      "storyboarding",
+      "notation"
+     ],
+     "explain": "Coherence = a connected line of thought; unity = one focus."
+    },
+    {
+     "type": "mcq",
+     "id": "ch10_4",
+     "prompt": "Which is NOT something a conclusion can do?",
+     "answer": "Introduce a brand-new, unrelated topic",
+     "wrong": [
+      "Re-emphasize key points",
+      "Predict an outcome",
+      "Suggest further study"
+     ],
+     "explain": "Conclusions re-emphasize, take a position, predict, offer a solution, or suggest further study."
+    },
+    {
+     "type": "mcq",
+     "id": "ch10_5",
+     "prompt": "An outline kept in your head or jotted as a short list is a(n)",
+     "answer": "informal outline",
+     "wrong": [
+      "formal outline",
+      "storyboard",
+      "decimal outline"
+     ],
+     "explain": "Informal outline = mental or jotted list. Formal = detailed, for longer documents."
+    },
+    {
+     "type": "mcq",
+     "id": "ch10_6",
+     "prompt": "When is a formal outline needed?",
+     "answer": "For longer documents, to check that ideas flow logically",
+     "wrong": [
+      "For every email",
+      "Only for letters",
+      "Only when a team is not involved"
+     ],
+     "explain": "A simple list becomes insufficient in longer documents."
+    },
+    {
+     "type": "mcq",
+     "id": "ch10_7",
+     "prompt": "In alphanumeric notation, major topics are marked with",
+     "answer": "capital letters (A, B, C)",
+     "wrong": [
+      "Roman numerals",
+      "lowercase letters",
+      "decimal numbers"
+     ],
+     "explain": "I, II, III for intro/body/conclusion; A, B, C for major topics; 1, 2, 3 for subtopics; a, b, c for minor topics."
+    },
+    {
+     "type": "mcq",
+     "id": "ch10_8",
+     "prompt": "In alphanumeric notation, minor topics are marked with",
+     "answer": "lowercase letters (a, b, c)",
+     "wrong": [
+      "Arabic numbers",
+      "capital letters",
+      "Roman numerals"
+     ],
+     "explain": "Minor topics use lowercase letters."
+    },
+    {
+     "type": "mcq",
+     "id": "ch10_9",
+     "prompt": "Roman numerals (I, II, III) in an alphanumeric outline label the",
+     "answer": "introduction, body and conclusion",
+     "wrong": [
+      "minor topics",
+      "subtopics",
+      "storyboard modules"
+     ],
+     "explain": "Roman numerals are used for the three main parts."
+    },
+    {
+     "type": "mcq",
+     "id": "ch10_10",
+     "prompt": "Which outline uses numbers only, separated by decimal points?",
+     "answer": "Decimal notation",
+     "wrong": [
+      "Alphanumeric notation",
+      "A storyboard",
+      "Chunking"
+     ],
+     "explain": "Decimal notation, for example 2.1.3."
+    },
+    {
+     "type": "mcq",
+     "id": "ch10_11",
+     "prompt": "In decimal notation the introduction, body and conclusion are numbered",
+     "answer": "1.0, 2.0, 3.0",
+     "wrong": [
+      "I, II, III",
+      "A, B, C",
+      "1, 2, 3 with brackets"
+     ],
+     "explain": "They use a section number and a zero."
+    },
+    {
+     "type": "mcq",
+     "id": "ch10_12",
+     "prompt": "A sketch of the finished document that maps out each section topic by topic is a",
+     "answer": "storyboard",
+     "wrong": [
+      "formal outline",
+      "chunk",
+      "paraphrase"
+     ],
+     "explain": "A storyboard is more specific and visual than an outline."
+    }
+   ]
+  },
+  {
+   "id": "e_ch19",
+   "title": "Ch. 19 · Instructions & Procedures",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "ch19_1",
+     "prompt": "A new employee has never used a label printer and needs step-by-step guidance. This calls for",
+     "answer": "instructions",
+     "wrong": [
+      "procedures",
+      "a formal report",
+      "meeting minutes"
+     ],
+     "explain": "Instructions show an uninitiated person how to perform a task."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_2",
+     "prompt": "A company requires every nurse on a ward to follow the same steps when handling a medication error. This calls for",
+     "answer": "a procedure",
+     "wrong": [
+      "a persuasive letter",
+      "an informal outline",
+      "a descriptive abstract"
+     ],
+     "explain": "Procedures ensure all members of a group follow the same steps."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_3",
+     "prompt": "Which statement about procedures is correct?",
+     "answer": "They give rules and guidance to people who usually already know how to do the task",
+     "wrong": [
+      "They teach complete beginners from scratch",
+      "They never involve steps",
+      "They are always numbered"
+     ],
+     "explain": "Procedures target people who usually know the task but must follow accepted practice."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_4",
+     "prompt": "Steps in a procedure may not need numbers when",
+     "answer": "the steps need not be performed in a sequence",
+     "wrong": [
+      "the audience is nontechnical",
+      "the title is limiting",
+      "the procedure is short"
+     ],
+     "explain": "Numbering depends on whether the steps must be performed in sequence."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_5",
+     "prompt": "Which is a common format for instructional documents?",
+     "answer": "Quick reference materials",
+     "wrong": [
+      "Executive abstracts",
+      "Peer review reports",
+      "Claim letters"
+     ],
+     "explain": "Common formats: manuals, quick reference materials, assembly guides."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_6",
+     "prompt": "How many key elements do the slides list for effective instructions?",
+     "answer": "Nine",
+     "wrong": [
+      "Four",
+      "Six",
+      "Seven"
+     ],
+     "explain": "Title, content, visuals, detail level, ordered steps, notes and hazard notices, readability, design, introduction-body-conclusion structure."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_7",
+     "prompt": "Steps in instructions are almost always arranged in",
+     "answer": "chronological order",
+     "wrong": [
+      "alphabetical order",
+      "order of cost",
+      "random order"
+     ],
+     "explain": "Logically ordered, almost always chronological."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_8",
+     "prompt": "A notice that clarifies a point or describes an option is a",
+     "answer": "Note",
+     "wrong": [
+      "Caution",
+      "Warning",
+      "Danger"
+     ],
+     "explain": "Note = clarifies a point, emphasizes vital information, or describes options."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_9",
+     "prompt": "A notice that prevents a mistake that could damage equipment is a",
+     "answer": "Caution",
+     "wrong": [
+      "Note",
+      "Warning",
+      "Danger"
+     ],
+     "explain": "Caution = possible mistakes leading to injury or equipment damage."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_10",
+     "prompt": "A notice that alerts users to a potential hazard to life or limb is a",
+     "answer": "Warning",
+     "wrong": [
+      "Caution",
+      "Note",
+      "Danger"
+     ],
+     "explain": "Warning = potential hazard to life or limb."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_11",
+     "prompt": "A notice that identifies an immediate hazard to life or limb is a",
+     "answer": "Danger",
+     "wrong": [
+      "Warning",
+      "Caution",
+      "Note"
+     ],
+     "explain": "Danger = immediate hazard. The difference from Warning is \"immediate\" vs \"potential\"."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_12",
+     "prompt": "Which instruction sentence follows the readability rules?",
+     "answer": "Press the Start button.",
+     "wrong": [
+      "The Start button should be pressed by the user.",
+      "It is recommended that one presses Start.",
+      "Do not fail to avoid pressing Start."
+     ],
+     "explain": "Direct address, active voice, imperative mood, affirmative phrasing."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_13",
+     "prompt": "Which is an example of affirmative phrasing?",
+     "answer": "Keep the lid closed.",
+     "wrong": [
+      "Do not leave the lid open.",
+      "Never forget to close the lid.",
+      "The lid should not stay open."
+     ],
+     "explain": "Say what to do rather than what not to do."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_14",
+     "prompt": "Words such as \"first\", \"next\" and \"then\" in instructions are",
+     "answer": "transitions that mark time and sequence",
+     "wrong": [
+      "hazard notices",
+      "visuals",
+      "headings"
+     ],
+     "explain": "Transitions mark time and sequence for readers."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_15",
+     "prompt": "Why must instructions be readable on the first reading?",
+     "answer": "People want to take immediate action",
+     "wrong": [
+      "Instructions are always short",
+      "Readers are always experts",
+      "They are never reread"
+     ],
+     "explain": "Readers act as they read, so they need to understand immediately."
+    },
+    {
+     "type": "mcq",
+     "id": "ch19_16",
+     "prompt": "Help that is part of the software and gives quick answers in short chunks is",
+     "answer": "context-sensitive help",
+     "wrong": [
+      "an online user manual",
+      "a formal outline",
+      "an assembly guide"
+     ],
+     "explain": "Context-sensitive: the information is provided in the context of what the person is doing."
+    }
+   ]
+  },
+  {
+   "id": "e_ch7",
+   "title": "Ch. 7 · The Research Process",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "ch7_1",
+     "prompt": "Which is one of the three essential approaches to research?",
+     "answer": "Explore a balance of views",
+     "wrong": [
+      "Rely on a single source",
+      "Start with primary research only",
+      "Avoid defining your topic"
+     ],
+     "explain": "Ask the right questions, explore a balance of views, achieve adequate depth."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_2",
+     "prompt": "Asking the right questions helps you",
+     "answer": "define and refine your topic",
+     "wrong": [
+      "avoid sources",
+      "skip secondary research",
+      "shorten the report"
+     ],
+     "explain": "Define and refine your topic by asking the right questions."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_3",
+     "prompt": "Publications from the popular media for general readers sit at the",
+     "answer": "surface level",
+     "wrong": [
+      "moderate level",
+      "deepest level",
+      "primary level"
+     ],
+     "explain": "Surface level = popular media."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_4",
+     "prompt": "Trade, business and technical publications sit at the",
+     "answer": "moderate level",
+     "wrong": [
+      "surface level",
+      "deepest level",
+      "secondary level"
+     ],
+     "explain": "Moderate level = trade, business, technical publications."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_5",
+     "prompt": "Specialized literature for practicing professionals sits at the",
+     "answer": "deepest level",
+     "wrong": [
+      "surface level",
+      "moderate level",
+      "popular level"
+     ],
+     "explain": "Deepest level = specialized literature."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_6",
+     "prompt": "Conducting interviews and surveys is",
+     "answer": "primary research",
+     "wrong": [
+      "secondary research",
+      "a formal outline",
+      "peer review"
+     ],
+     "explain": "Primary research = getting information directly from the source."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_7",
+     "prompt": "Reading what other researchers have compiled in books and articles is",
+     "answer": "secondary research",
+     "wrong": [
+      "primary research",
+      "observation",
+      "an experiment"
+     ],
+     "explain": "Secondary research = secondhand information."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_8",
+     "prompt": "The recommended workflow is to",
+     "answer": "start with secondary research, then expand with primary research",
+     "wrong": [
+      "start with primary research, then stop",
+      "use only secondary research",
+      "use only surveys"
+     ],
+     "explain": "Start with secondary, then add credibility with primary research."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_9",
+     "prompt": "A letter or email to an expert to clarify information you already have is a(n)",
+     "answer": "unsolicited inquiry",
+     "wrong": [
+      "informational interview",
+      "questionnaire",
+      "experiment"
+     ],
+     "explain": "Unsolicited inquiries: letters, calls, emails to experts."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_10",
+     "prompt": "Spending time with an expert and asking pertinent questions to get highly original information is a(n)",
+     "answer": "informational interview",
+     "wrong": [
+      "unsolicited inquiry",
+      "survey",
+      "observation"
+     ],
+     "explain": "Informational interviews yield highly original information."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_11",
+     "prompt": "A caution about informational interviews is that",
+     "answer": "expert opinion can be biased or inaccurate",
+     "wrong": [
+      "experts never reply",
+      "they only work online",
+      "they cannot be quoted"
+     ],
+     "explain": "The slides warn that expert opinion can be biased or inaccurate too."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_14",
+     "prompt": "A student finds the best-known newspapers on a topic and stops. In terms of depth, this research is",
+     "answer": "only at the surface level",
+     "wrong": [
+      "at the deepest level",
+      "primary research",
+      "complete and balanced"
+     ],
+     "explain": "Popular media is the surface level; more depth is needed."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_15",
+     "prompt": "Which is a procedural stage of research?",
+     "answer": "Recording your findings",
+     "wrong": [
+      "Evaluating your findings",
+      "Exploring a balance of views",
+      "Asking the right questions"
+     ],
+     "explain": "Procedural: search, record, document, write."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_16",
+     "prompt": "Which is a critical-thinking stage of research?",
+     "answer": "Interpreting your findings",
+     "wrong": [
+      "Documenting your sources",
+      "Writing the document",
+      "Searching for information"
+     ],
+     "explain": "Critical thinking: ask, explore, deepen, evaluate, interpret."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_17",
+     "prompt": "What is the FIRST procedural stage?",
+     "answer": "Searching for information",
+     "wrong": [
+      "Asking the right questions",
+      "Recording your findings",
+      "Writing the document"
+     ],
+     "explain": "Asking questions is the first critical-thinking stage, not a procedural one."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_18",
+     "prompt": "What is the FIRST critical-thinking stage?",
+     "answer": "Asking the right questions",
+     "wrong": [
+      "Searching for information",
+      "Evaluating your findings",
+      "Exploring a balance of views"
+     ],
+     "explain": "Searching is the first procedural stage."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_19",
+     "prompt": "In the procedural stages, what comes just before writing the document?",
+     "answer": "Documenting your sources",
+     "wrong": [
+      "Interpreting your findings",
+      "Searching for information",
+      "Recording your findings"
+     ],
+     "explain": "Search, record, document, write."
+    },
+    {
+     "type": "mcq",
+     "id": "ch7_20",
+     "prompt": "In the critical-thinking stages, what comes right after evaluating your findings?",
+     "answer": "Interpreting your findings",
+     "wrong": [
+      "Recording your findings",
+      "Achieving adequate depth",
+      "Documenting your sources"
+     ],
+     "explain": "Ask, explore, deepen, evaluate, interpret."
+    }
+   ]
+  },
+  {
+   "id": "e_ch8",
+   "title": "Ch. 8 · Evaluating & Interpreting Information",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "ch8_1",
+     "prompt": "Generalizing from limited evidence is",
+     "answer": "faulty generalization",
+     "wrong": [
+      "faulty causal reasoning",
+      "a bogus ranking",
+      "sanitized statistics"
+     ],
+     "explain": "Faulty generalization = generalizing on the basis of limited evidence."
+    },
+    {
+     "type": "mcq",
+     "id": "ch8_2",
+     "prompt": "Concluding that a new mascot caused sales to rise, when two other things changed at the same time, is",
+     "answer": "faulty causal reasoning",
+     "wrong": [
+      "faulty generalization",
+      "an undefined average",
+      "hard evidence"
+     ],
+     "explain": "Confusing or distorting why one thing caused another."
+    },
+    {
+     "type": "mcq",
+     "id": "ch8_3",
+     "prompt": "A report leaves out the two worst sales years to show an upward trend. This is",
+     "answer": "sanitized statistics",
+     "wrong": [
+      "meaningless statistics",
+      "bogus rankings",
+      "distorted percentages"
+     ],
+     "explain": "Sanitized = manipulated or selectively omitted numbers."
+    },
+    {
+     "type": "mcq",
+     "id": "ch8_4",
+     "prompt": "An advert claims the detergent \"makes laundry 10 percent brighter\". This is",
+     "answer": "meaningless statistics",
+     "wrong": [
+      "sanitized statistics",
+      "undefined averages",
+      "biased meta-analysis"
+     ],
+     "explain": "Brightness is not objectively quantifiable."
+    },
+    {
+     "type": "mcq",
+     "id": "ch8_5",
+     "prompt": "A report says \"the average salary is 80,000\" without saying which average. This is",
+     "answer": "an undefined average",
+     "wrong": [
+      "a bogus ranking",
+      "misleading terminology",
+      "sanitized statistics"
+     ],
+     "explain": "Mean, median and mode can differ greatly."
+    },
+    {
+     "type": "mcq",
+     "id": "ch8_6",
+     "prompt": "A car is called \"number one selling car in America\", but its sales figures include huge fleet discounts to rental firms. This is a",
+     "answer": "bogus ranking",
+     "wrong": [
+      "distorted percentage",
+      "undefined average",
+      "meaningless statistic"
+     ],
+     "explain": "Items compared on ill-defined or hidden criteria."
+    },
+    {
+     "type": "mcq",
+     "id": "ch8_7",
+     "prompt": "\"Seventy-five percent prefer our brand\" when only four people were surveyed is a",
+     "answer": "distorted percentage figure",
+     "wrong": [
+      "bogus ranking",
+      "biased meta-analysis",
+      "sanitized statistic"
+     ],
+     "explain": "Percentages that are not valid or ignore sample size and margin of error."
+    },
+    {
+     "type": "mcq",
+     "id": "ch8_8",
+     "prompt": "A writer cites only the studies that support their own view. This is",
+     "answer": "biased meta-analysis",
+     "wrong": [
+      "faulty causal reasoning",
+      "misleading terminology",
+      "a meaningless statistic"
+     ],
+     "explain": "Using only findings from other studies that support your own bias."
+    },
+    {
+     "type": "mcq",
+     "id": "ch8_9",
+     "prompt": "A \"50 percent survival rate\" that counts five years alive across all cancers, mild and severe, is",
+     "answer": "misleading terminology",
+     "wrong": [
+      "sanitized statistics",
+      "distorted percentage",
+      "bogus ranking"
+     ],
+     "explain": "Technical terms hide the real meaning from laypersons."
+    },
+    {
+     "type": "mcq",
+     "id": "ch8_10",
+     "prompt": "How many statistical errors does the course list?",
+     "answer": "Seven",
+     "wrong": [
+      "Four",
+      "Five",
+      "Nine"
+     ],
+     "explain": "Sanitized, meaningless, undefined averages, bogus rankings, distorted percentages, biased meta-analysis, misleading terminology."
+    },
+    {
+     "type": "mcq",
+     "id": "ch8_11",
+     "prompt": "Which question helps you spot faulty causal reasoning?",
+     "answer": "Did X possibly, probably or definitely cause Y?",
+     "wrong": [
+      "How much can we generalize?",
+      "Are these numbers accurate?",
+      "Who funded the study?"
+     ],
+     "explain": "Each type of faulty reasoning has its own check question."
+    },
+    {
+     "type": "mcq",
+     "id": "ch8_20",
+     "prompt": "After two users praise a new app, a writer concludes that the app is a success. This is a",
+     "answer": "hasty generalization",
+     "wrong": [
+      "bogus ranking",
+      "biased meta-analysis",
+      "undefined average"
+     ],
+     "explain": "A conclusion from too little evidence is hasty."
+    },
+    {
+     "type": "mcq",
+     "id": "ch8_21",
+     "prompt": "A study of one company finds remote work helped. The report says \"Remote work always helps every company.\" This is an",
+     "answer": "overstated generalization",
+     "wrong": [
+      "undefined average",
+      "unsolicited inquiry",
+      "informative abstract"
+     ],
+     "explain": "The claim goes further than the evidence allows."
+    },
+    {
+     "type": "mcq",
+     "id": "st_ch8_1",
+     "prompt": "Which word is a qualifier that keeps a generalization honest?",
+     "answer": "usually",
+     "wrong": [
+      "always",
+      "certainly",
+      "every"
+     ],
+     "explain": "Qualifiers: usually, often, sometimes, probably, possibly, some."
+    },
+    {
+     "type": "mcq",
+     "id": "st_ch8_2",
+     "prompt": "Which question helps you check a statistical analysis?",
+     "answer": "Are these numbers really accurate?",
+     "wrong": [
+      "How much can we generalize?",
+      "Did X definitely cause Y?",
+      "Who is the primary audience?"
+     ],
+     "explain": "p. 110."
+    },
+    {
+     "type": "mcq",
+     "id": "st_ch8_3",
+     "prompt": "In a causal analysis report, the conclusion should",
+     "answer": "identify the definite or immediate causes",
+     "wrong": [
+      "list every possible cause again",
+      "introduce causes not yet examined",
+      "rule out all the probable causes"
+     ],
+     "explain": "Figure 8.3: all possible, then most probable, then definite."
+    }
+   ]
+  },
+  {
+   "id": "e_ch9",
+   "title": "Ch. 9 · Summarizing Information",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "ch9_1",
+     "prompt": "Which is NOT something readers expect from a summary?",
+     "answer": "Every detail and example of the original",
+     "wrong": [
+      "Accuracy",
+      "Completeness of main ideas",
+      "Conciseness"
+     ],
+     "explain": "A summary leaves out details and examples."
+    },
+    {
+     "type": "mcq",
+     "id": "ch9_2",
+     "prompt": "A summary that can be read in a few minutes at most meets the expectation of",
+     "answer": "conciseness",
+     "wrong": [
+      "accuracy",
+      "completeness",
+      "persuasion"
+     ],
+     "explain": "Conciseness: readable in a few minutes at most."
+    },
+    {
+     "type": "mcq",
+     "id": "ch9_3",
+     "prompt": "Which summary appears at the beginning of the conclusion of a long report?",
+     "answer": "Closing summary",
+     "wrong": [
+      "Informative abstract",
+      "Descriptive abstract",
+      "Executive abstract"
+     ],
+     "explain": "Closing = at the close, to review the major findings."
+    },
+    {
+     "type": "mcq",
+     "id": "ch9_4",
+     "prompt": "Which summary appears just after the title page and condenses the whole report with need, methods, findings, conclusions and recommendations?",
+     "answer": "Informative abstract",
+     "wrong": [
+      "Closing summary",
+      "Descriptive abstract",
+      "Executive abstract"
+     ],
+     "explain": "Informative abstract condenses the full report."
+    },
+    {
+     "type": "mcq",
+     "id": "ch9_5",
+     "prompt": "Which summary only describes what the report covers, without giving its main points?",
+     "answer": "Descriptive abstract",
+     "wrong": [
+      "Informative abstract",
+      "Executive abstract",
+      "Closing summary"
+     ],
+     "explain": "Descriptive = describes only. Example: \"This report provides conclusions and recommendations on grammar checking software.\""
+    },
+    {
+     "type": "mcq",
+     "id": "ch9_6",
+     "prompt": "Which summary is aimed at decision makers to motivate them to act?",
+     "answer": "Executive abstract",
+     "wrong": [
+      "Descriptive abstract",
+      "Closing summary",
+      "Informative abstract"
+     ],
+     "explain": "Executive abstract: issue, findings, meaning, recommendations."
+    },
+    {
+     "type": "mcq",
+     "id": "ch9_7",
+     "prompt": "An executive abstract answers four questions. Which is one of them?",
+     "answer": "What should be done?",
+     "wrong": [
+      "Who wrote the report?",
+      "How long is the report?",
+      "Which fonts were used?"
+     ],
+     "explain": "Issue? Found? Mean? Should be done?"
+    },
+    {
+     "type": "mcq",
+     "id": "ch9_8",
+     "prompt": "\"This report presents our findings on grammar-checking software.\" gives no results. This is a",
+     "answer": "descriptive abstract",
+     "wrong": [
+      "informative abstract",
+      "executive abstract",
+      "closing summary"
+     ],
+     "explain": "It only says what the report covers."
+    },
+    {
+     "type": "mcq",
+     "id": "ch9_9",
+     "prompt": "A one-page summary at the very start of a 60-page report for senior managers, ending with recommendations to act, is an",
+     "answer": "executive abstract",
+     "wrong": [
+      "closing summary",
+      "descriptive abstract",
+      "index"
+     ],
+     "explain": "Aimed at decision makers; replaces the report for many readers."
+    },
+    {
+     "type": "mcq",
+     "id": "ch9_10",
+     "prompt": "A paragraph that opens the conclusion section and reminds readers of the earlier main findings is a",
+     "answer": "closing summary",
+     "wrong": [
+      "executive abstract",
+      "descriptive abstract",
+      "informative abstract"
+     ],
+     "explain": "Closing summary location: start of the conclusion."
+    },
+    {
+     "type": "mcq",
+     "id": "ch9_11",
+     "prompt": "Which abstract gives the research method and main findings?",
+     "answer": "Informative abstract",
+     "wrong": [
+      "Descriptive abstract",
+      "Closing summary",
+      "Table of contents"
+     ],
+     "explain": "Informative abstracts include need, methods, facts, findings, conclusions and recommendations."
+    },
+    {
+     "type": "mcq",
+     "id": "st_ch9_1",
+     "prompt": "The executive abstract is a special type of",
+     "answer": "informative abstract",
+     "wrong": [
+      "descriptive abstract",
+      "closing summary",
+      "letter of transmittal"
+     ],
+     "explain": "p. 122."
+    },
+    {
+     "type": "mcq",
+     "id": "st_ch9_2",
+     "prompt": "Which summary condenses what the document contains, not only what it covers?",
+     "answer": "Informative abstract",
+     "wrong": [
+      "Descriptive abstract",
+      "Table of contents",
+      "Subject line"
+     ],
+     "explain": "Informative = contains; descriptive = covers."
+    }
+   ]
+  },
+  {
+   "id": "e_visuals",
+   "title": "Graphs, Tables & Processes",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "vis1_1",
+     "prompt": "Which visual is best for showing a trend over time?",
+     "answer": "Line graph",
+     "wrong": [
+      "Pie chart",
+      "Table",
+      "Map"
+     ],
+     "explain": "Line graph = trends over time."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_2",
+     "prompt": "Which visual is best for showing proportions of a whole?",
+     "answer": "Pie chart",
+     "wrong": [
+      "Line graph",
+      "Diagram",
+      "Table"
+     ],
+     "explain": "Pie chart = proportions of a whole."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_3",
+     "prompt": "Which visual displays exact values?",
+     "answer": "Table",
+     "wrong": [
+      "Pie chart",
+      "Diagram",
+      "Map"
+     ],
+     "explain": "Table = exact values."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_4",
+     "prompt": "Which visual shows location?",
+     "answer": "Map",
+     "wrong": [
+      "Bar chart",
+      "Table",
+      "Diagram"
+     ],
+     "explain": "Map = location."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_5",
+     "prompt": "Which visual shows how something works?",
+     "answer": "Diagram",
+     "wrong": [
+      "Bar chart",
+      "Map",
+      "Pie chart"
+     ],
+     "explain": "Diagrams show function or how something works."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_6",
+     "prompt": "Which visual compares discrete values?",
+     "answer": "Bar chart",
+     "wrong": [
+      "Line graph",
+      "Map",
+      "Pie chart"
+     ],
+     "explain": "Bar chart = compares discrete values."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_7",
+     "prompt": "On a line graph, the horizontal axis usually represents",
+     "answer": "increments of time",
+     "wrong": [
+      "amounts",
+      "percentages",
+      "labels only"
+     ],
+     "explain": "Vertical = amounts; horizontal = time."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_8",
+     "prompt": "A line graph with one relationship and one line is",
+     "answer": "simple",
+     "wrong": [
+      "multiline",
+      "stacked",
+      "horizontal"
+     ],
+     "explain": "Simple = one relationship, one line."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_9",
+     "prompt": "Why is a horizontal bar chart used?",
+     "answer": "It handles a large series of bars in order and leaves room for category labels",
+     "wrong": [
+      "It always shows percentages",
+      "It replaces tables",
+      "It shows time trends better"
+     ],
+     "explain": "Good for a large series of bars in increasing or decreasing order, with room to label."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_10",
+     "prompt": "A bar chart that shows how much each data set contributes to the whole is",
+     "answer": "stacked",
+     "wrong": [
+      "simple",
+      "multiple",
+      "horizontal"
+     ],
+     "explain": "Stacked bar chart; keep it to four or five data sets."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_11",
+     "prompt": "A multiple-bar graph should show about",
+     "answer": "three data sets or fewer",
+     "wrong": [
+      "ten data sets",
+      "one pie slice",
+      "five line graphs"
+     ],
+     "explain": "Use a key and keep it to three data sets or fewer."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_12",
+     "prompt": "In a pie chart the slices must",
+     "answer": "add up to 100 percent",
+     "wrong": [
+      "be equal in size",
+      "be labelled vertically",
+      "show only whole numbers"
+     ],
+     "explain": "The parts must add up to 100 percent; labels horizontal."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_13",
+     "prompt": "A table title is placed",
+     "answer": "above the table",
+     "wrong": [
+      "below the table",
+      "at the side",
+      "in the footnote only"
+     ],
+     "explain": "Table title ABOVE; figure title BELOW."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_14",
+     "prompt": "A figure title is placed",
+     "answer": "below the figure",
+     "wrong": [
+      "above the figure",
+      "in the legend only",
+      "nowhere"
+     ],
+     "explain": "Figure title BELOW."
+    },
+    {
+     "type": "mcq",
+     "id": "vis1_15",
+     "prompt": "The word \"figure\" is used for all of these EXCEPT",
+     "answer": "tables",
+     "wrong": [
+      "maps",
+      "graphs",
+      "charts"
+     ],
+     "explain": "Figure covers maps, charts and graphs, but not tables."
+    },
+    {
+     "type": "mcq",
+     "id": "vis2_1",
+     "prompt": "Which phrase describes no change?",
+     "answer": "The figure stayed steady.",
+     "wrong": [
+      "Sales climbed sharply.",
+      "Revenue dropped slightly.",
+      "Output peaked in June."
+     ],
+     "explain": "No change: remain stable or constant, stay steady, level off, flatten out."
+    },
+    {
+     "type": "mcq",
+     "id": "vis2_2",
+     "prompt": "Which verb means the same as \"increase\"?",
+     "answer": "climb",
+     "wrong": [
+      "decline",
+      "level off",
+      "flatten out"
+     ],
+     "explain": "Increase verbs: grow, rise, increase, climb."
+    },
+    {
+     "type": "mcq",
+     "id": "vis2_3",
+     "prompt": "Which verb means the same as \"decrease\"?",
+     "answer": "fall",
+     "wrong": [
+      "rise",
+      "grow",
+      "remain constant"
+     ],
+     "explain": "Decrease verbs: drop, fall, decrease, decline."
+    },
+    {
+     "type": "mcq",
+     "id": "vis2_4",
+     "prompt": "The highest point on a graph is called the",
+     "answer": "peak",
+     "wrong": [
+      "trough",
+      "plateau",
+      "axis"
+     ],
+     "explain": "Peak = highest point."
+    },
+    {
+     "type": "mcq",
+     "id": "vis2_5",
+     "prompt": "The lowest point on a graph is called the",
+     "answer": "trough",
+     "wrong": [
+      "peak",
+      "plateau",
+      "key"
+     ],
+     "explain": "Trough = lowest point."
+    },
+    {
+     "type": "mcq",
+     "id": "vis2_6",
+     "prompt": "A flat stretch where the value stays high and level is a",
+     "answer": "plateau",
+     "wrong": [
+      "trough",
+      "peak",
+      "caption"
+     ],
+     "explain": "Plateau = levelled-off stage."
+    },
+    {
+     "type": "mcq",
+     "id": "vis2_7",
+     "prompt": "Which is an adverb of change?",
+     "answer": "sharply",
+     "wrong": [
+      "sharp",
+      "a sharp decrease",
+      "peak"
+     ],
+     "explain": "Adverbs: slightly, gradually, steadily, sharply (sharp is an adjective)."
+    },
+    {
+     "type": "mcq",
+     "id": "vis2_8",
+     "prompt": "Which sentence uses an adjective + noun correctly?",
+     "answer": "There was a gradual fall in sales.",
+     "wrong": [
+      "Sales fell gradual.",
+      "Sales gradually fall of.",
+      "A gradually fall happened."
+     ],
+     "explain": "Adjective + noun: a gradual fall."
+    },
+    {
+     "type": "mcq",
+     "id": "vis2_9",
+     "prompt": "Which verb is commonly used to introduce a graph?",
+     "answer": "illustrates",
+     "wrong": [
+      "peaks",
+      "levels off",
+      "drops"
+     ],
+     "explain": "Introduce visuals with shows, illustrates, displays."
+    },
+    {
+     "type": "mcq",
+     "id": "vis2_10",
+     "prompt": "Which is \"no change\" vocabulary?",
+     "answer": "level off",
+     "wrong": [
+      "soar",
+      "plunge",
+      "peak"
+     ],
+     "explain": "Level off, remain stable, stay steady, flatten out."
+    },
+    {
+     "type": "mcq",
+     "id": "vis3_1",
+     "prompt": "The first task in describing a graph is to",
+     "answer": "introduce the graph by paraphrasing its title and giving the time frame",
+     "wrong": [
+      "give every exact value",
+      "list the table rows",
+      "state your personal opinion"
+     ],
+     "explain": "Introduce: subject, paraphrase the title, include the time frame."
+    },
+    {
+     "type": "mcq",
+     "id": "vis3_2",
+     "prompt": "The overview of a graph should",
+     "answer": "state the main trends without detailed data",
+     "wrong": [
+      "list all the figures",
+      "repeat the title exactly",
+      "give a recommendation"
+     ],
+     "explain": "Overview = overall trend; no exact data."
+    },
+    {
+     "type": "mcq",
+     "id": "vis3_3",
+     "prompt": "The detail paragraphs of a graph description should",
+     "answer": "refer to the data and group it by patterns",
+     "wrong": [
+      "avoid numbers",
+      "repeat the overview",
+      "describe only one line"
+     ],
+     "explain": "You must make reference to the data and group it where there are patterns."
+    },
+    {
+     "type": "mcq",
+     "id": "vis3_4",
+     "prompt": "When describing a table you should",
+     "answer": "highlight the main points such as the highest and lowest values",
+     "wrong": [
+      "read out every number",
+      "ignore outliers",
+      "skip the introduction"
+     ],
+     "explain": "Do not describe all the data; look for significant data."
+    },
+    {
+     "type": "mcq",
+     "id": "vis3_5",
+     "prompt": "A good way to organize body paragraphs about a table is to",
+     "answer": "group similar data (for example older vs newer networks)",
+     "wrong": [
+      "order them randomly",
+      "use one paragraph per number",
+      "avoid comparisons"
+     ],
+     "explain": "Sort rows into logical groups, one body paragraph per group."
+    },
+    {
+     "type": "mcq",
+     "id": "vis3_6",
+     "prompt": "Which tense describes the table itself?",
+     "answer": "Present: \"The table shows...\"",
+     "wrong": [
+      "Past: \"The table showed...\"",
+      "Future: \"The table will show...\"",
+      "Passive only"
+     ],
+     "explain": "Table itself → present."
+    },
+    {
+     "type": "mcq",
+     "id": "vis3_7",
+     "prompt": "Which tense describes events in a past time period in the data?",
+     "answer": "Past: \"Sales increased in 2020.\"",
+     "wrong": [
+      "Present: \"Sales increase in 2020.\"",
+      "Future",
+      "Imperative"
+     ],
+     "explain": "Time period or events → past tense."
+    },
+    {
+     "type": "mcq",
+     "id": "vis3_8",
+     "prompt": "When is the passive voice appropriate in describing a table?",
+     "answer": "When focusing on a result rather than the action",
+     "wrong": [
+      "Always",
+      "Never",
+      "In the introduction only"
+     ],
+     "explain": "Passive only when focusing on a result, not the action."
+    },
+    {
+     "type": "mcq",
+     "id": "vis3_9",
+     "prompt": "A process that goes from start to finish once is",
+     "answer": "linear",
+     "wrong": [
+      "cyclic",
+      "stacked",
+      "horizontal"
+     ],
+     "explain": "Linear = start to finish. Cyclic = repeats."
+    },
+    {
+     "type": "mcq",
+     "id": "vis3_10",
+     "prompt": "The first thing to do when describing a process diagram is to",
+     "answer": "identify the kind of process (linear or cyclic) and count the steps",
+     "wrong": [
+      "write the conclusion",
+      "describe only the last step",
+      "list the sources"
+     ],
+     "explain": "Identify kind, count steps, categorize, divide into stages."
+    },
+    {
+     "type": "mcq",
+     "id": "vis3_11",
+     "prompt": "In the orange juice process, the animal feed made from solid waste is an example of a",
+     "answer": "by-product",
+     "wrong": [
+      "break in the process",
+      "transport step",
+      "packaging step"
+     ],
+     "explain": "By-product of the process."
+    },
+    {
+     "type": "mcq",
+     "id": "vis3_12",
+     "prompt": "In a process, storage in a warehouse is an example of",
+     "answer": "a break in the process",
+     "wrong": [
+      "a by-product",
+      "a main industrial activity",
+      "transportation"
+     ],
+     "explain": "Storage is a break in the process."
+    },
+    {
+     "type": "mcq",
+     "id": "vis_40",
+     "prompt": "You want to show monthly sales of three products over one year on one graph. Use a",
+     "answer": "multiline line graph",
+     "wrong": [
+      "simple line graph",
+      "pie chart",
+      "simple bar chart"
+     ],
+     "explain": "Several relationships over time need several lines."
+    },
+    {
+     "type": "mcq",
+     "id": "vis_41",
+     "prompt": "You want to show one theme, such as the number of students in each of five colleges. Use a",
+     "answer": "simple bar chart",
+     "wrong": [
+      "multiline line graph",
+      "stacked bar chart",
+      "diagram"
+     ],
+     "explain": "A simple bar chart shows one trend or theme."
+    },
+    {
+     "type": "mcq",
+     "id": "st_vis_1",
+     "prompt": "According to the highlighted model answer, the orange juice process is",
+     "answer": "linear, with 17 steps in three main stages",
+     "wrong": [
+      "cyclic, with 17 steps in three main stages",
+      "linear, with 7 steps in two main stages",
+      "cyclic, with 12 steps in five main stages"
+     ],
+     "explain": "p. 162."
+    },
+    {
+     "type": "mcq",
+     "id": "st_vis_2",
+     "prompt": "The final main stage of the orange juice process produces",
+     "answer": "reconstituted juice",
+     "wrong": [
+      "fresh juice",
+      "concentrated juice",
+      "animal feed"
+     ],
+     "explain": "The concentrate is mixed with water to make reconstituted juice."
+    },
+    {
+     "type": "mcq",
+     "id": "st_vis_3",
+     "prompt": "Where do lists of tables and figures go in a dissertation?",
+     "answer": "After the contents page",
+     "wrong": [
+      "After the reference list",
+      "Before the title page",
+      "At the end of each chapter"
+     ],
+     "explain": "p. 139."
+    }
+   ]
+  },
+  {
+   "id": "e_ch14",
+   "title": "Ch. 14 · Email",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "ch14_1",
+     "prompt": "Which is a reason email is widely used at work?",
+     "answer": "It offers rapid speed and wide reach",
+     "wrong": [
+      "It is always private",
+      "It is more formal than a letter",
+      "It never needs proofreading"
+     ],
+     "explain": "Rapid speed and wide reach, documentation, and use across time zones."
+    },
+    {
+     "type": "mcq",
+     "id": "ch14_2",
+     "prompt": "Email provides organizations with",
+     "answer": "written documentation, an \"electronic trail\"",
+     "wrong": [
+      "guaranteed secrecy",
+      "automatic translation",
+      "legal immunity"
+     ],
+     "explain": "The electronic trail helps track a project or conversation."
+    },
+    {
+     "type": "mcq",
+     "id": "ch14_3",
+     "prompt": "When writing an email you should assume the message will",
+     "answer": "travel far beyond the intended recipient",
+     "wrong": [
+      "be read only by the recipient",
+      "be deleted after reading",
+      "stay inside your department"
+     ],
+     "explain": "Always assume a wide, unintended audience."
+    },
+    {
+     "type": "mcq",
+     "id": "ch14_4",
+     "prompt": "Which header field sends a courtesy copy that the other recipients can see?",
+     "answer": "CC",
+     "wrong": [
+      "BCC",
+      "Subject",
+      "From"
+     ],
+     "explain": "CC = courtesy copy (visible)."
+    },
+    {
+     "type": "mcq",
+     "id": "ch14_5",
+     "prompt": "Which header field sends a copy that other recipients cannot see?",
+     "answer": "BCC",
+     "wrong": [
+      "CC",
+      "To",
+      "Subject"
+     ],
+     "explain": "BCC = blind carbon copy (hidden)."
+    },
+    {
+     "type": "mcq",
+     "id": "ch14_6",
+     "prompt": "What appears at the very end of most workplace emails?",
+     "answer": "A signature block",
+     "wrong": [
+      "A table of contents",
+      "A glossary",
+      "A postscript only"
+     ],
+     "explain": "Name and contact information."
+    },
+    {
+     "type": "mcq",
+     "id": "ch14_7",
+     "prompt": "How should a standard everyday email be formatted?",
+     "answer": "In the default font, with unindented paragraphs",
+     "wrong": [
+      "In a decorative font",
+      "With indented paragraphs",
+      "In all capitals"
+     ],
+     "explain": "Use the default font; do not indent paragraphs."
+    },
+    {
+     "type": "mcq",
+     "id": "ch14_8",
+     "prompt": "The style and tone of a workplace email should be",
+     "answer": "professional and respectful, without blaming",
+     "wrong": [
+      "casual, with many emoticons",
+      "as long as possible",
+      "emotional"
+     ],
+     "explain": "Professional, polite and thoughtful."
+    },
+    {
+     "type": "mcq",
+     "id": "ch14_9",
+     "prompt": "A situation is complicated, sensitive and emotionally charged. The best medium is",
+     "answer": "a face-to-face meeting, phone call or video conference",
+     "wrong": [
+      "a long email",
+      "a text message",
+      "a blog post"
+     ],
+     "explain": "Do not use email for complex or sensitive discussions."
+    },
+    {
+     "type": "mcq",
+     "id": "ch14_10",
+     "prompt": "You should assume workplace emails are",
+     "answer": "permanent and potentially public",
+     "wrong": [
+      "private",
+      "deleted after 30 days",
+      "owned by the sender"
+     ],
+     "explain": "Archived, retrievable years later, and company-owned."
+    },
+    {
+     "type": "mcq",
+     "id": "ch14_11",
+     "prompt": "Who typically owns what you write in a workplace email?",
+     "answer": "The company",
+     "wrong": [
+      "You",
+      "The recipient",
+      "Nobody"
+     ],
+     "explain": "No workplace email is private; it is typically owned by the company."
+    },
+    {
+     "type": "mcq",
+     "id": "ch14_12",
+     "prompt": "A good email subject line is",
+     "answer": "clear",
+     "wrong": [
+      "left blank",
+      "as long as the message",
+      "all capital letters"
+     ],
+     "explain": "Write a clear subject line."
+    },
+    {
+     "type": "mcq",
+     "id": "ch14_13",
+     "prompt": "For an official company announcement about a new policy, the slides suggest considering a",
+     "answer": "formal memo sent as an attachment",
+     "wrong": [
+      "text message",
+      "blog post",
+      "informal letter"
+     ],
+     "explain": "Official communications may be better as a formal memo attachment."
+    },
+    {
+     "type": "mcq",
+     "id": "st_email_1",
+     "prompt": "Which email may properly use visuals, special fonts and hyperlinks?",
+     "answer": "A company newsletter or announcement",
+     "wrong": [
+      "A quick note to one colleague",
+      "A reply confirming a meeting time",
+      "A request for a missing file"
+     ],
+     "explain": "p. 172."
+    },
+    {
+     "type": "mcq",
+     "id": "st_email_2",
+     "prompt": "Because email is read across the globe, you should keep it",
+     "answer": "simple, respectful and professional",
+     "wrong": [
+      "long, detailed and very formal",
+      "casual, humorous and friendly",
+      "short, urgent and in capitals"
+     ],
+     "explain": "p. 174."
+    },
+    {
+     "type": "mcq",
+     "id": "st_email_3",
+     "prompt": "Which of these should you NOT do in a workplace email?",
+     "answer": "Write in ALL CAPS",
+     "wrong": [
+      "Use a clear subject line",
+      "Run the spell check",
+      "End with a signature block"
+     ],
+     "explain": "p. 177."
+    }
+   ]
+  },
+  {
+   "id": "e_memos",
+   "title": "Ch. 15 · Workplace Memos",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "memo_1",
+     "prompt": "How does a memo differ from an email?",
+     "answer": "A memo signals a more official communication",
+     "wrong": [
+      "A memo is always longer",
+      "A memo is never filed",
+      "A memo has no heading"
+     ],
+     "explain": "Memos provide formal written documentation and signal more official communication."
+    },
+    {
+     "type": "mcq",
+     "id": "memo_2",
+     "prompt": "Which is NOT a typical purpose of a memo?",
+     "answer": "Selling a product to a customer outside the company",
+     "wrong": [
+      "Reminding readers about an event",
+      "Giving a directive",
+      "Making a request"
+     ],
+     "explain": "Memos remind, direct, instruct, inform and request; sales to outsiders use letters."
+    },
+    {
+     "type": "mcq",
+     "id": "memo_3",
+     "prompt": "Where does the word \"Memo\" or \"Memorandum\" appear?",
+     "answer": "Centered at the top of the page",
+     "wrong": [
+      "At the bottom, right-aligned",
+      "In the signature",
+      "Only in the subject line"
+     ],
+     "explain": "It is centered at the top."
+    },
+    {
+     "type": "mcq",
+     "id": "memo_4",
+     "prompt": "Where is the heading block (To/From/Date/Subject) placed?",
+     "answer": "Flush with the left margin",
+     "wrong": [
+      "Centered",
+      "Right-aligned",
+      "In the footer"
+     ],
+     "explain": "The heading is flush left."
+    },
+    {
+     "type": "mcq",
+     "id": "memo_5",
+     "prompt": "In a memo heading, the sender's name in the From line is followed by",
+     "answer": "the sender's initials",
+     "wrong": [
+      "a postscript",
+      "an attention line",
+      "the recipient's initials"
+     ],
+     "explain": "Memo From line includes the sender's initials."
+    },
+    {
+     "type": "mcq",
+     "id": "memo_6",
+     "prompt": "Fill in the blank: a memo heading has To, From (with the sender's initials), Date and ____.",
+     "answer": "Subject",
+     "wrong": [
+      "Salutation",
+      "Enclosure",
+      "Postscript"
+     ],
+     "explain": "The four heading items are To, From (+ initials), Date, Subject."
+    },
+    {
+     "type": "mcq",
+     "id": "memo_7",
+     "prompt": "A memo text should focus on",
+     "answer": "a single topic",
+     "wrong": [
+      "as many topics as possible",
+      "only the conclusion",
+      "personal news"
+     ],
+     "explain": "Compact and focused on one topic."
+    },
+    {
+     "type": "mcq",
+     "id": "memo_8",
+     "prompt": "In an email memo, the To, From, Subject and Date fields",
+     "answer": "in the email header take the place of the memo heading",
+     "wrong": [
+      "must be removed",
+      "must be repeated twice",
+      "are optional and never used"
+     ],
+     "explain": "The email header fields replace the memo heading lines."
+    },
+    {
+     "type": "mcq",
+     "id": "memo_9",
+     "prompt": "To stress that an email is a memo, you can",
+     "answer": "repeat the word \"Memo\" and the fields in the body of the email",
+     "wrong": [
+      "attach a letter",
+      "send it by BCC",
+      "avoid a subject line"
+     ],
+     "explain": "You may repeat \"Memo\" and the fields inside the body."
+    },
+    {
+     "type": "mcq",
+     "id": "memo_10",
+     "prompt": "Why do organizations rely on memos?",
+     "answer": "To trace decisions and responsibilities and check commitments",
+     "wrong": [
+      "To avoid written records",
+      "To replace all emails",
+      "To entertain staff"
+     ],
+     "explain": "Formal written documentation about an event or issue."
+    }
+   ]
+  },
+  {
+   "id": "e_letters",
+   "title": "Ch. 15 · Formal & Informal Letters",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "let_1",
+     "prompt": "A letter is more suitable than an email when you need to",
+     "answer": "convey a dignified professional impression or provide an official record",
+     "wrong": [
+      "send a quick reminder to a colleague",
+      "chat informally",
+      "share a file instantly"
+     ],
+     "explain": "Letters are more formal than memos or emails."
+    },
+    {
+     "type": "mcq",
+     "id": "let_2",
+     "prompt": "Which line comes immediately after the inside address in a standard letter?",
+     "answer": "Salutation",
+     "wrong": [
+      "Postscript",
+      "Enclosure notation",
+      "Typist's notation"
+     ],
+     "explain": "Order: heading/date, inside address, salutation, text, closing, signature."
+    },
+    {
+     "type": "mcq",
+     "id": "let_3",
+     "prompt": "A standard salutation begins with \"Dear\" and ends with",
+     "answer": "a colon",
+     "wrong": [
+      "a comma only",
+      "a period",
+      "an exclamation mark"
+     ],
+     "explain": "\"Dear Ms. Hanson:\" ends with a colon."
+    },
+    {
+     "type": "mcq",
+     "id": "let_4",
+     "prompt": "You write to a company and do not know the recipient's name, but you want the Research Department to receive it. Use an",
+     "answer": "attention line",
+     "wrong": [
+      "subject line",
+      "enclosure notation",
+      "postscript"
+     ],
+     "explain": "Attention line: organization, recipient unknown, specific department or position."
+    },
+    {
+     "type": "mcq",
+     "id": "let_5",
+     "prompt": "A subject line in a letter is especially useful when",
+     "answer": "the recipient is not expecting your letter",
+     "wrong": [
+      "the letter is informal",
+      "there is a postscript",
+      "the letter is handwritten"
+     ],
+     "explain": "It is a good way of catching a busy reader's attention."
+    },
+    {
+     "type": "mcq",
+     "id": "let_6",
+     "prompt": "The typist's notation shows",
+     "answer": "the writer's initials in capitals, a slash, and the typist's initials in lowercase",
+     "wrong": [
+      "the typist's full address",
+      "the recipient's initials",
+      "the number of enclosures"
+     ],
+     "explain": "Example: MB/ab."
+    },
+    {
+     "type": "mcq",
+     "id": "let_7",
+     "prompt": "The notation that says \"Enclosure (2)\" shows",
+     "answer": "documents sent in the same envelope",
+     "wrong": [
+      "other people who got copies",
+      "the typist's name",
+      "a postscript"
+     ],
+     "explain": "Enclosure notation states the number of enclosures."
+    },
+    {
+     "type": "mcq",
+     "id": "let_8",
+     "prompt": "\"cc: Office file\" is a",
+     "answer": "copy notation",
+     "wrong": [
+      "enclosure notation",
+      "attention line",
+      "subject line"
+     ],
+     "explain": "Copy notation shows other recipients."
+    },
+    {
+     "type": "mcq",
+     "id": "let_9",
+     "prompt": "A postscript is placed",
+     "answer": "after the signature but before any cc or enclosure notations",
+     "wrong": [
+      "before the inside address",
+      "beside the salutation",
+      "after the enclosure notation"
+     ],
+     "explain": "Postscript sits two lines after the signature, before notations."
+    },
+    {
+     "type": "mcq",
+     "id": "let_10",
+     "prompt": "Why use a postscript?",
+     "answer": "To emphasize a point or add a personal note",
+     "wrong": [
+      "To list enclosures",
+      "To name the typist",
+      "To replace the closing"
+     ],
+     "explain": "Its terminal position can draw attention to a point."
+    },
+    {
+     "type": "mcq",
+     "id": "let_11",
+     "prompt": "A letter written to a friend with a casual tone and no prescribed format is",
+     "answer": "an informal letter",
+     "wrong": [
+      "a formal letter",
+      "a claim letter",
+      "a sales letter"
+     ],
+     "explain": "Informal letters are personal and have no strict format."
+    },
+    {
+     "type": "mcq",
+     "id": "let_12",
+     "prompt": "Which is true of formal letters but NOT of informal letters?",
+     "answer": "A subject line is used and the format is prescribed",
+     "wrong": [
+      "They use a casual tone",
+      "They are written to relatives",
+      "They need no structure"
+     ],
+     "explain": "Informal letters do not need a subject line or a strict format."
+    },
+    {
+     "type": "mcq",
+     "id": "let_13",
+     "prompt": "In block format",
+     "answer": "every line begins at the left margin",
+     "wrong": [
+      "every line is indented",
+      "the heading is centered",
+      "only the closing is indented"
+     ],
+     "explain": "Block format: all lines flush left."
+    },
+    {
+     "type": "mcq",
+     "id": "let_14",
+     "prompt": "A \"you\" perspective in a letter means",
+     "answer": "putting the reader's interests and feelings first",
+     "wrong": [
+      "writing about yourself",
+      "using slang",
+      "avoiding the reader's name"
+     ],
+     "explain": "It puts the reader's interest first."
+    },
+    {
+     "type": "mcq",
+     "id": "let_15",
+     "prompt": "Choose the direct pattern when you expect the recipient to",
+     "answer": "react with approval",
+     "wrong": [
+      "resist the message",
+      "be from a different culture",
+      "need persuading"
+     ],
+     "explain": "Be direct for approval or immediate point; indirect for resistance, persuasion or a different culture."
+    },
+    {
+     "type": "mcq",
+     "id": "let_16",
+     "prompt": "A letter that asks questions and requests a reply is an",
+     "answer": "inquiry letter",
+     "wrong": [
+      "claim letter",
+      "sales letter",
+      "thank-you note"
+     ],
+     "explain": "Inquiry letters ask questions and request a reply."
+    },
+    {
+     "type": "mcq",
+     "id": "let_17",
+     "prompt": "An inquiry letter written in response to an advertisement is",
+     "answer": "solicited",
+     "wrong": [
+      "unsolicited",
+      "arguable",
+      "routine"
+     ],
+     "explain": "Solicited = in response to an advertisement or announcement."
+    },
+    {
+     "type": "mcq",
+     "id": "let_18",
+     "prompt": "A letter requesting a refund for defective goods is a",
+     "answer": "claim letter",
+     "wrong": [
+      "sales letter",
+      "inquiry letter",
+      "recommendation letter"
+     ],
+     "explain": "Claim letters request adjustments for defective goods or poor service."
+    },
+    {
+     "type": "mcq",
+     "id": "let_19",
+     "prompt": "A claim that is not debatable, such as a clearly wrong charge, is",
+     "answer": "routine",
+     "wrong": [
+      "arguable",
+      "unsolicited",
+      "indirect"
+     ],
+     "explain": "Claims are routine (not debatable) or arguable (debatable)."
+    },
+    {
+     "type": "mcq",
+     "id": "let_20",
+     "prompt": "A letter written to persuade a customer to buy a product is a",
+     "answer": "sales letter",
+     "wrong": [
+      "claim letter",
+      "inquiry letter",
+      "informal letter"
+     ],
+     "explain": "Sales letters persuade current or potential customers."
+    },
+    {
+     "type": "mcq",
+     "id": "let_21",
+     "prompt": "Which letter types are the three the course asks you to define and give guidelines for?",
+     "answer": "Inquiry, claim and sales letters",
+     "wrong": [
+      "Memo, email and text",
+      "Cover, resume and reference letters",
+      "Progress, minutes and peer review letters"
+     ],
+     "explain": "The study guide lists inquiry, claim and sales letters."
+    },
+    {
+     "type": "mcq",
+     "id": "let_30",
+     "prompt": "When conveying bad news in a letter, you should",
+     "answer": "offer reasonable explanations and stay diplomatic",
+     "wrong": [
+      "state the refusal and give no reason",
+      "hide the key facts to avoid upset",
+      "use casual slang to soften it"
+     ],
+     "explain": "p. 228: explanations, incentives or justifications, with a diplomatic tone."
+    },
+    {
+     "type": "mcq",
+     "id": "let_31",
+     "prompt": "Before writing to a reader from another culture, you should",
+     "answer": "learn about their culture and preferences",
+     "wrong": [
+      "be as direct as you possibly can",
+      "use your own usual closing without checking",
+      "skip the salutation completely"
+     ],
+     "explain": "p. 226: global considerations."
+    },
+    {
+     "type": "mcq",
+     "id": "let_32",
+     "prompt": "Which closing suits an informal letter?",
+     "answer": "Best Wishes",
+     "wrong": [
+      "Yours faithfully, Claims Manager",
+      "Respectfully submitted",
+      "For and on behalf of the Board"
+     ],
+     "explain": "p. 223 lists Lots of Love, Best, Best Wishes, Kind Regards, Kindly."
+    },
+    {
+     "type": "mcq",
+     "id": "let_22",
+     "prompt": "An unsolicited inquiry letter should present",
+     "answer": "a list of specific questions",
+     "wrong": [
+      "a request for a refund",
+      "a special offer",
+      "a list of enclosures only"
+     ],
+     "explain": "Fig. 15.12: specific questions, with space for each response."
+    },
+    {
+     "type": "mcq",
+     "id": "let_23",
+     "prompt": "What helps an inquiry letter get a reply?",
+     "answer": "Being reader-friendly and offering to share findings",
+     "wrong": [
+      "Demanding an answer by tomorrow",
+      "Keeping your contact details out",
+      "Asking one very broad question"
+     ],
+     "explain": "Fig. 15.12: reader-friendly, contact information, offer to share findings."
+    },
+    {
+     "type": "mcq",
+     "id": "let_24",
+     "prompt": "In a request for an informative interview, you should",
+     "answer": "get to the point and politely request the interview",
+     "wrong": [
+      "hide the purpose until the end",
+      "insist on a meeting date",
+      "leave out your own research"
+     ],
+     "explain": "Fig. 15.13."
+    },
+    {
+     "type": "mcq",
+     "id": "let_25",
+     "prompt": "Which step belongs to an ARGUABLE claim letter?",
+     "answer": "Establishing early agreement",
+     "wrong": [
+      "Opening with a threat",
+      "Grabbing attention with an offer",
+      "Listing survey questions"
+     ],
+     "explain": "Fig. 15.15 starts by establishing agreement, then presents facts."
+    },
+    {
+     "type": "mcq",
+     "id": "let_26",
+     "prompt": "An arguable claim letter should end by",
+     "answer": "setting a reasonable response time",
+     "wrong": [
+      "demanding a reply within the hour",
+      "offering to share research findings",
+      "inviting the reader to a free meal"
+     ],
+     "explain": "Fig. 15.15: stipulate a reasonable response time."
+    },
+    {
+     "type": "mcq",
+     "id": "let_27",
+     "prompt": "The tone of a routine claim letter should be",
+     "answer": "courteous",
+     "wrong": [
+      "angry",
+      "humorous",
+      "promotional"
+     ],
+     "explain": "Fig. 15.14: not debatable, but still courteous."
+    },
+    {
+     "type": "mcq",
+     "id": "let_28",
+     "prompt": "A sales letter must",
+     "answer": "grab attention, keep interest and prompt action",
+     "wrong": [
+      "state the problem and demand repair",
+      "list questions and leave space to answer",
+      "summarize a controversy and ask to meet"
+     ],
+     "explain": "Fig. 15.16."
+    },
+    {
+     "type": "mcq",
+     "id": "let_29",
+     "prompt": "A good way to open a sales letter is with",
+     "answer": "an attention-grabbing question",
+     "wrong": [
+      "a list of enclosures",
+      "a statement of the claim",
+      "a long history of the reader"
+     ],
+     "explain": "Fig. 15.16 opens with a question."
+    },
+    {
+     "type": "mcq",
+     "id": "st_let_1",
+     "prompt": "According to the comparison table, a formal letter mainly uses",
+     "answer": "the passive voice",
+     "wrong": [
+      "the active voice",
+      "the imperative mood",
+      "second person only"
+     ],
+     "explain": "p. 205: formal passive, informal active."
+    },
+    {
+     "type": "mcq",
+     "id": "st_let_2",
+     "prompt": "According to the comparison table, sentences in an informal letter are",
+     "answer": "short and simple",
+     "wrong": [
+      "long and complex",
+      "always passive",
+      "numbered in a list"
+     ],
+     "explain": "p. 205."
+    },
+    {
+     "type": "mcq",
+     "id": "st_let_3",
+     "prompt": "Contractions and abbreviations are",
+     "answer": "avoided in formal letters and used in informal ones",
+     "wrong": [
+      "used in formal letters and avoided in informal ones",
+      "required in both kinds of letter",
+      "banned in both kinds of letter"
+     ],
+     "explain": "p. 205."
+    },
+    {
+     "type": "mcq",
+     "id": "st_let_4",
+     "prompt": "When you head a letter with your personal address, you should",
+     "answer": "leave out your name, since it appears under the signature",
+     "wrong": [
+      "put your name above the address in capitals",
+      "repeat your name beside the date",
+      "replace the date with your name"
+     ],
+     "explain": "p. 195."
+    },
+    {
+     "type": "mcq",
+     "id": "st_let_5",
+     "prompt": "The typed name and title go",
+     "answer": "on the 4th and 5th lines below the closing",
+     "wrong": [
+      "directly beside the salutation",
+      "two lines above the closing",
+      "after the enclosure notation"
+     ],
+     "explain": "p. 197."
+    },
+    {
+     "type": "mcq",
+     "id": "st_let_6",
+     "prompt": "How far below the heading does the inside address begin?",
+     "answer": "Two to six line spaces",
+     "wrong": [
+      "Exactly one line space",
+      "Ten to twelve line spaces",
+      "No space at all"
+     ],
+     "explain": "p. 196."
+    }
+   ]
+  },
+  {
+   "id": "e_reports",
+   "title": "Ch. 20 & 21 · Workplace Reports",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "rep_1",
+     "prompt": "Which describes an informal report?",
+     "answer": "Short, prepared quickly, with no front or end matter",
+     "wrong": [
+      "Always includes a title page and table of contents",
+      "Always written for government officials",
+      "Always analytical and over 30 pages"
+     ],
+     "explain": "Informal reports are short and quick; formal reports have the front and end matter."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_2",
+     "prompt": "Formal reports are written mainly for",
+     "answer": "decision makers",
+     "wrong": [
+      "friends and relatives",
+      "temporary staff",
+      "customers only"
+     ],
+     "explain": "Almost always for decision makers such as managers or officials."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_3",
+     "prompt": "An informational report mainly answers",
+     "answer": "who, what, when, where and how",
+     "wrong": [
+      "what we should buy",
+      "why prices fell",
+      "which vendor is best"
+     ],
+     "explain": "Informational = inform; analytical = analysis and decision support."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_4",
+     "prompt": "Which is an analytical informal report?",
+     "answer": "Recommendation report",
+     "wrong": [
+      "Progress report",
+      "Meeting minutes",
+      "Safety poster"
+     ],
+     "explain": "Analytical types: recommendation and peer review reports."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_5",
+     "prompt": "A contract requires a monthly update on a renovation. You write a",
+     "answer": "progress report",
+     "wrong": [
+      "peer review report",
+      "recommendation report",
+      "formal causal report"
+     ],
+     "explain": "Progress reports monitor the progress of a project."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_6",
+     "prompt": "After a 90-minute planning meeting, absent colleagues need a record of decisions and responsibilities. You write",
+     "answer": "meeting minutes",
+     "wrong": [
+      "a progress report",
+      "a recommendation report",
+      "a sales letter"
+     ],
+     "explain": "Minutes record what happened and remind members of their duties."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_7",
+     "prompt": "You believe new scheduling software would cut overtime and want your director to approve it in a short, direct case. You write a",
+     "answer": "recommendation report",
+     "wrong": [
+      "peer review report",
+      "progress report",
+      "descriptive abstract"
+     ],
+     "explain": "Recommendation reports advocate a course of action and take a clear position."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_8",
+     "prompt": "A coworker asks you to read her draft and give honest feedback without damaging your relationship. You write a",
+     "answer": "peer review report",
+     "wrong": [
+      "recommendation report",
+      "progress report",
+      "meeting minutes"
+     ],
+     "explain": "Peer review reports assess a colleague's work and must be tactful."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_9",
+     "prompt": "Executives want to know why complaints doubled in two years and whether outsourcing the call center is a good idea, with title page and references. This needs a formal report using",
+     "answer": "causal and feasibility analysis",
+     "wrong": [
+      "comparative analysis only",
+      "meeting minutes",
+      "a progress report"
+     ],
+     "explain": "Why did it happen? (causal) and is it a good idea? (feasibility)."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_10",
+     "prompt": "Choosing between two software vendors with an in-depth evidence-based comparison calls for",
+     "answer": "comparative analysis",
+     "wrong": [
+      "causal analysis",
+      "feasibility analysis",
+      "a peer review report"
+     ],
+     "explain": "Is X or Y better for our needs? = comparative."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_11",
+     "prompt": "\"Why does X happen?\" is the question answered by",
+     "answer": "causal analysis",
+     "wrong": [
+      "comparative analysis",
+      "feasibility analysis",
+      "a recommendation"
+     ],
+     "explain": "Causal = why."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_12",
+     "prompt": "\"Is this a good idea?\" is the question answered by",
+     "answer": "feasibility analysis",
+     "wrong": [
+      "causal analysis",
+      "comparative analysis",
+      "a progress report"
+     ],
+     "explain": "Feasibility = is it a good idea?"
+    },
+    {
+     "type": "mcq",
+     "id": "rep_13",
+     "prompt": "Which visual suits trend analysis best?",
+     "answer": "Graphs",
+     "wrong": [
+      "Photographs",
+      "Organization charts",
+      "Maps only"
+     ],
+     "explain": "Graphs suit trends; tables, charts, photos and diagrams suit comparisons."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_14",
+     "prompt": "Which belongs to the front matter of a formal report?",
+     "answer": "Letter of transmittal",
+     "wrong": [
+      "Glossary",
+      "Appendices",
+      "References"
+     ],
+     "explain": "Front matter: transmittal letter, title page, contents, list of tables and figures, abstract."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_15",
+     "prompt": "Which belongs to the end matter?",
+     "answer": "Appendices",
+     "wrong": [
+      "Title page",
+      "Table of contents",
+      "Executive summary"
+     ],
+     "explain": "End matter: glossary, appendices, references or works cited."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_16",
+     "prompt": "How many elements are in the front matter list?",
+     "answer": "Five",
+     "wrong": [
+      "Three",
+      "Four",
+      "Seven"
+     ],
+     "explain": "Letter of transmittal, title page, table of contents, list of tables and figures, abstract/executive summary."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_17",
+     "prompt": "The three parts of a formal report, in order, are",
+     "answer": "front matter, text of the report, end matter",
+     "wrong": [
+      "text, front matter, end matter",
+      "end matter, text, front matter",
+      "abstract, text, letter"
+     ],
+     "explain": "Front matter → text (introduction/body/conclusion) → end matter."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_18",
+     "prompt": "A glossary is placed first after the text if the report has",
+     "answer": "more than five technical terms that not all readers will understand",
+     "wrong": [
+      "a single table",
+      "no appendix",
+      "many references"
+     ],
+     "explain": "Slides: more than five technical terms."
+    },
+    {
+     "type": "mcq",
+     "id": "rep_19",
+     "prompt": "Where do large blocks of relevant material go so they do not bog readers down?",
+     "answer": "Appendices",
+     "wrong": [
+      "Introduction",
+      "Title page",
+      "Abstract"
+     ],
+     "explain": "Appendices hold large blocks of relevant material."
+    },
+    {
+     "type": "mcq",
+     "id": "st_rep_1",
+     "prompt": "Reports for external clients are often written as",
+     "answer": "letters",
+     "wrong": [
+      "text messages",
+      "meeting minutes",
+      "storyboards"
+     ],
+     "explain": "p. 233."
+    },
+    {
+     "type": "mcq",
+     "id": "st_rep_2",
+     "prompt": "A contractor misses the progress report dates set in the contract. This may bring",
+     "answer": "contractual penalties",
+     "wrong": [
+      "a peer review",
+      "an automatic extension",
+      "a shorter report"
+     ],
+     "explain": "p. 237."
+    },
+    {
+     "type": "mcq",
+     "id": "st_rep_3",
+     "prompt": "Who should receive meeting minutes?",
+     "answer": "All attendees and interested parties",
+     "wrong": [
+      "Only the person who wrote them",
+      "Only the most senior manager",
+      "Only people who missed the meeting"
+     ],
+     "explain": "p. 240."
+    },
+    {
+     "type": "mcq",
+     "id": "st_rep_4",
+     "prompt": "\"What we recommend, and why\" is how a report sounds when it is",
+     "answer": "analytical",
+     "wrong": [
+      "informational",
+      "informal and personal",
+      "a set of minutes"
+     ],
+     "explain": "p. 235."
+    }
+   ]
+  },
+  {
+   "id": "e_refs",
+   "title": "Week 11 · References & Plagiarism",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "ref_1",
+     "prompt": "Which is NOT a reason for using references?",
+     "answer": "To make the paper longer",
+     "wrong": [
+      "To show you have read widely",
+      "To help readers find the source",
+      "To avoid plagiarism"
+     ],
+     "explain": "The reasons: show sources used, show wide reading, help readers locate sources, avoid plagiarism."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_2",
+     "prompt": "An in-text citation links to",
+     "answer": "the reference list at the end",
+     "wrong": [
+      "the title page",
+      "the abstract",
+      "the glossary"
+     ],
+     "explain": "Each citation must match a reference-list entry."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_3",
+     "prompt": "A quotation citation includes",
+     "answer": "author, date and page number",
+     "wrong": [
+      "author only",
+      "title only",
+      "publisher only"
+     ],
+     "explain": "Quotation: author, date, page number. Summary: author and date."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_4",
+     "prompt": "A summary or paraphrase citation includes",
+     "answer": "author and date",
+     "wrong": [
+      "page number only",
+      "author, date and page number always",
+      "no citation"
+     ],
+     "explain": "Summary: author and date."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_5",
+     "prompt": "A reference verb in the past tense (claimed, found) is usually used when the source is",
+     "answer": "older and may be out of date",
+     "wrong": [
+      "very recent",
+      "your own",
+      "unpublished"
+     ],
+     "explain": "Present tense for recent, valid sources; past for older ones."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_6",
+     "prompt": "Which is plagiarism?",
+     "answer": "Rewriting a source in your own words without a citation",
+     "wrong": [
+      "Quoting with quotation marks and a citation",
+      "Summarizing with author and date",
+      "Citing a source and listing it"
+     ],
+     "explain": "Paraphrasing without a citation is still plagiarism."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_7",
+     "prompt": "Plagiarism means",
+     "answer": "representing others' words, ideas or perspectives as your own",
+     "wrong": [
+      "borrowing a template",
+      "using quotation marks",
+      "reading widely"
+     ],
+     "explain": "Core definition."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_8",
+     "prompt": "A writer copies a paragraph from the internet and pastes it with no quotation or source. This is",
+     "answer": "blatant plagiarism",
+     "wrong": [
+      "unintentional plagiarism",
+      "a valid paraphrase",
+      "acceptable if it is public domain"
+     ],
+     "explain": "Copying without quoting or documenting is blatant."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_9",
+     "prompt": "A student forgets to note the source while researching and later cannot cite it. This is",
+     "answer": "unintentional plagiarism",
+     "wrong": [
+      "blatant plagiarism",
+      "not plagiarism",
+      "a citation error that does not matter"
+     ],
+     "explain": "Unintentional: misplaced or forgotten source. Still plagiarism."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_10",
+     "prompt": "Material freely posted on websites (public domain) must be",
+     "answer": "documented like any other source",
+     "wrong": [
+      "used without credit",
+      "quoted without marks",
+      "ignored"
+     ],
+     "explain": "Always document borrowed words, ideas, perspectives or images."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_11",
+     "prompt": "What are the two ways to acknowledge sources?",
+     "answer": "Summary with citation, or quotation with citation",
+     "wrong": [
+      "Footnote or index",
+      "Glossary or appendix",
+      "Title or abstract"
+     ],
+     "explain": "Citation is needed for both."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_12",
+     "prompt": "A student writes a sentence nearly word-for-word from the source with no quotation marks and no author. The problem is",
+     "answer": "copied words without quotation marks and no source named",
+     "wrong": [
+      "a missing page number",
+      "wrong reference verb",
+      "a late deadline"
+     ],
+     "explain": "Spot-the-plagiarism example 1."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_13",
+     "prompt": "A student quotes the source with quotation marks and names the author, but gives no page number. The problem is",
+     "answer": "a missing page number in the citation",
+     "wrong": [
+      "no source given",
+      "copying without marks",
+      "a bad paraphrase"
+     ],
+     "explain": "Example 2: the page number is missing."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_14",
+     "prompt": "A student \"paraphrases\" by changing a few words but keeps the source's sentence structure. The problem is",
+     "answer": "the paraphrase follows the original wording and structure too closely",
+     "wrong": [
+      "it has too many citations",
+      "it is too short",
+      "it uses the present tense"
+     ],
+     "explain": "Example 3: the paraphrase must not duplicate the writer's phrases and structure."
+    },
+    {
+     "type": "mcq",
+     "id": "ref_15",
+     "prompt": "Which will you NOT be tested on?",
+     "answer": "APA, IEEE and Harvard formatting syntax",
+     "wrong": [
+      "What plagiarism is",
+      "Blatant vs unintentional plagiarism",
+      "Why we use references"
+     ],
+     "explain": "The study guide excludes citation formatting syntax."
+    }
+   ]
+  },
+  {
+   "id": "e_reading",
+   "title": "Reading Comprehension",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "read_1",
+     "prompt": "A question asks, \"In which year did the pilot start?\" and the answer is stated in the text. This is",
+     "answer": "literal comprehension",
+     "wrong": [
+      "inferential comprehension",
+      "evaluative comprehension",
+      "vocabulary in context"
+     ],
+     "explain": "Literal = what the text says directly."
+    },
+    {
+     "type": "mcq",
+     "id": "read_2",
+     "prompt": "A question asks what the writer's purpose probably was. This is",
+     "answer": "inferential comprehension",
+     "wrong": [
+      "literal comprehension",
+      "scanning",
+      "summary completion"
+     ],
+     "explain": "Inferential = ideas not stated directly: causes, purpose, tone."
+    },
+    {
+     "type": "mcq",
+     "id": "read_3",
+     "prompt": "A question asks whether one year of data is enough to extend the system. This is",
+     "answer": "evaluative comprehension",
+     "wrong": [
+      "literal comprehension",
+      "inferential comprehension",
+      "sentence completion"
+     ],
+     "explain": "Evaluative = judge evidence and conclusions."
+    },
+    {
+     "type": "mcq",
+     "id": "read_4",
+     "prompt": "You look quickly through headings and first sentences to preview a text. This is",
+     "answer": "skimming",
+     "wrong": [
+      "scanning",
+      "intensive reading",
+      "extensive reading"
+     ],
+     "explain": "Skimming = general idea or preview."
+    },
+    {
+     "type": "mcq",
+     "id": "read_5",
+     "prompt": "You search a report for the date \"2023\" or a name. This is",
+     "answer": "scanning",
+     "wrong": [
+      "skimming",
+      "extensive reading",
+      "summarizing"
+     ],
+     "explain": "Scanning = looking for specific words, numbers or names."
+    },
+    {
+     "type": "mcq",
+     "id": "read_6",
+     "prompt": "Reading a key section slowly and carefully, marking terms, is",
+     "answer": "intensive reading",
+     "wrong": [
+      "scanning",
+      "skimming",
+      "extensive reading"
+     ],
+     "explain": "Intensive reading is for important sections."
+    },
+    {
+     "type": "mcq",
+     "id": "read_7",
+     "prompt": "\"Panels suffer degradation, a gradual loss of performance, over time.\" The word \"degradation\" is clarified by a",
+     "answer": "restatement (synonym) clue",
+     "wrong": [
+      "contrast clue",
+      "example clue",
+      "question clue"
+     ],
+     "explain": "The phrase after the comma restates the meaning."
+    },
+    {
+     "type": "mcq",
+     "id": "read_8",
+     "prompt": "\"Output was erratic in summer, unlike the steady readings of spring.\" \"Erratic\" is clarified by a",
+     "answer": "contrast clue",
+     "wrong": [
+      "restatement clue",
+      "example clue",
+      "cause clue"
+     ],
+     "explain": "\"Unlike\" signals the opposite meaning."
+    },
+    {
+     "type": "mcq",
+     "id": "read_9",
+     "prompt": "The main idea of a paragraph is often found in the",
+     "answer": "topic sentence, usually the first sentence",
+     "wrong": [
+      "last word",
+      "title only",
+      "references"
+     ],
+     "explain": "Often the first sentence, but it can appear elsewhere."
+    },
+    {
+     "type": "mcq",
+     "id": "read_10",
+     "prompt": "In True/False/Not Given, \"False\" means the text",
+     "answer": "contradicts the statement",
+     "wrong": [
+      "agrees with the statement",
+      "is silent about the statement",
+      "is hard to read"
+     ],
+     "explain": "True agrees; False contradicts; Not Given is silent."
+    },
+    {
+     "type": "mcq",
+     "id": "read_11",
+     "prompt": "The statement is true in real life, but the text never says it. The answer is",
+     "answer": "Not Given",
+     "wrong": [
+      "True",
+      "False",
+      "Inferred"
+     ],
+     "explain": "Use only the text."
+    },
+    {
+     "type": "mcq",
+     "id": "read_12",
+     "prompt": "Which word in a statement is a typical trap in True/False/Not Given?",
+     "answer": "\"always\"",
+     "wrong": [
+      "\"in\"",
+      "\"the\"",
+      "\"report\""
+     ],
+     "explain": "Absolute words such as always, only, never, all can make a statement false."
+    },
+    {
+     "type": "mcq",
+     "id": "read_13",
+     "prompt": "In sentence completion with the limit \"NO MORE THAN TWO WORDS\", the answer \"the solar panels system\" is",
+     "answer": "wrong because it is over the word limit",
+     "wrong": [
+      "correct if the idea is right",
+      "correct if it is spelled well",
+      "always accepted"
+     ],
+     "explain": "Over the limit is wrong, even if the idea is right."
+    },
+    {
+     "type": "mcq",
+     "id": "read_14",
+     "prompt": "In sentence completion you should",
+     "answer": "copy the exact words from the text and check spelling",
+     "wrong": [
+      "paraphrase freely",
+      "use your own knowledge",
+      "change the form of the word"
+     ],
+     "explain": "Copy exactly; spelling errors lose the mark."
+    },
+    {
+     "type": "mcq",
+     "id": "read_15",
+     "prompt": "The first thing to check when reading a figure is the",
+     "answer": "title and caption",
+     "wrong": [
+      "reference list",
+      "author's name",
+      "font"
+     ],
+     "explain": "Then labels and units, scale, pattern, link to text."
+    },
+    {
+     "type": "mcq",
+     "id": "read_16",
+     "prompt": "Which is the best first step before reading closely?",
+     "answer": "Preview the title and headings and set a purpose",
+     "wrong": [
+      "Memorize every sentence",
+      "Translate each word",
+      "Read only the last line"
+     ],
+     "explain": "Before reading: read the title and headings, predict, set a purpose, recall what you know."
+    },
+    {
+     "type": "mcq",
+     "id": "read_17",
+     "prompt": "A technical report usually keeps its tone",
+     "answer": "objective and professional",
+     "wrong": [
+      "personal and emotional",
+      "promotional",
+      "humorous"
+     ],
+     "explain": "The slides say to avoid promotional or personal tone."
+    },
+    {
+     "type": "mcq",
+     "id": "readp_1",
+     "prompt": "True, False or Not Given: The pilot project began in 2022.",
+     "answer": "True",
+     "wrong": [
+      "False",
+      "Not Given",
+      "Cannot be decided"
+     ],
+     "explain": "Paragraph A: \"In 2022, the university's facilities department began a pilot project\".",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_2",
+     "prompt": "True, False or Not Given: The engineering building was chosen partly because of its flat, sunny roof.",
+     "answer": "True",
+     "wrong": [
+      "False",
+      "Not Given",
+      "Cannot be decided"
+     ],
+     "explain": "Paragraph A: flat roof receives direct sunlight for most of the day.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_3",
+     "prompt": "True, False or Not Given: The readings were compared with weather station data.",
+     "answer": "True",
+     "wrong": [
+      "False",
+      "Not Given",
+      "Cannot be decided"
+     ],
+     "explain": "Paragraph B: checked against a weather station on the roof.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_4",
+     "prompt": "True, False or Not Given: Battery storage was tested during the pilot.",
+     "answer": "False",
+     "wrong": [
+      "True",
+      "Not Given",
+      "Cannot be decided"
+     ],
+     "explain": "Paragraph E: \"this was not tested in the pilot\". The text contradicts the statement.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_5",
+     "prompt": "True, False or Not Given: A private contractor installed the panels.",
+     "answer": "Not Given",
+     "wrong": [
+      "True",
+      "False",
+      "Cannot be decided"
+     ],
+     "explain": "The text says panels were installed but never says who installed them.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_6",
+     "prompt": "Sentence completion (NO MORE THAN TWO WORDS AND/OR A NUMBER): The engineering building uses about ____ MWh of electricity each year.",
+     "answer": "800",
+     "wrong": [
+      "400",
+      "180",
+      "1.2"
+     ],
+     "explain": "Paragraph A: about 800 MWh a year.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_7",
+     "prompt": "Sentence completion (NO MORE THAN TWO WORDS): Output was recorded every hour by ____.",
+     "answer": "sensors",
+     "wrong": [
+      "a weather station",
+      "staff",
+      "panels"
+     ],
+     "explain": "Paragraph B: \"Sensors recorded the output of the system every hour\".",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_8",
+     "prompt": "Sentence completion: Dust can reduce efficiency by up to ____ percent.",
+     "answer": "15",
+     "wrong": [
+      "22",
+      "6",
+      "200,000"
+     ],
+     "explain": "Paragraph C: reduced efficiency by up to 15 percent.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_9",
+     "prompt": "Sentence completion (NO MORE THAN TWO WORDS): Cleaning the panels required extra ____ time.",
+     "answer": "staff",
+     "wrong": [
+      "battery",
+      "summer",
+      "weather"
+     ],
+     "explain": "Paragraph D: cleaning required extra staff time.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_10",
+     "prompt": "In which month group was output highest, according to the text?",
+     "answer": "Spring",
+     "wrong": [
+      "Summer",
+      "Winter",
+      "December"
+     ],
+     "explain": "Paragraph C: output was highest in spring.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_11",
+     "prompt": "In paragraph A, the word \"pilot\" most nearly means",
+     "answer": "a small-scale trial before wider use",
+     "wrong": [
+      "a person who flies aircraft",
+      "a permanent installation",
+      "a final report"
+     ],
+     "explain": "Vocabulary in context: a pilot project is a trial before extending it.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_12",
+     "prompt": "What is the writer's main purpose?",
+     "answer": "To report a trial and recommend action",
+     "wrong": [
+      "To compare solar with wind energy",
+      "To criticize the university's policy",
+      "To teach readers how to install panels"
+     ],
+     "explain": "The extract reports the pilot results and recommends extending the system.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_13",
+     "prompt": "Which inference is best supported by the extract?",
+     "answer": "Cleaning in summer would probably improve output",
+     "wrong": [
+      "The panels failed after one year",
+      "Battery storage is unnecessary",
+      "Dust is a problem only in winter"
+     ],
+     "explain": "Dust reduced efficiency in summer when panels were not cleaned; a cleaning schedule is recommended.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_14",
+     "prompt": "The payback period is estimated at six years because",
+     "answer": "the cost was 1.2 million riyals and bills fell by about 200,000 riyals a year",
+     "wrong": [
+      "the system produced 400 MWh",
+      "maintenance was very high",
+      "the panels last six years"
+     ],
+     "explain": "1,200,000 ÷ 200,000 = 6.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_15",
+     "prompt": "Summary completion: The system supplied about ____ percent of the building's demand.",
+     "answer": "22",
+     "wrong": [
+      "15",
+      "6",
+      "800"
+     ],
+     "explain": "Paragraph C: 180 MWh is about 22 percent of annual demand.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_16",
+     "prompt": "True, False or Not Given: The pilot project began in 2023.",
+     "answer": "False",
+     "wrong": [
+      "True",
+      "Not Given",
+      "Cannot be decided"
+     ],
+     "explain": "Paragraph A says 2022. Data were collected in 2023, which is the trap.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_17",
+     "prompt": "Read the figure. In which month was output highest?",
+     "answer": "May",
+     "wrong": [
+      "April",
+      "October",
+      "June"
+     ],
+     "explain": "May has the tallest value, 23 MWh.",
+     "code": {
+      "text": "Figure 1. Monthly output of a rooftop solar system,\n2023 (MWh; fictional data)\nJan 11   Feb 13   Mar 17   Apr 22\nMay 23   Jun 18   Jul 13   Aug 12\nSep 14   Oct 16   Nov 12   Dec 9",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_18",
+     "prompt": "Read the figure. What was the combined output for June, July and August (MWh)?",
+     "answer": "43",
+     "wrong": [
+      "38",
+      "45",
+      "25"
+     ],
+     "explain": "18 + 13 + 12 = 43.",
+     "code": {
+      "text": "Figure 1. Monthly output of a rooftop solar system,\n2023 (MWh; fictional data)\nJan 11   Feb 13   Mar 17   Apr 22\nMay 23   Jun 18   Jul 13   Aug 12\nSep 14   Oct 16   Nov 12   Dec 9",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_19",
+     "prompt": "Read the figure. In which month was output lowest?",
+     "answer": "December",
+     "wrong": [
+      "January",
+      "August",
+      "November"
+     ],
+     "explain": "December is 9 MWh.",
+     "code": {
+      "text": "Figure 1. Monthly output of a rooftop solar system,\n2023 (MWh; fictional data)\nJan 11   Feb 13   Mar 17   Apr 22\nMay 23   Jun 18   Jul 13   Aug 12\nSep 14   Oct 16   Nov 12   Dec 9",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_20",
+     "prompt": "Summary completion: \"The university tested a rooftop solar system on its main ____ building.\"",
+     "answer": "engineering",
+     "wrong": [
+      "facilities",
+      "science",
+      "administration"
+     ],
+     "explain": "Paragraph A: \"The main engineering building\".",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_21",
+     "prompt": "Summary completion: \"Sensors recorded ____ every hour during the year.\"",
+     "answer": "output",
+     "wrong": [
+      "demand",
+      "dust",
+      "costs"
+     ],
+     "explain": "Paragraph B: \"Sensors recorded the output of the system every hour\".",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_22",
+     "prompt": "Summary completion: \"In summer ____ reduced efficiency when the panels were not cleaned.\"",
+     "answer": "dust",
+     "wrong": [
+      "heat",
+      "shade",
+      "rain"
+     ],
+     "explain": "Paragraph C.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_23",
+     "prompt": "Summary completion: \"The ____ period is estimated at six years.\"",
+     "answer": "payback",
+     "wrong": [
+      "pilot",
+      "testing",
+      "cleaning"
+     ],
+     "explain": "Paragraph D: \"the payback period\".",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_24",
+     "prompt": "Summary completion: \"The report recommends a monthly ____ schedule.\"",
+     "answer": "cleaning",
+     "wrong": [
+      "testing",
+      "reporting",
+      "staff"
+     ],
+     "explain": "Paragraph E.",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "readp_25",
+     "prompt": "Summary completion: \"It suggests further studies of battery ____.\"",
+     "answer": "storage",
+     "wrong": [
+      "life",
+      "cost",
+      "output"
+     ],
+     "explain": "Paragraph E: \"measure battery storage\".",
+     "code": {
+      "text": "Report extract: Rooftop Solar Pilot Project\nA. In 2022, the university's facilities department\nbegan a pilot project to reduce its dependence on grid\nelectricity. The main engineering building, which uses\nabout 800 MWh of electricity a year, was chosen\nbecause its flat roof receives direct sunlight for\nmost of the day.\nB. A total of 400 photovoltaic panels were installed\nover a period of two months. Sensors recorded the\noutput of the system every hour, and the readings were\nchecked against a weather station on the roof. Data\nwere collected from January to December 2023.\nC. The system generated 180 MWh, which is about 22\npercent of the building's annual demand. Output was\nhighest in spring. In summer, however, dust that built\nup on the surface reduced efficiency by up to 15\npercent when the panels were not cleaned.\nD. The installation cost 1.2 million riyals. Because\nelectricity bills fell by about 200,000 riyals a year,\nthe payback period is estimated at six years.\nMaintenance costs were low, although cleaning required\nextra staff time.\nE. The report recommends extending the system to three\nmore buildings and introducing a monthly cleaning\nschedule. It also suggests that future studies should\nmeasure battery storage, since this was not tested in\nthe pilot.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "st_read_1",
+     "prompt": "What are the five steps of comprehension, in order?",
+     "answer": "Decode, Connect, Build, Interpret, Evaluate",
+     "wrong": [
+      "Connect, Decode, Build, Evaluate, Interpret",
+      "Decode, Build, Connect, Evaluate, Interpret",
+      "Build, Decode, Connect, Interpret, Evaluate"
+     ],
+     "explain": "p. 299."
+    },
+    {
+     "type": "mcq",
+     "id": "st_read_2",
+     "prompt": "Inferring meaning, purpose and tone happens at which step?",
+     "answer": "Interpret",
+     "wrong": [
+      "Decode",
+      "Connect",
+      "Build"
+     ],
+     "explain": "p. 299."
+    },
+    {
+     "type": "mcq",
+     "id": "st_read_3",
+     "prompt": "Which is one of the five factors that affect comprehension?",
+     "answer": "Background knowledge",
+     "wrong": [
+      "Page colour",
+      "Writer's age",
+      "Length of the title"
+     ],
+     "explain": "p. 301: vocabulary, background knowledge, text structure, purpose and focus, strategies."
+    },
+    {
+     "type": "mcq",
+     "id": "st_read_4",
+     "prompt": "\"This amazing system will transform the campus!\" has a tone that is",
+     "answer": "promotional",
+     "wrong": [
+      "objective",
+      "analytical",
+      "tentative"
+     ],
+     "explain": "p. 312: avoid it in technical reports."
+    }
+   ]
+  },
+  {
+   "id": "e_essay",
+   "title": "Week 14 · Argumentative Essays",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "ess_1",
+     "prompt": "An argumentative essay presents",
+     "answer": "arguments about both sides of an issue",
+     "wrong": [
+      "one side only, never the other",
+      "only personal feelings",
+      "only statistics"
+     ],
+     "explain": "Both sides are presented before the writer's position."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_2",
+     "prompt": "In a balanced essay",
+     "answer": "both sides are presented equally",
+     "wrong": [
+      "one side is presented more forcefully",
+      "no side is presented",
+      "only the counter-argument appears"
+     ],
+     "explain": "Balanced = both sides equally; weighted = one side more forcefully."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_3",
+     "prompt": "The four parts of the essay structure are",
+     "answer": "introduction, body, counter-argument, conclusion",
+     "wrong": [
+      "thesis, summary, abstract, glossary",
+      "hook, problem, method, results",
+      "introduction, methods, results, discussion"
+     ],
+     "explain": "Intro, body, counter-argument, conclusion."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_4",
+     "prompt": "A thesis statement belongs in the",
+     "answer": "introduction",
+     "wrong": [
+      "body",
+      "counter-argument",
+      "references"
+     ],
+     "explain": "Introduction: attention grabber, background, thesis statement."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_5",
+     "prompt": "The counter-argument part of an essay",
+     "answer": "refutes earlier arguments and gives weight to the writer's actual position",
+     "wrong": [
+      "repeats the hook",
+      "lists references",
+      "introduces the topic"
+     ],
+     "explain": "That is its function in the 4-part structure."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_6",
+     "prompt": "When a title says \"Discuss\", you should",
+     "answer": "evaluate both benefits and disadvantages",
+     "wrong": [
+      "list only advantages",
+      "describe a process",
+      "give a summary"
+     ],
+     "explain": "\"Discuss\" asks for both the benefits and the disadvantages."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_7",
+     "prompt": "Which pair is formal vocabulary for positive and negative points?",
+     "answer": "advantage and disadvantage",
+     "wrong": [
+      "pro and con",
+      "plus and minus",
+      "good and bad"
+     ],
+     "explain": "Pro/con and plus/minus are informal."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_8",
+     "prompt": "Which word should NOT be used in a formal discussion essay?",
+     "answer": "con",
+     "wrong": [
+      "drawback",
+      "disadvantage",
+      "negative feature"
+     ],
+     "explain": "Avoid informal pro, con, plus, minus."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_9",
+     "prompt": "Which sentence is the most academic?",
+     "answer": "A serious drawback is the extra preparation time.",
+     "wrong": [
+      "A big con is the extra prep time.",
+      "The minus is the extra prep time.",
+      "It sucks that prep time is longer."
+     ],
+     "explain": "Use formal vocabulary such as drawback."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_10",
+     "prompt": "In vertical organization",
+     "answer": "the benefits are in one paragraph and the drawbacks in another",
+     "wrong": [
+      "each paragraph covers a different viewpoint",
+      "every sentence has a pro and a con",
+      "there is no discussion section"
+     ],
+     "explain": "Vertical: group benefits, then drawbacks."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_11",
+     "prompt": "Horizontal organization is best when",
+     "answer": "the issue has several dimensions (economic, ethical, social)",
+     "wrong": [
+      "the issue is a simple for-and-against",
+      "the essay has no thesis",
+      "the topic is a process"
+     ],
+     "explain": "Horizontal: one paragraph per viewpoint."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_12",
+     "prompt": "An essay has one paragraph on economic issues, one on ethical issues and one on social issues. This is",
+     "answer": "horizontal organization",
+     "wrong": [
+      "vertical organization",
+      "a counter-argument",
+      "a process description"
+     ],
+     "explain": "One paragraph per viewpoint = horizontal."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_13",
+     "prompt": "An essay has one paragraph of benefits and one of drawbacks. This is",
+     "answer": "vertical organization",
+     "wrong": [
+      "horizontal organization",
+      "an abstract",
+      "a storyboard"
+     ],
+     "explain": "Benefits then drawbacks = vertical."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_14",
+     "prompt": "Rewrite impersonally: \"I think universities will limit phone use.\" Which is best?",
+     "answer": "It is probable that universities will limit phone use.",
+     "wrong": [
+      "In my opinion, universities will limit phone use.",
+      "Personally I feel universities will limit phone use.",
+      "I guess universities may limit phones."
+     ],
+     "explain": "Use an impersonal phrase such as \"It is probable that...\"."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_15",
+     "prompt": "Rewrite impersonally: \"Personally, I think online classes are cheaper.\" Which is best?",
+     "answer": "It is widely agreed that online classes are cheaper.",
+     "wrong": [
+      "I strongly feel online classes are cheaper.",
+      "Online classes are cheap, in my view.",
+      "In my opinion online classes are cheaper."
+     ],
+     "explain": "Impersonal phrases keep the focus on the idea."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_16",
+     "prompt": "Which phrase is impersonal?",
+     "answer": "The evidence suggests that...",
+     "wrong": [
+      "In my opinion,",
+      "Personally,",
+      "I believe that"
+     ],
+     "explain": "The other three are personal phrases."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_17",
+     "prompt": "Which is the best way to introduce another writer's idea?",
+     "answer": "According to Ahmed (2021), sleep improves memory.",
+     "wrong": [
+      "I agree with Ahmed that sleep improves memory.",
+      "Sleep improves memory, as I read.",
+      "Ahmed is right, I think."
+     ],
+     "explain": "Impersonal source phrase with a citation."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_18",
+     "prompt": "Where should you deal with counter-arguments?",
+     "answer": "Before giving your own view",
+     "wrong": [
+      "Only in the conclusion",
+      "Never",
+      "After the reference list"
+     ],
+     "explain": "It is usual to deal with counter-arguments first."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_19",
+     "prompt": "Why should you show both sides of an argument?",
+     "answer": "To show you are familiar with both before giving a judgement",
+     "wrong": [
+      "Because essays must be long",
+      "Because every essay has a pro and con list",
+      "To avoid references"
+     ],
+     "explain": "Know both sides, give reasons, counter-arguments first."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_20",
+     "prompt": "Class exercise: \"Teachers need training in both the subject and the language.\" This is a",
+     "answer": "drawback",
+     "wrong": [
+      "benefit",
+      "thesis",
+      "hook"
+     ],
+     "explain": "Task B: drawbacks are statements 2, 4 and 6."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_21",
+     "prompt": "Class exercise: \"Learners are more motivated.\" This is a",
+     "answer": "benefit",
+     "wrong": [
+      "drawback",
+      "counter-argument",
+      "refutation"
+     ],
+     "explain": "Task B: benefits are statements 1, 3 and 5."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_22",
+     "prompt": "Which outline model puts the counter-argument AFTER three pro arguments?",
+     "answer": "Model A",
+     "wrong": [
+      "Model B",
+      "Model C",
+      "Model D"
+     ],
+     "explain": "A: pros first, counter last."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_23",
+     "prompt": "Which outline model puts one counter-argument first, then three pro arguments?",
+     "answer": "Model B",
+     "wrong": [
+      "Model A",
+      "Model C",
+      "Model D"
+     ],
+     "explain": "B: counter first."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_24",
+     "prompt": "Which outline model is made of three counter-arguments and refutations with no separate pro argument?",
+     "answer": "Model C",
+     "wrong": [
+      "Model A",
+      "Model B",
+      "Model D"
+     ],
+     "explain": "C: counters only."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_25",
+     "prompt": "Which outline model has three counter-arguments and then one pro argument?",
+     "answer": "Model D",
+     "wrong": [
+      "Model A",
+      "Model B",
+      "Model C"
+     ],
+     "explain": "D: three counters, one pro."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_26",
+     "prompt": "Rewrite impersonally: \"I believe social media makes some people feel lonely.\"",
+     "answer": "It can be argued that social media makes some people feel lonely.",
+     "wrong": [
+      "I am sure social media makes some people feel lonely.",
+      "In my view, social media makes some people lonely.",
+      "Social media makes me think people are lonely."
+     ],
+     "explain": "Task A, sentence 2."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_27",
+     "prompt": "Rewrite impersonally: \"In my opinion, most students prefer recorded lectures.\"",
+     "answer": "Most students appear to prefer recorded lectures.",
+     "wrong": [
+      "I find that most students prefer recorded lectures.",
+      "Personally, students prefer recorded lectures.",
+      "My view is that students prefer recorded lectures."
+     ],
+     "explain": "Task A, sentence 3."
+    },
+    {
+     "type": "mcq",
+     "id": "ess_28",
+     "prompt": "Which is the best thesis statement for \"Social media does more harm than good. Discuss.\"?",
+     "answer": "Although social media connects people, its effects are mostly harmful.",
+     "wrong": [
+      "Social media is a thing that many people use every day.",
+      "I think social media is really bad for everyone.",
+      "This essay is about social media."
+     ],
+     "explain": "A thesis takes a clear position; the sample concedes one benefit first."
+    },
+    {
+     "type": "mcq",
+     "id": "st_ess_1",
+     "prompt": "Both vertical and horizontal organization end with",
+     "answer": "a discussion paragraph",
+     "wrong": [
+      "a list of references only",
+      "a new argument",
+      "a glossary"
+     ],
+     "explain": "p. 343."
+    }
+   ]
+  },
+  {
+   "id": "e_collab",
+   "title": "Collaboration, Web & Social Media",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "coll_1",
+     "prompt": "In collaborative authoring",
+     "answer": "multiple contributors share responsibility for the document",
+     "wrong": [
+      "one person controls all decisions",
+      "feedback comes only at the end",
+      "no coordination is needed"
+     ],
+     "explain": "Shared decisions and duties, continuous feedback, coordination required."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_2",
+     "prompt": "Which is typical of individual writing, not collaborative writing?",
+     "answer": "One primary author who controls most decisions",
+     "wrong": [
+      "Shared decisions and duties",
+      "Continuous feedback",
+      "Coordination"
+     ],
+     "explain": "Individual writing: one author, usually late feedback."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_3",
+     "prompt": "Teammates edit the same document at the same time in a video meeting. This is",
+     "answer": "synchronous work",
+     "wrong": [
+      "asynchronous work",
+      "individual writing",
+      "proofreading"
+     ],
+     "explain": "Synchronous = same time."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_4",
+     "prompt": "Teammates in different time zones contribute through comments and task boards on their own schedules. This is",
+     "answer": "asynchronous work",
+     "wrong": [
+      "synchronous work",
+      "a storyboard",
+      "an editorial"
+     ],
+     "explain": "Asynchronous = different times."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_5",
+     "prompt": "The team role that runs meetings, deadlines and progress is the",
+     "answer": "coordinator",
+     "wrong": [
+      "editor",
+      "researcher",
+      "reviewer"
+     ],
+     "explain": "Coordinator runs meetings, deadlines, progress."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_6",
+     "prompt": "The role that checks clarity, organization and consistency is the",
+     "answer": "editor",
+     "wrong": [
+      "coordinator",
+      "researcher",
+      "writer"
+     ],
+     "explain": "Editor: clarity, organization, consistency."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_7",
+     "prompt": "Which is NOT part of a team writing plan?",
+     "answer": "The members' favorite fonts",
+     "wrong": [
+      "Title and purpose",
+      "Sections and owners",
+      "Draft and review deadlines"
+     ],
+     "explain": "The plan includes purpose, audience, sections and owners, source duties, deadlines, integrator, channel."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_8",
+     "prompt": "Which is one of the four features every team should use?",
+     "answer": "Version history",
+     "wrong": [
+      "Private copies",
+      "Email attachments named \"final2\"",
+      "Separate files for each member"
+     ],
+     "explain": "Real-time co-editing, comments, suggestions/track changes, version history."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_9",
+     "prompt": "Why use suggestions or track changes when editing a teammate's work?",
+     "answer": "To propose edits without overwriting; the owner accepts, rejects or discusses",
+     "wrong": [
+      "To hide your changes",
+      "To replace comments",
+      "To skip proofreading"
+     ],
+     "explain": "Suggestions let the owner decide."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_10",
+     "prompt": "The five levels of editing, in order, are",
+     "answer": "content, organization, style, copyediting, proofreading",
+     "wrong": [
+      "proofreading, style, content, organization, copyediting",
+      "style, content, proofreading, copyediting, organization",
+      "organization, content, copyediting, style, proofreading"
+     ],
+     "explain": "Work from the big picture down to the fine detail."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_11",
+     "prompt": "Checking grammar, punctuation and spelling is",
+     "answer": "copyediting",
+     "wrong": [
+      "content editing",
+      "organization editing",
+      "style editing"
+     ],
+     "explain": "Level 4: copyediting."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_12",
+     "prompt": "The final check after all other changes is",
+     "answer": "proofreading",
+     "wrong": [
+      "copyediting",
+      "content editing",
+      "style editing"
+     ],
+     "explain": "Level 5: proofreading."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_13",
+     "prompt": "One team member does far less than the others. The problem is",
+     "answer": "unequal participation",
+     "wrong": [
+      "conflicting edits",
+      "too many platforms",
+      "unclear titles"
+     ],
+     "explain": "A common problem; prevent with roles and a team agreement."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_14",
+     "prompt": "A good way to prevent conflicting edits is to",
+     "answer": "use one shared master document",
+     "wrong": [
+      "email versions to everyone",
+      "let each member keep a copy",
+      "avoid comments"
+     ],
+     "explain": "One shared master file, set roles."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_15",
+     "prompt": "Which is an ethical issue in team writing?",
+     "answer": "Claiming a teammate's work as your own",
+     "wrong": [
+      "Using version history",
+      "Holding progress meetings",
+      "Assigning roles"
+     ],
+     "explain": "Credit each person; never claim a teammate's work."
+    },
+    {
+     "type": "mcq",
+     "id": "coll_16",
+     "prompt": "Teamwork means you",
+     "answer": "still must cite your sources",
+     "wrong": [
+      "need not cite sources",
+      "can copy a teammate's sources without checking",
+      "can fabricate quotes"
+     ],
+     "explain": "Teamwork does not remove the need to cite."
+    },
+    {
+     "type": "mcq",
+     "id": "st_col_1",
+     "prompt": "Teamwork improves a document only if the pieces are",
+     "answer": "integrated into one whole",
+     "wrong": [
+      "stacked one after another",
+      "written by one person",
+      "kept in separate files"
+     ],
+     "explain": "p. 366."
+    },
+    {
+     "type": "mcq",
+     "id": "st_col_2",
+     "prompt": "Which is the best peer review comment?",
+     "answer": "The main point is unclear; state the recommendation first.",
+     "wrong": [
+      "This paragraph is bad.",
+      "You are not a good writer.",
+      "Looks fine to me, I guess."
+     ],
+     "explain": "p. 375: specific, respectful and actionable."
+    },
+    {
+     "type": "mcq",
+     "id": "st_col_3",
+     "prompt": "In peer review you should critique",
+     "answer": "the document, not the person",
+     "wrong": [
+      "the person, not the document",
+      "only the spelling",
+      "only your own section"
+     ],
+     "explain": "p. 375."
+    }
+   ]
+  },
+  {
+   "id": "e_scenarios",
+   "title": "New scenario questions",
+   "steps": [
+    {
+     "type": "mcq",
+     "id": "x01",
+     "prompt": "A report on a new hospital scanner is read by the lead radiologist, who will use it daily, and by the hospital board, which will approve the purchase. The board is the",
+     "answer": "secondary audience",
+     "wrong": [
+      "primary audience",
+      "highly technical audience only",
+      "primary purpose"
+     ],
+     "explain": "The primary audience uses the document; those who advise or decide on the project are secondary."
+    },
+    {
+     "type": "mcq",
+     "id": "x02",
+     "prompt": "A product leaflet is mainly meant to instruct users, but it also builds goodwill for the company. Building goodwill is the",
+     "answer": "secondary purpose",
+     "wrong": [
+      "primary purpose",
+      "primary audience",
+      "implicit audience"
+     ],
+     "explain": "Primary purpose = main aim; secondary = what else the document does."
+    },
+    {
+     "type": "mcq",
+     "id": "x03",
+     "prompt": "Your four-page report will be read by engineers and by non-specialist managers. According to the slides, you should",
+     "answer": "write for the primary readers and add a glossary, appendices or hyperlinks for the others",
+     "wrong": [
+      "rewrite it four times at four levels",
+      "remove all numbers",
+      "write only for managers"
+     ],
+     "explain": "Documents over two pages: address primary readers, then support secondary readers with appendices, glossaries, hyperlinks."
+    },
+    {
+     "type": "mcq",
+     "id": "x04",
+     "prompt": "A supervisor writes: \"Submit the form by Friday or you will lose your bonus.\" The expected response level is",
+     "answer": "compliance",
+     "wrong": [
+      "identification",
+      "internalization",
+      "resistance"
+     ],
+     "explain": "Pressure and a power connection lead to compliance."
+    },
+    {
+     "type": "mcq",
+     "id": "x05",
+     "prompt": "An email says: \"I would really appreciate your help with this; it would mean a lot to me.\" This uses the",
+     "answer": "relationship connection",
+     "wrong": [
+      "power connection",
+      "rational connection",
+      "legal connection"
+     ],
+     "explain": "Personal appeal = relationship connection → identification."
+    },
+    {
+     "type": "mcq",
+     "id": "x06",
+     "prompt": "A memo explains that the new schedule saves 12 percent in overtime costs and shows the data, so staff accept it because it makes sense. The response level reached is",
+     "answer": "internalization",
+     "wrong": [
+      "compliance",
+      "identification",
+      "implicit persuasion"
+     ],
+     "explain": "Rational connection → internalization, the ideal response."
+    },
+    {
+     "type": "mcq",
+     "id": "x07",
+     "prompt": "A formal outline uses I., A., 1., a. Which notation is it?",
+     "answer": "Alphanumeric",
+     "wrong": [
+      "Decimal",
+      "Storyboard",
+      "Chunking"
+     ],
+     "explain": "Roman numerals, capital letters, Arabic numbers, lowercase letters = alphanumeric."
+    },
+    {
+     "type": "mcq",
+     "id": "x08",
+     "prompt": "A formal outline uses 1.0, 1.1, 1.1.1. Which notation is it?",
+     "answer": "Decimal",
+     "wrong": [
+      "Alphanumeric",
+      "Storyboard",
+      "Informal"
+     ],
+     "explain": "Numbers only separated by decimal points."
+    },
+    {
+     "type": "mcq",
+     "id": "x09",
+     "prompt": "A team sketches each page of a long manual, with the text blocks and visuals on every page. This is",
+     "answer": "storyboarding",
+     "wrong": [
+      "chunking",
+      "paraphrasing",
+      "an informal outline"
+     ],
+     "explain": "A storyboard maps the finished document section by section and is more visual than an outline."
+    },
+    {
+     "type": "mcq",
+     "id": "x10",
+     "prompt": "A hospital requires all staff to disinfect hands in the same way before entering a ward. The document that sets this out is best called",
+     "answer": "a procedure",
+     "wrong": [
+      "instructions for beginners",
+      "a peer review report",
+      "a claim letter"
+     ],
+     "explain": "Procedures make sure all members of a group follow the same steps."
+    },
+    {
+     "type": "mcq",
+     "id": "x11",
+     "prompt": "A manual for a lawn mower says: \"____: Blade still turning. Switch off and wait for it to stop before removing the guard.\" Which hazard notice fits an immediate threat to fingers?",
+     "answer": "Danger",
+     "wrong": [
+      "Note",
+      "Caution",
+      "Warning"
+     ],
+     "explain": "Danger = immediate hazard to life or limb."
+    },
+    {
+     "type": "mcq",
+     "id": "x12",
+     "prompt": "A manual says: \"____: The cable may overheat if you cover the charger while it is plugged in.\" This is a possible hazard to life or limb. Which notice fits?",
+     "answer": "Warning",
+     "wrong": [
+      "Note",
+      "Caution",
+      "Danger"
+     ],
+     "explain": "Warning = potential hazard to life or limb."
+    },
+    {
+     "type": "mcq",
+     "id": "x13",
+     "prompt": "A manual says: \"____: Do not use cleaning spray on the screen; it may damage the display.\" Which notice fits?",
+     "answer": "Caution",
+     "wrong": [
+      "Note",
+      "Warning",
+      "Danger"
+     ],
+     "explain": "Caution = prevents mistakes leading to injury or equipment damage."
+    },
+    {
+     "type": "mcq",
+     "id": "x14",
+     "prompt": "A manual says: \"____: You can also hold the button for three seconds to restart the device.\" Which notice fits?",
+     "answer": "Note",
+     "wrong": [
+      "Caution",
+      "Warning",
+      "Danger"
+     ],
+     "explain": "Note = describes options or alternatives."
+    },
+    {
+     "type": "mcq",
+     "id": "x15",
+     "prompt": "Reading industry magazines and journal articles about a topic before designing a survey is",
+     "answer": "secondary research",
+     "wrong": [
+      "primary research",
+      "an experiment",
+      "an informational interview"
+     ],
+     "explain": "Secondary first, primary later."
+    },
+    {
+     "type": "mcq",
+     "id": "x16",
+     "prompt": "Interviewing a data-security manager to get original information you cannot find in print is",
+     "answer": "primary research",
+     "wrong": [
+      "secondary research",
+      "a literature review",
+      "peer review"
+     ],
+     "explain": "An informational interview is primary research."
+    },
+    {
+     "type": "mcq",
+     "id": "x17",
+     "prompt": "An advert says: \"Our cream makes skin 30 percent younger.\" The statistical error is",
+     "answer": "meaningless statistics",
+     "wrong": [
+      "sanitized statistics",
+      "bogus rankings",
+      "biased meta-analysis"
+     ],
+     "explain": "Youthfulness cannot be objectively quantified."
+    },
+    {
+     "type": "mcq",
+     "id": "x18",
+     "prompt": "A company reports \"average pay is 95,000\" but a few directors earn far more than everyone else, and it does not say which average it used. The error is",
+     "answer": "undefined averages",
+     "wrong": [
+      "distorted percentage figures",
+      "misleading terminology",
+      "faulty causal reasoning"
+     ],
+     "explain": "Mean, median and mode could give very different figures."
+    },
+    {
+     "type": "mcq",
+     "id": "x19",
+     "prompt": "A chart starts the sales graph in the year sales began to recover and hides the earlier slump. The error is",
+     "answer": "sanitized statistics",
+     "wrong": [
+      "bogus rankings",
+      "undefined averages",
+      "meaningless statistics"
+     ],
+     "explain": "Selective omission of numbers to obscure the facts."
+    },
+    {
+     "type": "mcq",
+     "id": "x20",
+     "prompt": "A brand is \"ranked first\" using a hidden formula that counts bulk rentals as sales. The error is",
+     "answer": "bogus rankings",
+     "wrong": [
+      "sanitized statistics",
+      "distorted percentage figures",
+      "misleading terminology"
+     ],
+     "explain": "Items compared on ill-defined or hidden criteria."
+    },
+    {
+     "type": "mcq",
+     "id": "x21",
+     "prompt": "A review quotes only the five studies that agree with the author and ignores the twelve that disagree. The error is",
+     "answer": "biased meta-analysis",
+     "wrong": [
+      "faulty causal reasoning",
+      "undefined averages",
+      "meaningless statistics"
+     ],
+     "explain": "Selecting only studies that support the writer's bias."
+    },
+    {
+     "type": "mcq",
+     "id": "x22",
+     "prompt": "Three students from one class like the cafeteria, so the writer says \"all students like it\". The reasoning error is",
+     "answer": "faulty generalization",
+     "wrong": [
+      "faulty causal reasoning",
+      "sanitized statistics",
+      "bogus ranking"
+     ],
+     "explain": "Generalizing from limited evidence."
+    },
+    {
+     "type": "mcq",
+     "id": "x23",
+     "prompt": "A two-sentence statement on the title page says only that the report covers network security options. It is a(n)",
+     "answer": "descriptive abstract",
+     "wrong": [
+      "informative abstract",
+      "executive abstract",
+      "closing summary"
+     ],
+     "explain": "It describes the topics without giving findings."
+    },
+    {
+     "type": "mcq",
+     "id": "x24",
+     "prompt": "A one-page summary for the board with issue, findings, meaning and recommendations is a(n)",
+     "answer": "executive abstract",
+     "wrong": [
+      "descriptive abstract",
+      "closing summary",
+      "informative abstract only"
+     ],
+     "explain": "Executive abstracts are for decision makers and motivate action."
+    },
+    {
+     "type": "mcq",
+     "id": "x25",
+     "prompt": "A paragraph that begins the conclusion section of a 40-page report by reviewing its findings is a(n)",
+     "answer": "closing summary",
+     "wrong": [
+      "executive abstract",
+      "descriptive abstract",
+      "informative abstract"
+     ],
+     "explain": "Closing = at the start of the conclusion."
+    },
+    {
+     "type": "mcq",
+     "id": "x26",
+     "prompt": "Which visual is best for showing each department's share of a budget?",
+     "answer": "Pie chart",
+     "wrong": [
+      "Line graph",
+      "Map",
+      "Diagram"
+     ],
+     "explain": "Proportions of a whole."
+    },
+    {
+     "type": "mcq",
+     "id": "x27",
+     "prompt": "Which visual is best for showing monthly website visits over two years?",
+     "answer": "Line graph",
+     "wrong": [
+      "Pie chart",
+      "Table",
+      "Map"
+     ],
+     "explain": "Trends over time."
+    },
+    {
+     "type": "mcq",
+     "id": "x28",
+     "prompt": "A report shows a table and a bar chart. Where do their titles go?",
+     "answer": "Table title above; figure (chart) title below",
+     "wrong": [
+      "Both above",
+      "Both below",
+      "Table title below; figure title above"
+     ],
+     "explain": "Table title above the data; figure title below."
+    },
+    {
+     "type": "mcq",
+     "id": "x29",
+     "prompt": "Choose the best overview sentence for a graph in which fish and chips fell while pizza and broast rose.",
+     "answer": "Overall, the consumption of fish and chips declined, whereas pizza and broast increased.",
+     "wrong": [
+      "In 1975 fish and chips was eaten 100 times a year.",
+      "The graph is about fast food.",
+      "I think pizza is more popular."
+     ],
+     "explain": "An overview states the main trends without detailed data and without personal opinion."
+    },
+    {
+     "type": "mcq",
+     "id": "x30",
+     "prompt": "Which sentence uses the correct tense for a time period in the data?",
+     "answer": "Sales rose steadily until 2006 and then dropped slightly.",
+     "wrong": [
+      "Sales rise steadily until 2006 and then dropped slightly.",
+      "Sales will rise steadily until 2006.",
+      "Sales are risen steadily until 2006."
+     ],
+     "explain": "Events in a past time period use the past tense."
+    },
+    {
+     "type": "mcq",
+     "id": "x31",
+     "prompt": "You want your supervisor to see an email but do not want the main recipient to know. You use",
+     "answer": "BCC",
+     "wrong": [
+      "CC",
+      "To",
+      "Subject"
+     ],
+     "explain": "BCC recipients are hidden from the others."
+    },
+    {
+     "type": "mcq",
+     "id": "x32",
+     "prompt": "A colleague's complaint is emotional and complicated. The best response medium is",
+     "answer": "a face-to-face meeting or phone call",
+     "wrong": [
+      "a long email",
+      "a text message",
+      "a group chat"
+     ],
+     "explain": "Complex, sensitive or emotionally charged issues need a richer medium than email."
+    },
+    {
+     "type": "mcq",
+     "id": "x33",
+     "prompt": "Which sentence about workplace email is correct?",
+     "answer": "It is typically owned by the company and may be retrieved years later.",
+     "wrong": [
+      "It is private once you delete it.",
+      "It cannot be used in a legal dispute.",
+      "It belongs to the sender."
+     ],
+     "explain": "Assume work emails are permanent, archived, company-owned."
+    },
+    {
+     "type": "mcq",
+     "id": "x34",
+     "prompt": "In the memo heading below, \"MZ\" after the sender's name is",
+     "answer": "the sender's initials",
+     "wrong": [
+      "the typist's notation",
+      "the recipient's initials",
+      "a postscript"
+     ],
+     "explain": "A memo From line includes the sender's initials.",
+     "code": {
+      "text": "MEMO\nTo: All Marketing Assistants\nFrom: Marilyn Zito   MZ\nDate: October 3\nSubject: Your choices for the new printer",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "x35",
+     "prompt": "You are writing to a company, you do not know the manager's name, but you want the Accounts Department to receive the letter. Add an",
+     "answer": "attention line",
+     "wrong": [
+      "enclosure notation",
+      "postscript",
+      "typist's notation"
+     ],
+     "explain": "Attention line for an organization with a specific department or position."
+    },
+    {
+     "type": "mcq",
+     "id": "x36",
+     "prompt": "A customer writes to a shop to ask for a refund for a faulty heater. This letter is a",
+     "answer": "claim letter",
+     "wrong": [
+      "sales letter",
+      "inquiry letter",
+      "informal letter"
+     ],
+     "explain": "Claim letters request adjustments for defective goods."
+    },
+    {
+     "type": "mcq",
+     "id": "x37",
+     "prompt": "A letter that tries to persuade a customer to buy new software is a",
+     "answer": "sales letter",
+     "wrong": [
+      "claim letter",
+      "inquiry letter",
+      "recommendation letter"
+     ],
+     "explain": "Sales letters persuade customers to buy or try a product."
+    },
+    {
+     "type": "mcq",
+     "id": "x38",
+     "prompt": "A student paraphrases an article perfectly in her own words but adds no citation. Is it plagiarism?",
+     "answer": "Yes, because a paraphrase still needs an in-text citation",
+     "wrong": [
+      "No, because the words are her own",
+      "No, if the article is online",
+      "Only if the paraphrase is long"
+     ],
+     "explain": "Paraphrasing still requires a citation."
+    },
+    {
+     "type": "mcq",
+     "id": "x39",
+     "prompt": "True, False or Not Given: The trial began with 60 bicycles.",
+     "answer": "True",
+     "wrong": [
+      "False",
+      "Not Given",
+      "Cannot decide"
+     ],
+     "explain": "The text says the trial began with 60 bicycles at four stations.",
+     "code": {
+      "text": "Campus Bike-Share Trial\nIn September, a university introduced a bike-share\ntrial with 60 bicycles at four stations. Students\nunlock a bike with a phone app. During the first term\nthe bikes were used 9,000 times, and most trips were\nshorter than ten minutes. Staff reported that bikes\nneeded repair after heavy rain. The university plans\nto add two stations next year and will ask students to\ncomplete an online survey about the service.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "x40",
+     "prompt": "True, False or Not Given: Most trips were longer than ten minutes.",
+     "answer": "False",
+     "wrong": [
+      "True",
+      "Not Given",
+      "Cannot decide"
+     ],
+     "explain": "The text says most trips were shorter than ten minutes.",
+     "code": {
+      "text": "Campus Bike-Share Trial\nIn September, a university introduced a bike-share\ntrial with 60 bicycles at four stations. Students\nunlock a bike with a phone app. During the first term\nthe bikes were used 9,000 times, and most trips were\nshorter than ten minutes. Staff reported that bikes\nneeded repair after heavy rain. The university plans\nto add two stations next year and will ask students to\ncomplete an online survey about the service.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "x41",
+     "prompt": "True, False or Not Given: The bikes are free for students.",
+     "answer": "Not Given",
+     "wrong": [
+      "True",
+      "False",
+      "Cannot decide"
+     ],
+     "explain": "The text does not mention price.",
+     "code": {
+      "text": "Campus Bike-Share Trial\nIn September, a university introduced a bike-share\ntrial with 60 bicycles at four stations. Students\nunlock a bike with a phone app. During the first term\nthe bikes were used 9,000 times, and most trips were\nshorter than ten minutes. Staff reported that bikes\nneeded repair after heavy rain. The university plans\nto add two stations next year and will ask students to\ncomplete an online survey about the service.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "x42",
+     "prompt": "Sentence completion (ONE WORD): Staff reported that bikes needed repair after heavy ____.",
+     "answer": "rain",
+     "wrong": [
+      "stations",
+      "term",
+      "survey"
+     ],
+     "explain": "The text says bikes needed repair after heavy rain.",
+     "code": {
+      "text": "Campus Bike-Share Trial\nIn September, a university introduced a bike-share\ntrial with 60 bicycles at four stations. Students\nunlock a bike with a phone app. During the first term\nthe bikes were used 9,000 times, and most trips were\nshorter than ten minutes. Staff reported that bikes\nneeded repair after heavy rain. The university plans\nto add two stations next year and will ask students to\ncomplete an online survey about the service.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "x43",
+     "prompt": "Which inference is best supported by the text?",
+     "answer": "Weather can affect the condition of the bikes",
+     "wrong": [
+      "The trial failed",
+      "Students dislike the app",
+      "The university will end the trial"
+     ],
+     "explain": "Repairs after heavy rain suggest weather affects the bikes. The other options are not supported.",
+     "code": {
+      "text": "Campus Bike-Share Trial\nIn September, a university introduced a bike-share\ntrial with 60 bicycles at four stations. Students\nunlock a bike with a phone app. During the first term\nthe bikes were used 9,000 times, and most trips were\nshorter than ten minutes. Staff reported that bikes\nneeded repair after heavy rain. The university plans\nto add two stations next year and will ask students to\ncomplete an online survey about the service.",
+      "lang": "text"
+     }
+    },
+    {
+     "type": "mcq",
+     "id": "x44",
+     "prompt": "An essay has one paragraph on cost, one on safety and one on convenience of online classes. This is",
+     "answer": "horizontal organization",
+     "wrong": [
+      "vertical organization",
+      "a counter-argument",
+      "a thesis statement"
+     ],
+     "explain": "One paragraph per viewpoint = horizontal."
+    },
+    {
+     "type": "mcq",
+     "id": "x45",
+     "prompt": "Which sentence is acceptable in an exam essay?",
+     "answer": "It is widely agreed that online lessons save travel time.",
+     "wrong": [
+      "I believe online lessons are better.",
+      "Personally, online lessons are great.",
+      "Online lessons are a big plus, in my opinion."
+     ],
+     "explain": "Impersonal phrases only; avoid \"in my opinion\", \"personally\" and the informal \"plus\"."
+    },
+    {
+     "type": "mcq",
+     "id": "x46",
+     "prompt": "Two team members both rewrite the same paragraph and overwrite each other. The best prevention is",
+     "answer": "one shared master document with suggestions or track changes",
+     "wrong": [
+      "separate copies emailed to all",
+      "no comments allowed",
+      "only one person may read the draft"
+     ],
+     "explain": "One master file and the track-changes/suggestions feature prevent conflicting edits."
+    }
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "name": "Mock exam 1 · mixed (40 questions)",
+   "ids": [
+    "rules1_1",
+    "rules1_3",
+    "ch1_1",
+    "ch1_5",
+    "ch2_2",
+    "ch2_8",
+    "ch3_3",
+    "ch3_9",
+    "ch10_2",
+    "ch10_8",
+    "ch19_2",
+    "ch19_10",
+    "ch7_2",
+    "ch7_11",
+    "ch8_2",
+    "ch8_10",
+    "ch9_2",
+    "ch9_8",
+    "vis1_4",
+    "vis2_10",
+    "ch14_2",
+    "ch14_10",
+    "memo_1",
+    "memo_6",
+    "let_4",
+    "let_31",
+    "rep_2",
+    "rep_14",
+    "ref_2",
+    "ref_9",
+    "read_4",
+    "readp_10",
+    "ess_3",
+    "ess_17",
+    "coll_2",
+    "coll_12",
+    "x02",
+    "x14",
+    "x25",
+    "x37"
+   ]
+  },
+  {
+   "name": "Mock exam 2 · mixed (40 questions)",
+   "ids": [
+    "rules1_2",
+    "rules1_4",
+    "ch1_3",
+    "ch1_7",
+    "ch2_4",
+    "st_ch2_1",
+    "ch3_5",
+    "ch3_11",
+    "ch10_4",
+    "ch10_10",
+    "ch19_5",
+    "ch19_13",
+    "ch7_5",
+    "ch7_16",
+    "ch8_5",
+    "ch8_21",
+    "ch9_4",
+    "ch9_10",
+    "vis1_11",
+    "vis3_7",
+    "ch14_5",
+    "ch14_13",
+    "memo_3",
+    "memo_8",
+    "let_10",
+    "let_26",
+    "rep_6",
+    "rep_18",
+    "ref_4",
+    "ref_12",
+    "read_12",
+    "readp_18",
+    "ess_8",
+    "ess_22",
+    "coll_5",
+    "coll_15",
+    "x06",
+    "x18",
+    "x29",
+    "x41"
+   ]
+  },
+  {
+   "name": "Mock exam 3 · mixed (40 questions)",
+   "ids": [
+    "rules1_3",
+    "rules1_5",
+    "ch1_4",
+    "ch1_8",
+    "ch2_6",
+    "st_ch2_3",
+    "ch3_7",
+    "st_ch3_2",
+    "ch10_6",
+    "ch10_12",
+    "ch19_7",
+    "ch19_15",
+    "ch7_8",
+    "ch7_19",
+    "ch8_7",
+    "st_ch8_2",
+    "ch9_6",
+    "st_ch9_1",
+    "vis2_3",
+    "vis_41",
+    "ch14_7",
+    "st_email_2",
+    "memo_5",
+    "memo_10",
+    "let_16",
+    "st_let_3",
+    "rep_10",
+    "st_rep_3",
+    "ref_7",
+    "ref_14",
+    "readp_3",
+    "st_read_1",
+    "ess_13",
+    "ess_27",
+    "coll_8",
+    "st_col_2",
+    "x10",
+    "x22",
+    "x33",
+    "x45"
+   ]
+  },
+  {
+   "name": "Look-alikes lightning round",
+   "ids": [
+    "ch8_1",
+    "ch8_2",
+    "ch8_3",
+    "ch8_4",
+    "ch8_5",
+    "ch8_6",
+    "ch8_7",
+    "ch8_8",
+    "ch8_9",
+    "ch8_10",
+    "ch8_11",
+    "ch8_20",
+    "ch8_21",
+    "st_ch8_1",
+    "st_ch8_2",
+    "st_ch8_3",
+    "ch9_1",
+    "ch9_2",
+    "ch9_3",
+    "ch9_4",
+    "ch9_5",
+    "ch9_6",
+    "ch9_7",
+    "ch9_8",
+    "ch9_9",
+    "ch9_10",
+    "ch9_11",
+    "st_ch9_1",
+    "st_ch9_2",
+    "ch3_5",
+    "ch3_6",
+    "ch3_7",
+    "ch3_8",
+    "ch3_9",
+    "ch3_10",
+    "ch3_11",
+    "ch19_8",
+    "ch19_9",
+    "ch19_10",
+    "ch19_11",
+    "ch14_4",
+    "ch14_5",
+    "x11",
+    "x12",
+    "x13",
+    "x14",
+    "x17",
+    "x18",
+    "x19",
+    "x20",
+    "x21",
+    "x22",
+    "x23",
+    "x24",
+    "x25"
+   ]
+  },
+  {
+   "name": "Scenario questions (apply what you learned)",
+   "ids": [
+    "ch19_1",
+    "ch19_2",
+    "rep_5",
+    "rep_6",
+    "rep_7",
+    "rep_8",
+    "rep_9",
+    "rep_10",
+    "x01",
+    "x02",
+    "x03",
+    "x04",
+    "x05",
+    "x06",
+    "x07",
+    "x08",
+    "x09",
+    "x10",
+    "x11",
+    "x12",
+    "x13",
+    "x14",
+    "x15",
+    "x16",
+    "x17",
+    "x18",
+    "x19",
+    "x20",
+    "x21",
+    "x22",
+    "x23",
+    "x24",
+    "x25",
+    "x26",
+    "x27",
+    "x28",
+    "x29",
+    "x30",
+    "x31",
+    "x32",
+    "x33",
+    "x34",
+    "x35",
+    "x36",
+    "x37",
+    "x38",
+    "x44",
+    "x45",
+    "x46"
+   ]
+  },
+  {
+   "name": "Reading comprehension paper",
+   "ids": [
+    "read_1",
+    "read_2",
+    "read_3",
+    "read_4",
+    "read_5",
+    "read_6",
+    "read_7",
+    "read_8",
+    "read_9",
+    "read_10",
+    "read_11",
+    "read_12",
+    "read_13",
+    "read_14",
+    "read_15",
+    "read_16",
+    "read_17",
+    "readp_1",
+    "readp_2",
+    "readp_3",
+    "readp_4",
+    "readp_5",
+    "readp_6",
+    "readp_7",
+    "readp_8",
+    "readp_9",
+    "readp_10",
+    "readp_11",
+    "readp_12",
+    "readp_13",
+    "readp_14",
+    "readp_15",
+    "readp_16",
+    "readp_17",
+    "readp_18",
+    "readp_19",
+    "readp_20",
+    "readp_21",
+    "readp_22",
+    "readp_23",
+    "readp_24",
+    "readp_25",
+    "st_read_1",
+    "st_read_2",
+    "st_read_3",
+    "st_read_4",
+    "x39",
+    "x40",
+    "x41",
+    "x42",
+    "x43"
+   ]
+  },
+  {
+   "name": "Writing and essays paper",
+   "ids": [
+    "rules1_1",
+    "rules1_2",
+    "rules1_3",
+    "rules1_4",
+    "rules1_5",
+    "ess_1",
+    "ess_2",
+    "ess_3",
+    "ess_4",
+    "ess_5",
+    "ess_6",
+    "ess_7",
+    "ess_8",
+    "ess_9",
+    "ess_10",
+    "ess_11",
+    "ess_12",
+    "ess_13",
+    "ess_14",
+    "ess_15",
+    "ess_16",
+    "ess_17",
+    "ess_18",
+    "ess_19",
+    "ess_20",
+    "ess_21",
+    "ess_22",
+    "ess_23",
+    "ess_24",
+    "ess_25",
+    "ess_26",
+    "ess_27",
+    "ess_28",
+    "st_ess_1",
+    "x38",
+    "x44",
+    "x45"
+   ]
+  },
+  {
+   "name": "Extra details from your marked slides",
+   "ids": [
+    "st_ch2_1",
+    "st_ch2_2",
+    "st_ch2_3",
+    "st_ch3_1",
+    "st_ch3_2",
+    "st_ch8_1",
+    "st_ch8_2",
+    "st_ch8_3",
+    "st_ch9_1",
+    "st_ch9_2",
+    "st_vis_1",
+    "st_vis_2",
+    "st_vis_3",
+    "st_email_1",
+    "st_email_2",
+    "st_email_3",
+    "st_let_1",
+    "st_let_2",
+    "st_let_3",
+    "st_let_4",
+    "st_let_5",
+    "st_let_6",
+    "st_rep_1",
+    "st_rep_2",
+    "st_rep_3",
+    "st_rep_4",
+    "st_read_1",
+    "st_read_2",
+    "st_read_3",
+    "st_read_4",
+    "st_ess_1",
+    "st_col_1",
+    "st_col_2",
+    "st_col_3"
+   ]
+  },
+  {
+   "name": "Exam rules and traps quick test",
+   "ids": [
+    "rules1_1",
+    "rules1_2",
+    "rules1_3",
+    "rules1_4",
+    "rules1_5"
+   ]
+  },
+  {
+   "name": "Ch. 1: Intro to Technical Communication quick test",
+   "ids": [
+    "ch1_1",
+    "ch1_2",
+    "ch1_3",
+    "ch1_4",
+    "ch1_5",
+    "ch1_6",
+    "ch1_7",
+    "ch1_8"
+   ]
+  },
+  {
+   "name": "Ch. 2: Specific Audiences quick test",
+   "ids": [
+    "ch2_1",
+    "ch2_2",
+    "ch2_3",
+    "ch2_4",
+    "ch2_5",
+    "ch2_6",
+    "ch2_7",
+    "ch2_8",
+    "ch2_9",
+    "st_ch2_1",
+    "st_ch2_2",
+    "st_ch2_3"
+   ]
+  },
+  {
+   "name": "Ch. 3: Persuading Your Audience quick test",
+   "ids": [
+    "ch3_2",
+    "ch3_3",
+    "ch3_4",
+    "ch3_5",
+    "ch3_6",
+    "ch3_7",
+    "ch3_8",
+    "ch3_9",
+    "ch3_10",
+    "ch3_11",
+    "st_ch3_1",
+    "st_ch3_2"
+   ]
+  },
+  {
+   "name": "Ch. 10: Organizing for Readers quick test",
+   "ids": [
+    "ch10_1",
+    "ch10_2",
+    "ch10_3",
+    "ch10_4",
+    "ch10_5",
+    "ch10_6",
+    "ch10_7",
+    "ch10_8",
+    "ch10_9",
+    "ch10_10",
+    "ch10_11",
+    "ch10_12"
+   ]
+  },
+  {
+   "name": "Ch. 19: Instructions & Procedures quick test",
+   "ids": [
+    "ch19_1",
+    "ch19_2",
+    "ch19_3",
+    "ch19_4",
+    "ch19_5",
+    "ch19_6",
+    "ch19_7",
+    "ch19_8",
+    "ch19_9",
+    "ch19_10",
+    "ch19_11",
+    "ch19_12",
+    "ch19_13",
+    "ch19_14",
+    "ch19_15",
+    "ch19_16"
+   ]
+  },
+  {
+   "name": "Ch. 7: The Research Process quick test",
+   "ids": [
+    "ch7_1",
+    "ch7_2",
+    "ch7_3",
+    "ch7_4",
+    "ch7_5",
+    "ch7_6",
+    "ch7_7",
+    "ch7_8",
+    "ch7_9",
+    "ch7_10",
+    "ch7_11",
+    "ch7_14",
+    "ch7_15",
+    "ch7_16",
+    "ch7_17",
+    "ch7_18",
+    "ch7_19",
+    "ch7_20"
+   ]
+  },
+  {
+   "name": "Ch. 8: Evaluating & Interpreting Information quick test",
+   "ids": [
+    "ch8_1",
+    "ch8_2",
+    "ch8_3",
+    "ch8_4",
+    "ch8_5",
+    "ch8_6",
+    "ch8_7",
+    "ch8_8",
+    "ch8_9",
+    "ch8_10",
+    "ch8_11",
+    "ch8_20",
+    "ch8_21",
+    "st_ch8_1",
+    "st_ch8_2",
+    "st_ch8_3"
+   ]
+  },
+  {
+   "name": "Ch. 9: Summarizing Information quick test",
+   "ids": [
+    "ch9_1",
+    "ch9_2",
+    "ch9_3",
+    "ch9_4",
+    "ch9_5",
+    "ch9_6",
+    "ch9_7",
+    "ch9_8",
+    "ch9_9",
+    "ch9_10",
+    "ch9_11",
+    "st_ch9_1",
+    "st_ch9_2"
+   ]
+  },
+  {
+   "name": "Graphs, Tables & Processes quick test",
+   "ids": [
+    "vis1_1",
+    "vis1_2",
+    "vis1_3",
+    "vis1_4",
+    "vis1_5",
+    "vis1_6",
+    "vis1_7",
+    "vis1_8",
+    "vis1_9",
+    "vis1_10",
+    "vis1_11",
+    "vis1_12",
+    "vis1_13",
+    "vis1_14",
+    "vis1_15",
+    "vis2_1",
+    "vis2_2",
+    "vis2_3",
+    "vis2_4",
+    "vis2_5",
+    "vis2_6",
+    "vis2_7",
+    "vis2_8",
+    "vis2_9",
+    "vis2_10",
+    "vis3_1",
+    "vis3_2",
+    "vis3_3",
+    "vis3_4",
+    "vis3_5",
+    "vis3_6",
+    "vis3_7",
+    "vis3_8",
+    "vis3_9",
+    "vis3_10",
+    "vis3_11",
+    "vis3_12",
+    "vis_40",
+    "vis_41",
+    "st_vis_1",
+    "st_vis_2",
+    "st_vis_3"
+   ]
+  },
+  {
+   "name": "Ch. 14: Email quick test",
+   "ids": [
+    "ch14_1",
+    "ch14_2",
+    "ch14_3",
+    "ch14_4",
+    "ch14_5",
+    "ch14_6",
+    "ch14_7",
+    "ch14_8",
+    "ch14_9",
+    "ch14_10",
+    "ch14_11",
+    "ch14_12",
+    "ch14_13",
+    "st_email_1",
+    "st_email_2",
+    "st_email_3"
+   ]
+  },
+  {
+   "name": "Ch. 15: Workplace Memos quick test",
+   "ids": [
+    "memo_1",
+    "memo_2",
+    "memo_3",
+    "memo_4",
+    "memo_5",
+    "memo_6",
+    "memo_7",
+    "memo_8",
+    "memo_9",
+    "memo_10"
+   ]
+  },
+  {
+   "name": "Ch. 15: Formal & Informal Letters quick test",
+   "ids": [
+    "let_1",
+    "let_2",
+    "let_3",
+    "let_4",
+    "let_5",
+    "let_6",
+    "let_7",
+    "let_8",
+    "let_9",
+    "let_10",
+    "let_11",
+    "let_12",
+    "let_13",
+    "let_14",
+    "let_15",
+    "let_16",
+    "let_17",
+    "let_18",
+    "let_19",
+    "let_20",
+    "let_21",
+    "let_30",
+    "let_31",
+    "let_32",
+    "let_22",
+    "let_23",
+    "let_24",
+    "let_25",
+    "let_26",
+    "let_27",
+    "let_28",
+    "let_29",
+    "st_let_1",
+    "st_let_2",
+    "st_let_3",
+    "st_let_4",
+    "st_let_5",
+    "st_let_6"
+   ]
+  },
+  {
+   "name": "Ch. 20 & 21: Workplace Reports quick test",
+   "ids": [
+    "rep_1",
+    "rep_2",
+    "rep_3",
+    "rep_4",
+    "rep_5",
+    "rep_6",
+    "rep_7",
+    "rep_8",
+    "rep_9",
+    "rep_10",
+    "rep_11",
+    "rep_12",
+    "rep_13",
+    "rep_14",
+    "rep_15",
+    "rep_16",
+    "rep_17",
+    "rep_18",
+    "rep_19",
+    "st_rep_1",
+    "st_rep_2",
+    "st_rep_3",
+    "st_rep_4"
+   ]
+  },
+  {
+   "name": "Week 11: References & Plagiarism quick test",
+   "ids": [
+    "ref_1",
+    "ref_2",
+    "ref_3",
+    "ref_4",
+    "ref_5",
+    "ref_6",
+    "ref_7",
+    "ref_8",
+    "ref_9",
+    "ref_10",
+    "ref_11",
+    "ref_12",
+    "ref_13",
+    "ref_14",
+    "ref_15"
+   ]
+  },
+  {
+   "name": "Reading Comprehension quick test",
+   "ids": [
+    "read_1",
+    "read_2",
+    "read_3",
+    "read_4",
+    "read_5",
+    "read_6",
+    "read_7",
+    "read_8",
+    "read_9",
+    "read_10",
+    "read_11",
+    "read_12",
+    "read_13",
+    "read_14",
+    "read_15",
+    "read_16",
+    "read_17",
+    "readp_1",
+    "readp_2",
+    "readp_3",
+    "readp_4",
+    "readp_5",
+    "readp_6",
+    "readp_7",
+    "readp_8",
+    "readp_9",
+    "readp_10",
+    "readp_11",
+    "readp_12",
+    "readp_13",
+    "readp_14",
+    "readp_15",
+    "readp_16",
+    "readp_17",
+    "readp_18",
+    "readp_19",
+    "readp_20",
+    "readp_21",
+    "readp_22",
+    "readp_23",
+    "readp_24",
+    "readp_25",
+    "st_read_1",
+    "st_read_2",
+    "st_read_3",
+    "st_read_4"
+   ]
+  },
+  {
+   "name": "Week 14: Argumentative Essays quick test",
+   "ids": [
+    "ess_1",
+    "ess_2",
+    "ess_3",
+    "ess_4",
+    "ess_5",
+    "ess_6",
+    "ess_7",
+    "ess_8",
+    "ess_9",
+    "ess_10",
+    "ess_11",
+    "ess_12",
+    "ess_13",
+    "ess_14",
+    "ess_15",
+    "ess_16",
+    "ess_17",
+    "ess_18",
+    "ess_19",
+    "ess_20",
+    "ess_21",
+    "ess_22",
+    "ess_23",
+    "ess_24",
+    "ess_25",
+    "ess_26",
+    "ess_27",
+    "ess_28",
+    "st_ess_1"
+   ]
+  },
+  {
+   "name": "Collaboration, Web & Social Media quick test",
+   "ids": [
+    "coll_1",
+    "coll_2",
+    "coll_3",
+    "coll_4",
+    "coll_5",
+    "coll_6",
+    "coll_7",
+    "coll_8",
+    "coll_9",
+    "coll_10",
+    "coll_11",
+    "coll_12",
+    "coll_13",
+    "coll_14",
+    "coll_15",
+    "coll_16",
+    "st_col_1",
+    "st_col_2",
+    "st_col_3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Technical Reports",
+  "courses": [
+    {
+      "id": "tr",
+      "version": 4,
+      "title": "Technical Reports",
+      "subtitle": "Exam scope: 19 parts, concept cards plus quizzes",
+      "icon": "📘",
+      "color": "#1971c2",
+      "url": "tr/course.json"
+    },
+    {
+      "id": "tr-exam",
+      "version": 4,
+      "title": "Technical Reports Exam",
+      "subtitle": "396 questions · 3 mock papers",
+      "icon": "📝",
+      "color": "#1971c2",
+      "url": "tr-exam/course.json"
+    }
+  ]
+}
